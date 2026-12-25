@@ -1,0 +1,10 @@
+{"key": "1ae2aa6ac2343c9e5ce5af67cfaa14abb10fde7f760bc4053973174e66ffff23", "family": "exit", "seed": 0, "causes": ["exit"], "state": "confirmed", "onset": 1710000286, "first_empty": false}
+{"key": "abd7f76bf4c9381c7910c15f727f36418bded7d099c620bf6fe4322c5098d2a3", "family": "handler", "seed": 1, "causes": ["slow"], "state": "confirmed", "onset": 1710003882, "first_empty": false}
+{"key": "8b5aa3d98005a2d4fe0599be6d55af2e4799340578573b794f207194ac0964b4", "family": "load", "seed": 2, "causes": ["surge"], "state": "confirmed", "onset": 1710007590, "first_empty": false}
+{"key": "f2807baf9f893c56a28691c325080b78ae1378a83ceba2c2a420afa5c9833b21", "family": "both", "seed": 3, "causes": ["slow", "surge"], "state": "confirmed", "onset": 1710010994, "first_empty": false}
+{"key": "2882cec899bf72fb970448db360ef2a71f22fa09a86e6139710fa90b32322681", "family": "noise", "seed": 4, "causes": [], "state": "normal", "onset": null, "first_empty": false}
+{"key": "4e37469f524b0e1ff3931d9ccc54592f08afcf398e4699740ba7b294b9dcd0fb", "family": "healthy", "seed": 5, "causes": [], "state": "normal", "onset": null, "first_empty": false}
+{"key": "bbc648b5855b99b4c868abd677f62fc88d1248445d3218abc3afae6b9ed5208b", "family": "rebalance", "seed": 6, "causes": [], "state": "normal", "onset": null, "first_empty": false}
+{"key": "f3acc9980e50bfe03b07cef32955139790b510f5156b2273d8555013bf940e14", "family": "missing", "seed": 7, "causes": [], "state": "insufficient", "onset": null, "first_empty": false}
+{"key": "f0e7bcbec8e12714ad8a302559e93d6c7990b73ba514eeb36238a0847cf4a4c6", "family": "delayed", "seed": 8, "causes": ["slow"], "state": "confirmed", "onset": 1710028970, "first_empty": true}
+{"key": "f81258025ab6648c53fd8d842b3e4bf29a67dfd4e95f6ac69324048cf4d618e2", "family": "mild", "seed": 9, "causes": ["slow"], "state": "confirmed", "onset": 1710032714, "first_empty": false}

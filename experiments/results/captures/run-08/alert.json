@@ -1,0 +1,16 @@
+{
+  "alerts": [
+    {
+      "status": "firing",
+      "labels": {
+        "env": "lab",
+        "group": "gde7fcf8c36",
+        "cluster": "loopback",
+        "topic": "ordersde7fcf8c36",
+        "service": "consumer",
+        "alertname": "OrderEventLag"
+      },
+      "startsAt": "2026-12-25T05:39:40+00:00"
+    }
+  ]
+}

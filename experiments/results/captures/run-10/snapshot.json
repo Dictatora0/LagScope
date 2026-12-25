@@ -1,0 +1,3615 @@
+{
+  "scope": {
+    "env": "lab",
+    "group": "g7955f6300d",
+    "cluster": "loopback",
+    "topic": "orders7955f6300d",
+    "service": "consumer"
+  },
+  "source": "kafka-prometheus",
+  "decision": 1798177230,
+  "step": 2,
+  "messages": [
+    {
+      "topic": "orders7955f6300d",
+      "partition": 0,
+      "offset": 15,
+      "order": "f2539e85e1344a97b3b550dbf712eaba",
+      "delivery": 1,
+      "trace": "192e6fb393e692f7810783cb3e053e11",
+      "producer": "ce19f643f7ca1454",
+      "visible_ms": 1798177218117,
+      "segments": [
+        {
+          "kind": "acquire",
+          "trace": "192e6fb393e692f7810783cb3e053e11",
+          "span": "36ce3afe69f5d519",
+          "parent": "641f02fdb6f8e1f9",
+          "start": 1798177218068,
+          "stop": 1798177218068,
+          "result": "ok"
+        },
+        {
+          "kind": "sql",
+          "trace": "192e6fb393e692f7810783cb3e053e11",
+          "span": "d26589c24a60d3c4",
+          "parent": "641f02fdb6f8e1f9",
+          "start": 1798177218068,
+          "stop": 1798177218069,
+          "result": "ok",
+          "pid": 96445
+        },
+        {
+          "kind": "server",
+          "trace": "192e6fb393e692f7810783cb3e053e11",
+          "span": "641f02fdb6f8e1f9",
+          "parent": "ea0f68f064082033",
+          "start": 1798177218068,
+          "stop": 1798177218069,
+          "result": "ok"
+        },
+        {
+          "kind": "client",
+          "trace": "192e6fb393e692f7810783cb3e053e11",
+          "span": "ea0f68f064082033",
+          "parent": "c81125dad4b83c6f",
+          "start": 1798177218067,
+          "stop": 1798177218069,
+          "result": "ok"
+        },
+        {
+          "kind": "consumer",
+          "trace": "192e6fb393e692f7810783cb3e053e11",
+          "span": "c81125dad4b83c6f",
+          "parent": "ce19f643f7ca1454",
+          "start": 1798177218067,
+          "stop": 1798177218114,
+          "result": "ok"
+        }
+      ],
+      "witnesses": [],
+      "committed": true
+    },
+    {
+      "topic": "orders7955f6300d",
+      "partition": 1,
+      "offset": 15,
+      "order": "ca7d77926d2d425cbe18677db8bf5657",
+      "delivery": 1,
+      "trace": "44a74ea39c5838574e8f3a03a596b9f4",
+      "producer": "4b3ec83c22041b7f",
+      "visible_ms": 1798177218262,
+      "segments": [
+        {
+          "kind": "acquire",
+          "trace": "44a74ea39c5838574e8f3a03a596b9f4",
+          "span": "8bf99e9e376ee19a",
+          "parent": "4ac8ce892e9b1f19",
+          "start": 1798177218216,
+          "stop": 1798177218216,
+          "result": "ok"
+        },
+        {
+          "kind": "sql",
+          "trace": "44a74ea39c5838574e8f3a03a596b9f4",
+          "span": "6953343513105652",
+          "parent": "4ac8ce892e9b1f19",
+          "start": 1798177218216,
+          "stop": 1798177218216,
+          "result": "ok",
+          "pid": 96446
+        },
+        {
+          "kind": "server",
+          "trace": "44a74ea39c5838574e8f3a03a596b9f4",
+          "span": "4ac8ce892e9b1f19",
+          "parent": "27de9c999e984cd1",
+          "start": 1798177218216,
+          "stop": 1798177218216,
+          "result": "ok"
+        },
+        {
+          "kind": "client",
+          "trace": "44a74ea39c5838574e8f3a03a596b9f4",
+          "span": "27de9c999e984cd1",
+          "parent": "21f9204d0dd4609c",
+          "start": 1798177218215,
+          "stop": 1798177218217,
+          "result": "ok"
+        },
+        {
+          "kind": "consumer",
+          "trace": "44a74ea39c5838574e8f3a03a596b9f4",
+          "span": "21f9204d0dd4609c",
+          "parent": "4b3ec83c22041b7f",
+          "start": 1798177218215,
+          "stop": 1798177218260,
+          "result": "ok"
+        }
+      ],
+      "witnesses": [],
+      "committed": true
+    },
+    {
+      "topic": "orders7955f6300d",
+      "partition": 0,
+      "offset": 16,
+      "order": "423832d72a9b4ac99591c5b8afe3e7f5",
+      "delivery": 1,
+      "trace": "027055e604e7515fef3e54a3b535ce2d",
+      "producer": "db2acca60233a673",
+      "visible_ms": 1798177218407,
+      "segments": [
+        {
+          "kind": "acquire",
+          "trace": "027055e604e7515fef3e54a3b535ce2d",
+          "span": "0c8be55e998fcd2e",
+          "parent": "5674f708f78dbf47",
+          "start": 1798177218360,
+          "stop": 1798177218360,
+          "result": "ok"
+        },
+        {
+          "kind": "sql",
+          "trace": "027055e604e7515fef3e54a3b535ce2d",
+          "span": "96027aa0f1431748",
+          "parent": "5674f708f78dbf47",
+          "start": 1798177218360,
+          "stop": 1798177218360,
+          "result": "ok",
+          "pid": 96445
+        },
+        {
+          "kind": "server",
+          "trace": "027055e604e7515fef3e54a3b535ce2d",
+          "span": "5674f708f78dbf47",
+          "parent": "42c084c1727d384b",
+          "start": 1798177218360,
+          "stop": 1798177218361,
+          "result": "ok"
+        },
+        {
+          "kind": "client",
+          "trace": "027055e604e7515fef3e54a3b535ce2d",
+          "span": "42c084c1727d384b",
+          "parent": "fa09ed845dd09558",
+          "start": 1798177218359,
+          "stop": 1798177218361,
+          "result": "ok"
+        },
+        {
+          "kind": "consumer",
+          "trace": "027055e604e7515fef3e54a3b535ce2d",
+          "span": "fa09ed845dd09558",
+          "parent": "db2acca60233a673",
+          "start": 1798177218359,
+          "stop": 1798177218406,
+          "result": "ok"
+        }
+      ],
+      "witnesses": [],
+      "committed": true
+    },
+    {
+      "topic": "orders7955f6300d",
+      "partition": 1,
+      "offset": 16,
+      "order": "3b232e7216dd4e459d9772a688ebf336",
+      "delivery": 1,
+      "trace": "33d6f66ffc96d8941961c8f031b8b638",
+      "producer": "57c98389831d1dd7",
+      "visible_ms": 1798177218550,
+      "segments": [
+        {
+          "kind": "acquire",
+          "trace": "33d6f66ffc96d8941961c8f031b8b638",
+          "span": "96788ac6219ad752",
+          "parent": "d0ea5b213fe972b9",
+          "start": 1798177218506,
+          "stop": 1798177218506,
+          "result": "ok"
+        },
+        {
+          "kind": "sql",
+          "trace": "33d6f66ffc96d8941961c8f031b8b638",
+          "span": "0cc79a0a148f5fa1",
+          "parent": "d0ea5b213fe972b9",
+          "start": 1798177218506,
+          "stop": 1798177218506,
+          "result": "ok",
+          "pid": 96446
+        },
+        {
+          "kind": "server",
+          "trace": "33d6f66ffc96d8941961c8f031b8b638",
+          "span": "d0ea5b213fe972b9",
+          "parent": "a434e4f60ab70ec5",
+          "start": 1798177218505,
+          "stop": 1798177218506,
+          "result": "ok"
+        },
+        {
+          "kind": "client",
+          "trace": "33d6f66ffc96d8941961c8f031b8b638",
+          "span": "a434e4f60ab70ec5",
+          "parent": "dc7f64b3a80113f7",
+          "start": 1798177218505,
+          "stop": 1798177218507,
+          "result": "ok"
+        },
+        {
+          "kind": "consumer",
+          "trace": "33d6f66ffc96d8941961c8f031b8b638",
+          "span": "dc7f64b3a80113f7",
+          "parent": "57c98389831d1dd7",
+          "start": 1798177218505,
+          "stop": 1798177218549,
+          "result": "ok"
+        }
+      ],
+      "witnesses": [],
+      "committed": true
+    },
+    {
+      "topic": "orders7955f6300d",
+      "partition": 0,
+      "offset": 17,
+      "order": "f026a8f1fc39408ea06d6963d08d8367",
+      "delivery": 1,
+      "trace": "8780fd9bbb9c8de965416c0368cd461d",
+      "producer": "a0b286b3a9938f2c",
+      "visible_ms": 1798177218696,
+      "segments": [
+        {
+          "kind": "acquire",
+          "trace": "8780fd9bbb9c8de965416c0368cd461d",
+          "span": "3362a31918e10df0",
+          "parent": "03247317b901d7a3",
+          "start": 1798177218653,
+          "stop": 1798177218653,
+          "result": "ok"
+        },
+        {
+          "kind": "sql",
+          "trace": "8780fd9bbb9c8de965416c0368cd461d",
+          "span": "d962b77973db0a2c",
+          "parent": "03247317b901d7a3",
+          "start": 1798177218653,
+          "stop": 1798177218653,
+          "result": "ok",
+          "pid": 96445
+        },
+        {
+          "kind": "server",
+          "trace": "8780fd9bbb9c8de965416c0368cd461d",
+          "span": "03247317b901d7a3",
+          "parent": "6f7f0b543b211c0a",
+          "start": 1798177218653,
+          "stop": 1798177218654,
+          "result": "ok"
+        },
+        {
+          "kind": "client",
+          "trace": "8780fd9bbb9c8de965416c0368cd461d",
+          "span": "6f7f0b543b211c0a",
+          "parent": "1b65ce1ee05bfcc8",
+          "start": 1798177218652,
+          "stop": 1798177218654,
+          "result": "ok"
+        },
+        {
+          "kind": "consumer",
+          "trace": "8780fd9bbb9c8de965416c0368cd461d",
+          "span": "1b65ce1ee05bfcc8",
+          "parent": "a0b286b3a9938f2c",
+          "start": 1798177218652,
+          "stop": 1798177218695,
+          "result": "ok"
+        }
+      ],
+      "witnesses": [],
+      "committed": true
+    },
+    {
+      "topic": "orders7955f6300d",
+      "partition": 1,
+      "offset": 17,
+      "order": "0bb0d0ef86f2423da0e88c18015b3c7c",
+      "delivery": 1,
+      "trace": "6dc51d1b065b28b8822b25dbe5dfaf19",
+      "producer": "96295214a941d051",
+      "visible_ms": 1798177218845,
+      "segments": [
+        {
+          "kind": "acquire",
+          "trace": "6dc51d1b065b28b8822b25dbe5dfaf19",
+          "span": "52c72c0a1b0edba8",
+          "parent": "f731a85c862493d9",
+          "start": 1798177218801,
+          "stop": 1798177218801,
+          "result": "ok"
+        },
+        {
+          "kind": "sql",
+          "trace": "6dc51d1b065b28b8822b25dbe5dfaf19",
+          "span": "d6bf9d8e1e9516e6",
+          "parent": "f731a85c862493d9",
+          "start": 1798177218801,
+          "stop": 1798177218802,
+          "result": "ok",
+          "pid": 96446
+        },
+        {
+          "kind": "server",
+          "trace": "6dc51d1b065b28b8822b25dbe5dfaf19",
+          "span": "f731a85c862493d9",
+          "parent": "701fec1c5f3bf433",
+          "start": 1798177218801,
+          "stop": 1798177218802,
+          "result": "ok"
+        },
+        {
+          "kind": "client",
+          "trace": "6dc51d1b065b28b8822b25dbe5dfaf19",
+          "span": "701fec1c5f3bf433",
+          "parent": "d3a9dd6d85753bca",
+          "start": 1798177218801,
+          "stop": 1798177218802,
+          "result": "ok"
+        },
+        {
+          "kind": "consumer",
+          "trace": "6dc51d1b065b28b8822b25dbe5dfaf19",
+          "span": "d3a9dd6d85753bca",
+          "parent": "96295214a941d051",
+          "start": 1798177218800,
+          "stop": 1798177218843,
+          "result": "ok"
+        }
+      ],
+      "witnesses": [],
+      "committed": true
+    },
+    {
+      "topic": "orders7955f6300d",
+      "partition": 0,
+      "offset": 18,
+      "order": "fb78c54f4f474aa9bdf8fbf2a1353a37",
+      "delivery": 1,
+      "trace": "55d8316fb9cbf242db958fa12d69ca31",
+      "producer": "f89eaa8f6f059f3f",
+      "visible_ms": 1798177218997,
+      "segments": [
+        {
+          "kind": "acquire",
+          "trace": "55d8316fb9cbf242db958fa12d69ca31",
+          "span": "6b195acaeba4b0f9",
+          "parent": "af363917aa1db18a",
+          "start": 1798177218950,
+          "stop": 1798177218950,
+          "result": "ok"
+        },
+        {
+          "kind": "sql",
+          "trace": "55d8316fb9cbf242db958fa12d69ca31",
+          "span": "3c53920b14f69737",
+          "parent": "af363917aa1db18a",
+          "start": 1798177218950,
+          "stop": 1798177218950,
+          "result": "ok",
+          "pid": 96445
+        },
+        {
+          "kind": "server",
+          "trace": "55d8316fb9cbf242db958fa12d69ca31",
+          "span": "af363917aa1db18a",
+          "parent": "911e9342b24f2ae8",
+          "start": 1798177218950,
+          "stop": 1798177218950,
+          "result": "ok"
+        },
+        {
+          "kind": "client",
+          "trace": "55d8316fb9cbf242db958fa12d69ca31",
+          "span": "911e9342b24f2ae8",
+          "parent": "ad1f2baa94615e90",
+          "start": 1798177218949,
+          "stop": 1798177218951,
+          "result": "ok"
+        },
+        {
+          "kind": "consumer",
+          "trace": "55d8316fb9cbf242db958fa12d69ca31",
+          "span": "ad1f2baa94615e90",
+          "parent": "f89eaa8f6f059f3f",
+          "start": 1798177218949,
+          "stop": 1798177218996,
+          "result": "ok"
+        }
+      ],
+      "witnesses": [],
+      "committed": true
+    },
+    {
+      "topic": "orders7955f6300d",
+      "partition": 1,
+      "offset": 18,
+      "order": "62a725174e3342fba1e481a9d79859c1",
+      "delivery": 1,
+      "trace": "71b643d2c74b4e85054c25c021e88fe2",
+      "producer": "844f64bbe86758e9",
+      "visible_ms": 1798177219142,
+      "segments": [
+        {
+          "kind": "acquire",
+          "trace": "71b643d2c74b4e85054c25c021e88fe2",
+          "span": "812eb17786b5cc20",
+          "parent": "5d1f150867850124",
+          "start": 1798177219094,
+          "stop": 1798177219094,
+          "result": "ok"
+        },
+        {
+          "kind": "sql",
+          "trace": "71b643d2c74b4e85054c25c021e88fe2",
+          "span": "d62255f762520cd4",
+          "parent": "5d1f150867850124",
+          "start": 1798177219094,
+          "stop": 1798177219095,
+          "result": "ok",
+          "pid": 96446
+        },
+        {
+          "kind": "server",
+          "trace": "71b643d2c74b4e85054c25c021e88fe2",
+          "span": "5d1f150867850124",
+          "parent": "e62341a4d8f76f3f",
+          "start": 1798177219094,
+          "stop": 1798177219095,
+          "result": "ok"
+        },
+        {
+          "kind": "client",
+          "trace": "71b643d2c74b4e85054c25c021e88fe2",
+          "span": "e62341a4d8f76f3f",
+          "parent": "4e1b8914956d459c",
+          "start": 1798177219093,
+          "stop": 1798177219096,
+          "result": "ok"
+        },
+        {
+          "kind": "consumer",
+          "trace": "71b643d2c74b4e85054c25c021e88fe2",
+          "span": "4e1b8914956d459c",
+          "parent": "844f64bbe86758e9",
+          "start": 1798177219093,
+          "stop": 1798177219141,
+          "result": "ok"
+        }
+      ],
+      "witnesses": [],
+      "committed": true
+    },
+    {
+      "topic": "orders7955f6300d",
+      "partition": 0,
+      "offset": 19,
+      "order": "4c277b4805e046e2b062a96c49aa9811",
+      "delivery": 1,
+      "trace": "23e434dad58686623d978873ea3ca3ea",
+      "producer": "688588c6679fbd9d",
+      "visible_ms": 1798177219305,
+      "segments": [
+        {
+          "kind": "acquire",
+          "trace": "23e434dad58686623d978873ea3ca3ea",
+          "span": "95d5e98f4ea6d55b",
+          "parent": "c72a4c4034e08c2a",
+          "start": 1798177219248,
+          "stop": 1798177219248,
+          "result": "ok"
+        },
+        {
+          "kind": "sql",
+          "trace": "23e434dad58686623d978873ea3ca3ea",
+          "span": "488aea8e806c6ed2",
+          "parent": "c72a4c4034e08c2a",
+          "start": 1798177219248,
+          "stop": 1798177219253,
+          "result": "ok",
+          "pid": 96445
+        },
+        {
+          "kind": "server",
+          "trace": "23e434dad58686623d978873ea3ca3ea",
+          "span": "c72a4c4034e08c2a",
+          "parent": "02087a74d75ab9c3",
+          "start": 1798177219248,
+          "stop": 1798177219254,
+          "result": "ok"
+        },
+        {
+          "kind": "client",
+          "trace": "23e434dad58686623d978873ea3ca3ea",
+          "span": "02087a74d75ab9c3",
+          "parent": "85d5aac2435d2f58",
+          "start": 1798177219245,
+          "stop": 1798177219255,
+          "result": "ok"
+        },
+        {
+          "kind": "consumer",
+          "trace": "23e434dad58686623d978873ea3ca3ea",
+          "span": "85d5aac2435d2f58",
+          "parent": "688588c6679fbd9d",
+          "start": 1798177219245,
+          "stop": 1798177219299,
+          "result": "ok"
+        }
+      ],
+      "witnesses": [],
+      "committed": true
+    },
+    {
+      "topic": "orders7955f6300d",
+      "partition": 1,
+      "offset": 19,
+      "order": "6e802b2b7f1840a9a550112451649fc0",
+      "delivery": 1,
+      "trace": "ce118c70fd0a41785548d0fe714dc78e",
+      "producer": "49af1225f3e33c51",
+      "visible_ms": 1798177219437,
+      "segments": [
+        {
+          "kind": "acquire",
+          "trace": "ce118c70fd0a41785548d0fe714dc78e",
+          "span": "5a7d368cce5bc184",
+          "parent": "dc9e8de3022506fa",
+          "start": 1798177219391,
+          "stop": 1798177219391,
+          "result": "ok"
+        },
+        {
+          "kind": "sql",
+          "trace": "ce118c70fd0a41785548d0fe714dc78e",
+          "span": "184a7bc2a16d2678",
+          "parent": "dc9e8de3022506fa",
+          "start": 1798177219391,
+          "stop": 1798177219392,
+          "result": "ok",
+          "pid": 96446
+        },
+        {
+          "kind": "server",
+          "trace": "ce118c70fd0a41785548d0fe714dc78e",
+          "span": "dc9e8de3022506fa",
+          "parent": "f9abf90fee82b7a8",
+          "start": 1798177219391,
+          "stop": 1798177219392,
+          "result": "ok"
+        },
+        {
+          "kind": "client",
+          "trace": "ce118c70fd0a41785548d0fe714dc78e",
+          "span": "f9abf90fee82b7a8",
+          "parent": "f8b47a7bdd615862",
+          "start": 1798177219390,
+          "stop": 1798177219392,
+          "result": "ok"
+        },
+        {
+          "kind": "consumer",
+          "trace": "ce118c70fd0a41785548d0fe714dc78e",
+          "span": "f8b47a7bdd615862",
+          "parent": "49af1225f3e33c51",
+          "start": 1798177219390,
+          "stop": 1798177219435,
+          "result": "ok"
+        }
+      ],
+      "witnesses": [],
+      "committed": true
+    },
+    {
+      "topic": "orders7955f6300d",
+      "partition": 0,
+      "offset": 20,
+      "order": "cf88eba283d740c48593c7cf7c6eba15",
+      "delivery": 1,
+      "trace": "542f206f7c12ad8660dbaf1ac80ca0bb",
+      "producer": "7ba920e709fa3e4f",
+      "visible_ms": 1798177219592,
+      "segments": [
+        {
+          "kind": "acquire",
+          "trace": "542f206f7c12ad8660dbaf1ac80ca0bb",
+          "span": "dbc2eda5781cd782",
+          "parent": "6c92702753ad90f5",
+          "start": 1798177219543,
+          "stop": 1798177219543,
+          "result": "ok"
+        },
+        {
+          "kind": "sql",
+          "trace": "542f206f7c12ad8660dbaf1ac80ca0bb",
+          "span": "91a45a27a021b66d",
+          "parent": "6c92702753ad90f5",
+          "start": 1798177219543,
+          "stop": 1798177219545,
+          "result": "ok",
+          "pid": 96445
+        },
+        {
+          "kind": "server",
+          "trace": "542f206f7c12ad8660dbaf1ac80ca0bb",
+          "span": "6c92702753ad90f5",
+          "parent": "e966c9179633c793",
+          "start": 1798177219543,
+          "stop": 1798177219545,
+          "result": "ok"
+        },
+        {
+          "kind": "client",
+          "trace": "542f206f7c12ad8660dbaf1ac80ca0bb",
+          "span": "e966c9179633c793",
+          "parent": "b040fc4d4d56c1d9",
+          "start": 1798177219538,
+          "stop": 1798177219546,
+          "result": "ok"
+        },
+        {
+          "kind": "consumer",
+          "trace": "542f206f7c12ad8660dbaf1ac80ca0bb",
+          "span": "b040fc4d4d56c1d9",
+          "parent": "7ba920e709fa3e4f",
+          "start": 1798177219538,
+          "stop": 1798177219589,
+          "result": "ok"
+        }
+      ],
+      "witnesses": [],
+      "committed": true
+    },
+    {
+      "topic": "orders7955f6300d",
+      "partition": 1,
+      "offset": 20,
+      "order": "2b631bd69f294d3e91efd7060941a311",
+      "delivery": 1,
+      "trace": "020eb4205f06e28cbdf34269a56fb89d",
+      "producer": "62477e1cea954990",
+      "visible_ms": 1798177219733,
+      "segments": [
+        {
+          "kind": "acquire",
+          "trace": "020eb4205f06e28cbdf34269a56fb89d",
+          "span": "c498e19269eb4434",
+          "parent": "e24888e6c499da2b",
+          "start": 1798177219684,
+          "stop": 1798177219684,
+          "result": "ok"
+        },
+        {
+          "kind": "sql",
+          "trace": "020eb4205f06e28cbdf34269a56fb89d",
+          "span": "227457b5f92ada24",
+          "parent": "e24888e6c499da2b",
+          "start": 1798177219684,
+          "stop": 1798177219685,
+          "result": "ok",
+          "pid": 96446
+        },
+        {
+          "kind": "server",
+          "trace": "020eb4205f06e28cbdf34269a56fb89d",
+          "span": "e24888e6c499da2b",
+          "parent": "91f4e2591a72573a",
+          "start": 1798177219684,
+          "stop": 1798177219685,
+          "result": "ok"
+        },
+        {
+          "kind": "client",
+          "trace": "020eb4205f06e28cbdf34269a56fb89d",
+          "span": "91f4e2591a72573a",
+          "parent": "50027124048230a4",
+          "start": 1798177219683,
+          "stop": 1798177219685,
+          "result": "ok"
+        },
+        {
+          "kind": "consumer",
+          "trace": "020eb4205f06e28cbdf34269a56fb89d",
+          "span": "50027124048230a4",
+          "parent": "62477e1cea954990",
+          "start": 1798177219683,
+          "stop": 1798177219730,
+          "result": "ok"
+        }
+      ],
+      "witnesses": [],
+      "committed": true
+    },
+    {
+      "topic": "orders7955f6300d",
+      "partition": 0,
+      "offset": 21,
+      "order": "e07db4e36efb4b079da6a0b2a923dcd8",
+      "delivery": 1,
+      "trace": "90ec1a8f374b8391e40b05744d4f4329",
+      "producer": "798e4d3bb2f59d3d",
+      "visible_ms": 1798177219876,
+      "segments": [
+        {
+          "kind": "acquire",
+          "trace": "90ec1a8f374b8391e40b05744d4f4329",
+          "span": "ad6b826efc79f186",
+          "parent": "0dfe025e21483e7f",
+          "start": 1798177219833,
+          "stop": 1798177219833,
+          "result": "ok"
+        },
+        {
+          "kind": "sql",
+          "trace": "90ec1a8f374b8391e40b05744d4f4329",
+          "span": "70468700fd43df49",
+          "parent": "0dfe025e21483e7f",
+          "start": 1798177219833,
+          "stop": 1798177219834,
+          "result": "ok",
+          "pid": 96445
+        },
+        {
+          "kind": "server",
+          "trace": "90ec1a8f374b8391e40b05744d4f4329",
+          "span": "0dfe025e21483e7f",
+          "parent": "2eb827776ea9210f",
+          "start": 1798177219833,
+          "stop": 1798177219834,
+          "result": "ok"
+        },
+        {
+          "kind": "client",
+          "trace": "90ec1a8f374b8391e40b05744d4f4329",
+          "span": "2eb827776ea9210f",
+          "parent": "e943c12a4f602f29",
+          "start": 1798177219831,
+          "stop": 1798177219834,
+          "result": "ok"
+        },
+        {
+          "kind": "consumer",
+          "trace": "90ec1a8f374b8391e40b05744d4f4329",
+          "span": "e943c12a4f602f29",
+          "parent": "798e4d3bb2f59d3d",
+          "start": 1798177219831,
+          "stop": 1798177219874,
+          "result": "ok"
+        }
+      ],
+      "witnesses": [],
+      "committed": true
+    },
+    {
+      "topic": "orders7955f6300d",
+      "partition": 1,
+      "offset": 21,
+      "order": "03532ea07b5d40deace99b71c136e3ba",
+      "delivery": 1,
+      "trace": "07ca0e39506391a36f960c54bc004768",
+      "producer": "74496218ed463a5a",
+      "visible_ms": 1798177220026,
+      "segments": [
+        {
+          "kind": "acquire",
+          "trace": "07ca0e39506391a36f960c54bc004768",
+          "span": "22dcb19871d21c67",
+          "parent": "90be9cff3e5345c0",
+          "start": 1798177219978,
+          "stop": 1798177219978,
+          "result": "ok"
+        },
+        {
+          "kind": "sql",
+          "trace": "07ca0e39506391a36f960c54bc004768",
+          "span": "71d1ac4150b3eb58",
+          "parent": "90be9cff3e5345c0",
+          "start": 1798177219978,
+          "stop": 1798177219979,
+          "result": "ok",
+          "pid": 96446
+        },
+        {
+          "kind": "server",
+          "trace": "07ca0e39506391a36f960c54bc004768",
+          "span": "90be9cff3e5345c0",
+          "parent": "944633cb57e82e49",
+          "start": 1798177219978,
+          "stop": 1798177219979,
+          "result": "ok"
+        },
+        {
+          "kind": "client",
+          "trace": "07ca0e39506391a36f960c54bc004768",
+          "span": "944633cb57e82e49",
+          "parent": "186acb40b10e9c94",
+          "start": 1798177219977,
+          "stop": 1798177219979,
+          "result": "ok"
+        },
+        {
+          "kind": "consumer",
+          "trace": "07ca0e39506391a36f960c54bc004768",
+          "span": "186acb40b10e9c94",
+          "parent": "74496218ed463a5a",
+          "start": 1798177219977,
+          "stop": 1798177220024,
+          "result": "ok"
+        }
+      ],
+      "witnesses": [],
+      "committed": true
+    },
+    {
+      "topic": "orders7955f6300d",
+      "partition": 0,
+      "offset": 22,
+      "order": "93aead2d876443fabf2daf32f845cc5e",
+      "delivery": 1,
+      "trace": "600b4000ccd69e0821ce0c8980862772",
+      "producer": "598256a4725b23e1",
+      "visible_ms": 1798177220169,
+      "segments": [
+        {
+          "kind": "acquire",
+          "trace": "600b4000ccd69e0821ce0c8980862772",
+          "span": "88695f970c55f7ac",
+          "parent": "a1e604ca23c9b5e4",
+          "start": 1798177220122,
+          "stop": 1798177220122,
+          "result": "ok"
+        },
+        {
+          "kind": "sql",
+          "trace": "600b4000ccd69e0821ce0c8980862772",
+          "span": "f88d0fcc254414db",
+          "parent": "a1e604ca23c9b5e4",
+          "start": 1798177220122,
+          "stop": 1798177220123,
+          "result": "ok",
+          "pid": 96445
+        },
+        {
+          "kind": "server",
+          "trace": "600b4000ccd69e0821ce0c8980862772",
+          "span": "a1e604ca23c9b5e4",
+          "parent": "6fde840f177bfd2a",
+          "start": 1798177220122,
+          "stop": 1798177220123,
+          "result": "ok"
+        },
+        {
+          "kind": "client",
+          "trace": "600b4000ccd69e0821ce0c8980862772",
+          "span": "6fde840f177bfd2a",
+          "parent": "1f3f855bdcf31910",
+          "start": 1798177220121,
+          "stop": 1798177220124,
+          "result": "ok"
+        },
+        {
+          "kind": "consumer",
+          "trace": "600b4000ccd69e0821ce0c8980862772",
+          "span": "1f3f855bdcf31910",
+          "parent": "598256a4725b23e1",
+          "start": 1798177220121,
+          "stop": 1798177220168,
+          "result": "ok"
+        }
+      ],
+      "witnesses": [],
+      "committed": true
+    },
+    {
+      "topic": "orders7955f6300d",
+      "partition": 1,
+      "offset": 22,
+      "order": "9858fb10d7c442278d99be585dd72aa6",
+      "delivery": 1,
+      "trace": "0095778f8dc0011a624a311e98cab9f0",
+      "producer": "f92fe11b485dfc8c",
+      "visible_ms": 1798177220316,
+      "segments": [
+        {
+          "kind": "acquire",
+          "trace": "0095778f8dc0011a624a311e98cab9f0",
+          "span": "570a3c92e50a7daa",
+          "parent": "1b610d7f3f380014",
+          "start": 1798177220270,
+          "stop": 1798177220270,
+          "result": "ok"
+        },
+        {
+          "kind": "sql",
+          "trace": "0095778f8dc0011a624a311e98cab9f0",
+          "span": "90bc0cf5312e274f",
+          "parent": "1b610d7f3f380014",
+          "start": 1798177220270,
+          "stop": 1798177220271,
+          "result": "ok",
+          "pid": 96446
+        },
+        {
+          "kind": "server",
+          "trace": "0095778f8dc0011a624a311e98cab9f0",
+          "span": "1b610d7f3f380014",
+          "parent": "d20a6cb0b5b82370",
+          "start": 1798177220270,
+          "stop": 1798177220271,
+          "result": "ok"
+        },
+        {
+          "kind": "client",
+          "trace": "0095778f8dc0011a624a311e98cab9f0",
+          "span": "d20a6cb0b5b82370",
+          "parent": "d3f23cab983df344",
+          "start": 1798177220269,
+          "stop": 1798177220271,
+          "result": "ok"
+        },
+        {
+          "kind": "consumer",
+          "trace": "0095778f8dc0011a624a311e98cab9f0",
+          "span": "d3f23cab983df344",
+          "parent": "f92fe11b485dfc8c",
+          "start": 1798177220269,
+          "stop": 1798177220314,
+          "result": "ok"
+        }
+      ],
+      "witnesses": [],
+      "committed": true
+    },
+    {
+      "topic": "orders7955f6300d",
+      "partition": 0,
+      "offset": 23,
+      "order": "2f66b058f49b486fa911f0375586b412",
+      "delivery": 1,
+      "trace": "c1ec8757f7cf15da0b468f185b57e51c",
+      "producer": "a8f875c8f820ad14",
+      "visible_ms": 1798177220461,
+      "segments": [
+        {
+          "kind": "acquire",
+          "trace": "c1ec8757f7cf15da0b468f185b57e51c",
+          "span": "25f67036278b5fc5",
+          "parent": "4e20cd6ff2f87937",
+          "start": 1798177220418,
+          "stop": 1798177220418,
+          "result": "ok"
+        },
+        {
+          "kind": "sql",
+          "trace": "c1ec8757f7cf15da0b468f185b57e51c",
+          "span": "8852bd1cb71f8a0d",
+          "parent": "4e20cd6ff2f87937",
+          "start": 1798177220418,
+          "stop": 1798177220418,
+          "result": "ok",
+          "pid": 96445
+        },
+        {
+          "kind": "server",
+          "trace": "c1ec8757f7cf15da0b468f185b57e51c",
+          "span": "4e20cd6ff2f87937",
+          "parent": "77637d49e10e59c0",
+          "start": 1798177220418,
+          "stop": 1798177220418,
+          "result": "ok"
+        },
+        {
+          "kind": "client",
+          "trace": "c1ec8757f7cf15da0b468f185b57e51c",
+          "span": "77637d49e10e59c0",
+          "parent": "4ed992d9e967d550",
+          "start": 1798177220417,
+          "stop": 1798177220419,
+          "result": "ok"
+        },
+        {
+          "kind": "consumer",
+          "trace": "c1ec8757f7cf15da0b468f185b57e51c",
+          "span": "4ed992d9e967d550",
+          "parent": "a8f875c8f820ad14",
+          "start": 1798177220417,
+          "stop": 1798177220460,
+          "result": "ok"
+        }
+      ],
+      "witnesses": [],
+      "committed": true
+    },
+    {
+      "topic": "orders7955f6300d",
+      "partition": 1,
+      "offset": 23,
+      "order": "522aa7ca80b845cfad10a2d075bcb6e7",
+      "delivery": 1,
+      "trace": "0943a5f61c2c01edb56f55110104c6b5",
+      "producer": "229ba5cd9a3724a4",
+      "visible_ms": 1798177220614,
+      "segments": [
+        {
+          "kind": "acquire",
+          "trace": "0943a5f61c2c01edb56f55110104c6b5",
+          "span": "cc700c8282692ee8",
+          "parent": "f35320709f7c3cc7",
+          "start": 1798177220567,
+          "stop": 1798177220567,
+          "result": "ok"
+        },
+        {
+          "kind": "sql",
+          "trace": "0943a5f61c2c01edb56f55110104c6b5",
+          "span": "b422a754b04957a0",
+          "parent": "f35320709f7c3cc7",
+          "start": 1798177220567,
+          "stop": 1798177220567,
+          "result": "ok",
+          "pid": 96446
+        },
+        {
+          "kind": "server",
+          "trace": "0943a5f61c2c01edb56f55110104c6b5",
+          "span": "f35320709f7c3cc7",
+          "parent": "4ec9572986ba020f",
+          "start": 1798177220567,
+          "stop": 1798177220567,
+          "result": "ok"
+        },
+        {
+          "kind": "client",
+          "trace": "0943a5f61c2c01edb56f55110104c6b5",
+          "span": "4ec9572986ba020f",
+          "parent": "5a8607e4322e4033",
+          "start": 1798177220566,
+          "stop": 1798177220568,
+          "result": "ok"
+        },
+        {
+          "kind": "consumer",
+          "trace": "0943a5f61c2c01edb56f55110104c6b5",
+          "span": "5a8607e4322e4033",
+          "parent": "229ba5cd9a3724a4",
+          "start": 1798177220566,
+          "stop": 1798177220613,
+          "result": "ok"
+        }
+      ],
+      "witnesses": [],
+      "committed": true
+    },
+    {
+      "topic": "orders7955f6300d",
+      "partition": 0,
+      "offset": 24,
+      "order": "de7a9dbb713c4562ba567c1378f1a3fd",
+      "delivery": 1,
+      "trace": "e3fa24d7f798ef3338e41efe57617d99",
+      "producer": "2cfe7cf3e006bf33",
+      "visible_ms": 1798177220761,
+      "segments": [
+        {
+          "kind": "acquire",
+          "trace": "e3fa24d7f798ef3338e41efe57617d99",
+          "span": "9c371e767d1db4c5",
+          "parent": "b0e56aaf4d890554",
+          "start": 1798177220712,
+          "stop": 1798177220712,
+          "result": "ok"
+        },
+        {
+          "kind": "sql",
+          "trace": "e3fa24d7f798ef3338e41efe57617d99",
+          "span": "69765475543a7433",
+          "parent": "b0e56aaf4d890554",
+          "start": 1798177220712,
+          "stop": 1798177220713,
+          "result": "ok",
+          "pid": 96445
+        },
+        {
+          "kind": "server",
+          "trace": "e3fa24d7f798ef3338e41efe57617d99",
+          "span": "b0e56aaf4d890554",
+          "parent": "534c8ff30f94b953",
+          "start": 1798177220712,
+          "stop": 1798177220713,
+          "result": "ok"
+        },
+        {
+          "kind": "client",
+          "trace": "e3fa24d7f798ef3338e41efe57617d99",
+          "span": "534c8ff30f94b953",
+          "parent": "5eb2126d435bc0ef",
+          "start": 1798177220711,
+          "stop": 1798177220714,
+          "result": "ok"
+        },
+        {
+          "kind": "consumer",
+          "trace": "e3fa24d7f798ef3338e41efe57617d99",
+          "span": "5eb2126d435bc0ef",
+          "parent": "2cfe7cf3e006bf33",
+          "start": 1798177220711,
+          "stop": 1798177220758,
+          "result": "ok"
+        }
+      ],
+      "witnesses": [],
+      "committed": true
+    },
+    {
+      "topic": "orders7955f6300d",
+      "partition": 1,
+      "offset": 24,
+      "order": "379ea430f9284fda98b669f3e862450e",
+      "delivery": 1,
+      "trace": "cd625707dcf2b6c8c8327a6f869f4749",
+      "producer": "2f838f55908222c0",
+      "visible_ms": 1798177220907,
+      "segments": [
+        {
+          "kind": "acquire",
+          "trace": "cd625707dcf2b6c8c8327a6f869f4749",
+          "span": "d04b0cf6d1a2cc2a",
+          "parent": "547ab443be5e08f2",
+          "start": 1798177220861,
+          "stop": 1798177220861,
+          "result": "ok"
+        },
+        {
+          "kind": "sql",
+          "trace": "cd625707dcf2b6c8c8327a6f869f4749",
+          "span": "01878954bcd000f7",
+          "parent": "547ab443be5e08f2",
+          "start": 1798177220861,
+          "stop": 1798177220862,
+          "result": "ok",
+          "pid": 96446
+        },
+        {
+          "kind": "server",
+          "trace": "cd625707dcf2b6c8c8327a6f869f4749",
+          "span": "547ab443be5e08f2",
+          "parent": "39de62489d426ee6",
+          "start": 1798177220861,
+          "stop": 1798177220862,
+          "result": "ok"
+        },
+        {
+          "kind": "client",
+          "trace": "cd625707dcf2b6c8c8327a6f869f4749",
+          "span": "39de62489d426ee6",
+          "parent": "f9b59b7162b23b41",
+          "start": 1798177220859,
+          "stop": 1798177220863,
+          "result": "ok"
+        },
+        {
+          "kind": "consumer",
+          "trace": "cd625707dcf2b6c8c8327a6f869f4749",
+          "span": "f9b59b7162b23b41",
+          "parent": "2f838f55908222c0",
+          "start": 1798177220859,
+          "stop": 1798177220903,
+          "result": "ok"
+        }
+      ],
+      "witnesses": [],
+      "committed": true
+    },
+    {
+      "topic": "orders7955f6300d",
+      "partition": 0,
+      "offset": 25,
+      "order": "e8827399fad7465eb5608cf16c3e5164",
+      "delivery": 1,
+      "trace": "cc66b362dca448456469ac848fd3a5e2",
+      "producer": "db3e6a8808885834",
+      "visible_ms": 1798177221055,
+      "segments": [
+        {
+          "kind": "acquire",
+          "trace": "cc66b362dca448456469ac848fd3a5e2",
+          "span": "c7cbf6f34b60d2b9",
+          "parent": "90bc56315648504b",
+          "start": 1798177221007,
+          "stop": 1798177221007,
+          "result": "ok"
+        },
+        {
+          "kind": "sql",
+          "trace": "cc66b362dca448456469ac848fd3a5e2",
+          "span": "5682e735f8e957c2",
+          "parent": "90bc56315648504b",
+          "start": 1798177221007,
+          "stop": 1798177221008,
+          "result": "ok",
+          "pid": 96445
+        },
+        {
+          "kind": "server",
+          "trace": "cc66b362dca448456469ac848fd3a5e2",
+          "span": "90bc56315648504b",
+          "parent": "6601e5610fd07452",
+          "start": 1798177221007,
+          "stop": 1798177221009,
+          "result": "ok"
+        },
+        {
+          "kind": "client",
+          "trace": "cc66b362dca448456469ac848fd3a5e2",
+          "span": "6601e5610fd07452",
+          "parent": "337c93565fcee6c0",
+          "start": 1798177221006,
+          "stop": 1798177221009,
+          "result": "ok"
+        },
+        {
+          "kind": "consumer",
+          "trace": "cc66b362dca448456469ac848fd3a5e2",
+          "span": "337c93565fcee6c0",
+          "parent": "db3e6a8808885834",
+          "start": 1798177221005,
+          "stop": 1798177221053,
+          "result": "ok"
+        }
+      ],
+      "witnesses": [],
+      "committed": true
+    },
+    {
+      "topic": "orders7955f6300d",
+      "partition": 1,
+      "offset": 25,
+      "order": "0387587241cb469db54baa5439f7bee2",
+      "delivery": 1,
+      "trace": "9b3465b13804a69a07de2e5938ed4449",
+      "producer": "419cb841e6de0b6c",
+      "visible_ms": 1798177221207,
+      "segments": [
+        {
+          "kind": "acquire",
+          "trace": "9b3465b13804a69a07de2e5938ed4449",
+          "span": "309a78c0bb0a7daa",
+          "parent": "8a657198d4cea465",
+          "start": 1798177221154,
+          "stop": 1798177221154,
+          "result": "ok"
+        },
+        {
+          "kind": "sql",
+          "trace": "9b3465b13804a69a07de2e5938ed4449",
+          "span": "b8151bd2c1e50493",
+          "parent": "8a657198d4cea465",
+          "start": 1798177221154,
+          "stop": 1798177221155,
+          "result": "ok",
+          "pid": 96446
+        },
+        {
+          "kind": "server",
+          "trace": "9b3465b13804a69a07de2e5938ed4449",
+          "span": "8a657198d4cea465",
+          "parent": "0eda82f3869245b1",
+          "start": 1798177221154,
+          "stop": 1798177221155,
+          "result": "ok"
+        },
+        {
+          "kind": "client",
+          "trace": "9b3465b13804a69a07de2e5938ed4449",
+          "span": "0eda82f3869245b1",
+          "parent": "03ba41b04cd46d86",
+          "start": 1798177221152,
+          "stop": 1798177221159,
+          "result": "ok"
+        },
+        {
+          "kind": "consumer",
+          "trace": "9b3465b13804a69a07de2e5938ed4449",
+          "span": "03ba41b04cd46d86",
+          "parent": "419cb841e6de0b6c",
+          "start": 1798177221152,
+          "stop": 1798177221204,
+          "result": "ok"
+        }
+      ],
+      "witnesses": [],
+      "committed": true
+    },
+    {
+      "topic": "orders7955f6300d",
+      "partition": 0,
+      "offset": 26,
+      "order": "f6c7cf6b9fcb4cb19d1766f1560b7969",
+      "delivery": 1,
+      "trace": "ea5648cb7979b7f23bbb280a5f5683a9",
+      "producer": "d62405247deee830",
+      "visible_ms": 1798177221345,
+      "segments": [
+        {
+          "kind": "acquire",
+          "trace": "ea5648cb7979b7f23bbb280a5f5683a9",
+          "span": "af5865df374b431f",
+          "parent": "b9e5026b552270e6",
+          "start": 1798177221301,
+          "stop": 1798177221301,
+          "result": "ok"
+        },
+        {
+          "kind": "sql",
+          "trace": "ea5648cb7979b7f23bbb280a5f5683a9",
+          "span": "8a040f4f2522dc4d",
+          "parent": "b9e5026b552270e6",
+          "start": 1798177221301,
+          "stop": 1798177221302,
+          "result": "ok",
+          "pid": 96445
+        },
+        {
+          "kind": "server",
+          "trace": "ea5648cb7979b7f23bbb280a5f5683a9",
+          "span": "b9e5026b552270e6",
+          "parent": "5c865a716a9a016a",
+          "start": 1798177221301,
+          "stop": 1798177221302,
+          "result": "ok"
+        },
+        {
+          "kind": "client",
+          "trace": "ea5648cb7979b7f23bbb280a5f5683a9",
+          "span": "5c865a716a9a016a",
+          "parent": "bb55a4bb2dedb707",
+          "start": 1798177221300,
+          "stop": 1798177221302,
+          "result": "ok"
+        },
+        {
+          "kind": "consumer",
+          "trace": "ea5648cb7979b7f23bbb280a5f5683a9",
+          "span": "bb55a4bb2dedb707",
+          "parent": "d62405247deee830",
+          "start": 1798177221300,
+          "stop": 1798177221343,
+          "result": "ok"
+        }
+      ],
+      "witnesses": [],
+      "committed": true
+    },
+    {
+      "topic": "orders7955f6300d",
+      "partition": 1,
+      "offset": 26,
+      "order": "f0d90c0e808e403d801767dfe5e2e174",
+      "delivery": 1,
+      "trace": "1a1def8c82b5a465d8f4f87cd9fd395a",
+      "producer": "54631d00f7d23d77",
+      "visible_ms": 1798177221499,
+      "segments": [
+        {
+          "kind": "acquire",
+          "trace": "1a1def8c82b5a465d8f4f87cd9fd395a",
+          "span": "a9c8d243cada63e4",
+          "parent": "d66b4d278f4b7bfb",
+          "start": 1798177221451,
+          "stop": 1798177221451,
+          "result": "ok"
+        },
+        {
+          "kind": "sql",
+          "trace": "1a1def8c82b5a465d8f4f87cd9fd395a",
+          "span": "ec6d778cd09fdfe3",
+          "parent": "d66b4d278f4b7bfb",
+          "start": 1798177221451,
+          "stop": 1798177221453,
+          "result": "ok",
+          "pid": 96446
+        },
+        {
+          "kind": "server",
+          "trace": "1a1def8c82b5a465d8f4f87cd9fd395a",
+          "span": "d66b4d278f4b7bfb",
+          "parent": "9624d5a3790a121a",
+          "start": 1798177221450,
+          "stop": 1798177221453,
+          "result": "ok"
+        },
+        {
+          "kind": "client",
+          "trace": "1a1def8c82b5a465d8f4f87cd9fd395a",
+          "span": "9624d5a3790a121a",
+          "parent": "dd508caf1354eb71",
+          "start": 1798177221448,
+          "stop": 1798177221454,
+          "result": "ok"
+        },
+        {
+          "kind": "consumer",
+          "trace": "1a1def8c82b5a465d8f4f87cd9fd395a",
+          "span": "dd508caf1354eb71",
+          "parent": "54631d00f7d23d77",
+          "start": 1798177221448,
+          "stop": 1798177221496,
+          "result": "ok"
+        }
+      ],
+      "witnesses": [],
+      "committed": true
+    },
+    {
+      "topic": "orders7955f6300d",
+      "partition": 0,
+      "offset": 27,
+      "order": "7879bbad23704843b68527613211667c",
+      "delivery": 1,
+      "trace": "f6bdbd60d470a9639fa34260033f9541",
+      "producer": "e46403c59b5a2b4a",
+      "visible_ms": 1798177221643,
+      "segments": [
+        {
+          "kind": "acquire",
+          "trace": "f6bdbd60d470a9639fa34260033f9541",
+          "span": "494759d2b02d1cf6",
+          "parent": "11a80eaeac5cfd22",
+          "start": 1798177221595,
+          "stop": 1798177221595,
+          "result": "ok"
+        },
+        {
+          "kind": "sql",
+          "trace": "f6bdbd60d470a9639fa34260033f9541",
+          "span": "d52fd8914c7a8587",
+          "parent": "11a80eaeac5cfd22",
+          "start": 1798177221595,
+          "stop": 1798177221596,
+          "result": "ok",
+          "pid": 96445
+        },
+        {
+          "kind": "server",
+          "trace": "f6bdbd60d470a9639fa34260033f9541",
+          "span": "11a80eaeac5cfd22",
+          "parent": "c8fefa6992d8b0a5",
+          "start": 1798177221595,
+          "stop": 1798177221596,
+          "result": "ok"
+        },
+        {
+          "kind": "client",
+          "trace": "f6bdbd60d470a9639fa34260033f9541",
+          "span": "c8fefa6992d8b0a5",
+          "parent": "9ca3febbf0ff9608",
+          "start": 1798177221594,
+          "stop": 1798177221596,
+          "result": "ok"
+        },
+        {
+          "kind": "consumer",
+          "trace": "f6bdbd60d470a9639fa34260033f9541",
+          "span": "9ca3febbf0ff9608",
+          "parent": "e46403c59b5a2b4a",
+          "start": 1798177221594,
+          "stop": 1798177221642,
+          "result": "ok"
+        }
+      ],
+      "witnesses": [],
+      "committed": true
+    },
+    {
+      "topic": "orders7955f6300d",
+      "partition": 1,
+      "offset": 27,
+      "order": "d0ab4907331d43a791294da72e57a893",
+      "delivery": 1,
+      "trace": "69d42a735fef7af21ecae63df86b6712",
+      "producer": "a13e54192bfb0709",
+      "visible_ms": 1798177221783,
+      "segments": [
+        {
+          "kind": "acquire",
+          "trace": "69d42a735fef7af21ecae63df86b6712",
+          "span": "0b7cac19095ef24a",
+          "parent": "c882861ec6d12381",
+          "start": 1798177221739,
+          "stop": 1798177221739,
+          "result": "ok"
+        },
+        {
+          "kind": "sql",
+          "trace": "69d42a735fef7af21ecae63df86b6712",
+          "span": "460ed589cce6abc2",
+          "parent": "c882861ec6d12381",
+          "start": 1798177221739,
+          "stop": 1798177221740,
+          "result": "ok",
+          "pid": 96446
+        },
+        {
+          "kind": "server",
+          "trace": "69d42a735fef7af21ecae63df86b6712",
+          "span": "c882861ec6d12381",
+          "parent": "3655042632120a8e",
+          "start": 1798177221739,
+          "stop": 1798177221740,
+          "result": "ok"
+        },
+        {
+          "kind": "client",
+          "trace": "69d42a735fef7af21ecae63df86b6712",
+          "span": "3655042632120a8e",
+          "parent": "390d25584a50f1f5",
+          "start": 1798177221738,
+          "stop": 1798177221740,
+          "result": "ok"
+        },
+        {
+          "kind": "consumer",
+          "trace": "69d42a735fef7af21ecae63df86b6712",
+          "span": "390d25584a50f1f5",
+          "parent": "a13e54192bfb0709",
+          "start": 1798177221738,
+          "stop": 1798177221781,
+          "result": "ok"
+        }
+      ],
+      "witnesses": [],
+      "committed": true
+    },
+    {
+      "topic": "orders7955f6300d",
+      "partition": 0,
+      "offset": 28,
+      "order": "c9b93dde3a9744a1a509bcb8625b771d",
+      "delivery": 1,
+      "trace": "b8aae262287304b9a33d3c1c360d39b6",
+      "producer": "e7ca0130413e995c",
+      "visible_ms": 1798177221935,
+      "segments": [
+        {
+          "kind": "acquire",
+          "trace": "b8aae262287304b9a33d3c1c360d39b6",
+          "span": "250c6d81782bed44",
+          "parent": "32b59c61788af812",
+          "start": 1798177221887,
+          "stop": 1798177221887,
+          "result": "ok"
+        },
+        {
+          "kind": "sql",
+          "trace": "b8aae262287304b9a33d3c1c360d39b6",
+          "span": "d10bac6c2422273b",
+          "parent": "32b59c61788af812",
+          "start": 1798177221887,
+          "stop": 1798177221888,
+          "result": "ok",
+          "pid": 96445
+        },
+        {
+          "kind": "server",
+          "trace": "b8aae262287304b9a33d3c1c360d39b6",
+          "span": "32b59c61788af812",
+          "parent": "d6fce4b449b479bb",
+          "start": 1798177221887,
+          "stop": 1798177221888,
+          "result": "ok"
+        },
+        {
+          "kind": "client",
+          "trace": "b8aae262287304b9a33d3c1c360d39b6",
+          "span": "d6fce4b449b479bb",
+          "parent": "7c7f2f7e89f8671f",
+          "start": 1798177221886,
+          "stop": 1798177221888,
+          "result": "ok"
+        },
+        {
+          "kind": "consumer",
+          "trace": "b8aae262287304b9a33d3c1c360d39b6",
+          "span": "7c7f2f7e89f8671f",
+          "parent": "e7ca0130413e995c",
+          "start": 1798177221886,
+          "stop": 1798177221932,
+          "result": "ok"
+        }
+      ],
+      "witnesses": [],
+      "committed": true
+    },
+    {
+      "topic": "orders7955f6300d",
+      "partition": 1,
+      "offset": 28,
+      "order": "f8718c1a6c7b44fa8b10b21066007693",
+      "delivery": 1,
+      "trace": "214edb9eda19486b028dfdb56d1fa26a",
+      "producer": "87426439f513c653",
+      "visible_ms": 1798177222094,
+      "segments": [
+        {
+          "kind": "acquire",
+          "trace": "214edb9eda19486b028dfdb56d1fa26a",
+          "span": "fad4b7f524605194",
+          "parent": "5200f64c242d35cc",
+          "start": 1798177222035,
+          "stop": 1798177222035,
+          "result": "ok"
+        },
+        {
+          "kind": "sql",
+          "trace": "214edb9eda19486b028dfdb56d1fa26a",
+          "span": "96c9cb6142349886",
+          "parent": "5200f64c242d35cc",
+          "start": 1798177222035,
+          "stop": 1798177222035,
+          "result": "ok",
+          "pid": 96446
+        },
+        {
+          "kind": "server",
+          "trace": "214edb9eda19486b028dfdb56d1fa26a",
+          "span": "5200f64c242d35cc",
+          "parent": "833bb58b787c3c3a",
+          "start": 1798177222035,
+          "stop": 1798177222035,
+          "result": "ok"
+        },
+        {
+          "kind": "client",
+          "trace": "214edb9eda19486b028dfdb56d1fa26a",
+          "span": "833bb58b787c3c3a",
+          "parent": "6dd5b6674a5926ed",
+          "start": 1798177222034,
+          "stop": 1798177222036,
+          "result": "ok"
+        },
+        {
+          "kind": "consumer",
+          "trace": "214edb9eda19486b028dfdb56d1fa26a",
+          "span": "6dd5b6674a5926ed",
+          "parent": "87426439f513c653",
+          "start": 1798177222034,
+          "stop": 1798177222081,
+          "result": "ok"
+        }
+      ],
+      "witnesses": [],
+      "committed": true
+    },
+    {
+      "topic": "orders7955f6300d",
+      "partition": 0,
+      "offset": 29,
+      "order": "d6b4654a69ab48f6a9ad2e7940c67c71",
+      "delivery": 1,
+      "trace": "1ea32d6d1bfa1263d92d3d70e5124862",
+      "producer": "c48a4d1cfbd72e30",
+      "visible_ms": 1798177222328,
+      "segments": [
+        {
+          "kind": "acquire",
+          "trace": "1ea32d6d1bfa1263d92d3d70e5124862",
+          "span": "2a0b9d7753cd3dff",
+          "parent": "7bbf4d04254fa802",
+          "start": 1798177222269,
+          "stop": 1798177222269,
+          "result": "ok"
+        },
+        {
+          "kind": "sql",
+          "trace": "1ea32d6d1bfa1263d92d3d70e5124862",
+          "span": "b30aa344c58fa7d1",
+          "parent": "7bbf4d04254fa802",
+          "start": 1798177222270,
+          "stop": 1798177222277,
+          "result": "ok",
+          "pid": 96445
+        },
+        {
+          "kind": "server",
+          "trace": "1ea32d6d1bfa1263d92d3d70e5124862",
+          "span": "7bbf4d04254fa802",
+          "parent": "dd16e2e2585417ea",
+          "start": 1798177222268,
+          "stop": 1798177222277,
+          "result": "ok"
+        },
+        {
+          "kind": "client",
+          "trace": "1ea32d6d1bfa1263d92d3d70e5124862",
+          "span": "dd16e2e2585417ea",
+          "parent": "ab273c8724c665d9",
+          "start": 1798177222240,
+          "stop": 1798177222278,
+          "result": "ok"
+        },
+        {
+          "kind": "consumer",
+          "trace": "1ea32d6d1bfa1263d92d3d70e5124862",
+          "span": "ab273c8724c665d9",
+          "parent": "c48a4d1cfbd72e30",
+          "start": 1798177222240,
+          "stop": 1798177222325,
+          "result": "ok"
+        }
+      ],
+      "witnesses": [],
+      "committed": true
+    },
+    {
+      "topic": "orders7955f6300d",
+      "partition": 1,
+      "offset": 29,
+      "order": "065a2a887f22400494e7547bb68d4c8b",
+      "delivery": 1,
+      "trace": "a0fd2dfcbe525acf9a54c6655baaf79b",
+      "producer": "73bf207f5395f7c0",
+      "visible_ms": 1798177222453,
+      "segments": [
+        {
+          "kind": "acquire",
+          "trace": "a0fd2dfcbe525acf9a54c6655baaf79b",
+          "span": "5cac238e57399976",
+          "parent": "66d7538357630ec6",
+          "start": 1798177222351,
+          "stop": 1798177222351,
+          "result": "ok"
+        },
+        {
+          "kind": "sql",
+          "trace": "a0fd2dfcbe525acf9a54c6655baaf79b",
+          "span": "2041b4c39fdbd9b9",
+          "parent": "66d7538357630ec6",
+          "start": 1798177222351,
+          "stop": 1798177222352,
+          "result": "ok",
+          "pid": 96446
+        },
+        {
+          "kind": "server",
+          "trace": "a0fd2dfcbe525acf9a54c6655baaf79b",
+          "span": "66d7538357630ec6",
+          "parent": "7dd80894cd420178",
+          "start": 1798177222351,
+          "stop": 1798177222352,
+          "result": "ok"
+        },
+        {
+          "kind": "client",
+          "trace": "a0fd2dfcbe525acf9a54c6655baaf79b",
+          "span": "7dd80894cd420178",
+          "parent": "5658c32b796e0fd0",
+          "start": 1798177222347,
+          "stop": 1798177222353,
+          "result": "ok"
+        },
+        {
+          "kind": "consumer",
+          "trace": "a0fd2dfcbe525acf9a54c6655baaf79b",
+          "span": "5658c32b796e0fd0",
+          "parent": "73bf207f5395f7c0",
+          "start": 1798177222347,
+          "stop": 1798177222400,
+          "result": "ok"
+        }
+      ],
+      "witnesses": [],
+      "committed": true
+    },
+    {
+      "topic": "orders7955f6300d",
+      "partition": 0,
+      "offset": 30,
+      "order": "9f8337b4f3634003a515d9579464c83f",
+      "delivery": 1,
+      "trace": "97c6aeff0fef13c1c19aae351766f857",
+      "producer": "5e5d0c7f1e69163b",
+      "visible_ms": 1798177222555,
+      "segments": [
+        {
+          "kind": "acquire",
+          "trace": "97c6aeff0fef13c1c19aae351766f857",
+          "span": "86d859077a9ff5ae",
+          "parent": "e3d506360d116ec2",
+          "start": 1798177222495,
+          "stop": 1798177222495,
+          "result": "ok"
+        },
+        {
+          "kind": "sql",
+          "trace": "97c6aeff0fef13c1c19aae351766f857",
+          "span": "9ec2edb9babbd8d5",
+          "parent": "e3d506360d116ec2",
+          "start": 1798177222495,
+          "stop": 1798177222500,
+          "result": "ok",
+          "pid": 96445
+        },
+        {
+          "kind": "server",
+          "trace": "97c6aeff0fef13c1c19aae351766f857",
+          "span": "e3d506360d116ec2",
+          "parent": "ffe82b48c8ae530d",
+          "start": 1798177222495,
+          "stop": 1798177222502,
+          "result": "ok"
+        },
+        {
+          "kind": "client",
+          "trace": "97c6aeff0fef13c1c19aae351766f857",
+          "span": "ffe82b48c8ae530d",
+          "parent": "7f4bc1573ace4893",
+          "start": 1798177222491,
+          "stop": 1798177222502,
+          "result": "ok"
+        },
+        {
+          "kind": "consumer",
+          "trace": "97c6aeff0fef13c1c19aae351766f857",
+          "span": "7f4bc1573ace4893",
+          "parent": "5e5d0c7f1e69163b",
+          "start": 1798177222491,
+          "stop": 1798177222548,
+          "result": "ok"
+        }
+      ],
+      "witnesses": [],
+      "committed": true
+    },
+    {
+      "topic": "orders7955f6300d",
+      "partition": 1,
+      "offset": 30,
+      "order": "915877a8b96944969e43167de5bb6242",
+      "delivery": 1,
+      "trace": "a5258e7ebca9d288c00be7c3f94d076d",
+      "producer": "8d6ab56a4907c740",
+      "visible_ms": 1798177222692,
+      "segments": [
+        {
+          "kind": "acquire",
+          "trace": "a5258e7ebca9d288c00be7c3f94d076d",
+          "span": "c2b3469720aaeb99",
+          "parent": "ac2759438ac57497",
+          "start": 1798177222641,
+          "stop": 1798177222641,
+          "result": "ok"
+        },
+        {
+          "kind": "sql",
+          "trace": "a5258e7ebca9d288c00be7c3f94d076d",
+          "span": "f8ba9ac6d8576385",
+          "parent": "ac2759438ac57497",
+          "start": 1798177222641,
+          "stop": 1798177222642,
+          "result": "ok",
+          "pid": 96446
+        },
+        {
+          "kind": "server",
+          "trace": "a5258e7ebca9d288c00be7c3f94d076d",
+          "span": "ac2759438ac57497",
+          "parent": "88006957c3739203",
+          "start": 1798177222641,
+          "stop": 1798177222643,
+          "result": "ok"
+        },
+        {
+          "kind": "client",
+          "trace": "a5258e7ebca9d288c00be7c3f94d076d",
+          "span": "88006957c3739203",
+          "parent": "6f3867274b2203f1",
+          "start": 1798177222640,
+          "stop": 1798177222644,
+          "result": "ok"
+        },
+        {
+          "kind": "consumer",
+          "trace": "a5258e7ebca9d288c00be7c3f94d076d",
+          "span": "6f3867274b2203f1",
+          "parent": "8d6ab56a4907c740",
+          "start": 1798177222640,
+          "stop": 1798177222688,
+          "result": "ok"
+        }
+      ],
+      "witnesses": [],
+      "committed": true
+    },
+    {
+      "topic": "orders7955f6300d",
+      "partition": 0,
+      "offset": 31,
+      "order": "32d6211b10264ae497865883e5f4ca09",
+      "delivery": 1,
+      "trace": "4d5d4471d269a101f8985879e7d9c6c8",
+      "producer": "27c8cff9b0c75f3b",
+      "visible_ms": 1798177222854,
+      "segments": [
+        {
+          "kind": "acquire",
+          "trace": "4d5d4471d269a101f8985879e7d9c6c8",
+          "span": "0a396e9385a2a214",
+          "parent": "0ea5e7d53f288255",
+          "start": 1798177222803,
+          "stop": 1798177222803,
+          "result": "ok"
+        },
+        {
+          "kind": "sql",
+          "trace": "4d5d4471d269a101f8985879e7d9c6c8",
+          "span": "63db135b7317c029",
+          "parent": "0ea5e7d53f288255",
+          "start": 1798177222803,
+          "stop": 1798177222805,
+          "result": "ok",
+          "pid": 96445
+        },
+        {
+          "kind": "server",
+          "trace": "4d5d4471d269a101f8985879e7d9c6c8",
+          "span": "0ea5e7d53f288255",
+          "parent": "421d5f330bd109aa",
+          "start": 1798177222803,
+          "stop": 1798177222805,
+          "result": "ok"
+        },
+        {
+          "kind": "client",
+          "trace": "4d5d4471d269a101f8985879e7d9c6c8",
+          "span": "421d5f330bd109aa",
+          "parent": "513b8483d0144875",
+          "start": 1798177222802,
+          "stop": 1798177222807,
+          "result": "ok"
+        },
+        {
+          "kind": "consumer",
+          "trace": "4d5d4471d269a101f8985879e7d9c6c8",
+          "span": "513b8483d0144875",
+          "parent": "27c8cff9b0c75f3b",
+          "start": 1798177222802,
+          "stop": 1798177222850,
+          "result": "ok"
+        }
+      ],
+      "witnesses": [],
+      "committed": true
+    },
+    {
+      "topic": "orders7955f6300d",
+      "partition": 1,
+      "offset": 31,
+      "order": "7b47384e5a424b5791120369a8dfa048",
+      "delivery": 1,
+      "trace": "2a805ce6ae6055262779e67e4db88646",
+      "producer": "ff6bf2e9f0ce1366",
+      "visible_ms": 1798177223018,
+      "segments": [
+        {
+          "kind": "acquire",
+          "trace": "2a805ce6ae6055262779e67e4db88646",
+          "span": "01748349739594f4",
+          "parent": "de53026439c252d1",
+          "start": 1798177222956,
+          "stop": 1798177222956,
+          "result": "ok"
+        },
+        {
+          "kind": "sql",
+          "trace": "2a805ce6ae6055262779e67e4db88646",
+          "span": "7d36e1ffe74d3734",
+          "parent": "de53026439c252d1",
+          "start": 1798177222957,
+          "stop": 1798177222967,
+          "result": "ok",
+          "pid": 96446
+        },
+        {
+          "kind": "server",
+          "trace": "2a805ce6ae6055262779e67e4db88646",
+          "span": "de53026439c252d1",
+          "parent": "ee2be08d08762c48",
+          "start": 1798177222956,
+          "stop": 1798177222967,
+          "result": "ok"
+        },
+        {
+          "kind": "client",
+          "trace": "2a805ce6ae6055262779e67e4db88646",
+          "span": "ee2be08d08762c48",
+          "parent": "476dae8a2f424ee0",
+          "start": 1798177222949,
+          "stop": 1798177222968,
+          "result": "ok"
+        },
+        {
+          "kind": "consumer",
+          "trace": "2a805ce6ae6055262779e67e4db88646",
+          "span": "476dae8a2f424ee0",
+          "parent": "ff6bf2e9f0ce1366",
+          "start": 1798177222948,
+          "stop": 1798177223013,
+          "result": "ok"
+        }
+      ],
+      "witnesses": [],
+      "committed": true
+    },
+    {
+      "topic": "orders7955f6300d",
+      "partition": 0,
+      "offset": 32,
+      "order": "27934c532c0b452bb1b7347e5c18dfc5",
+      "delivery": 1,
+      "trace": "d91776cbf9b005fcdc02b79255bccd78",
+      "producer": "21e2a65fc131402d",
+      "visible_ms": 1798177223130,
+      "segments": [
+        {
+          "kind": "acquire",
+          "trace": "d91776cbf9b005fcdc02b79255bccd78",
+          "span": "926aa5c104811135",
+          "parent": "c4f5bdb76143adac",
+          "start": 1798177223082,
+          "stop": 1798177223082,
+          "result": "ok"
+        },
+        {
+          "kind": "sql",
+          "trace": "d91776cbf9b005fcdc02b79255bccd78",
+          "span": "60007563938a8419",
+          "parent": "c4f5bdb76143adac",
+          "start": 1798177223082,
+          "stop": 1798177223083,
+          "result": "ok",
+          "pid": 96445
+        },
+        {
+          "kind": "server",
+          "trace": "d91776cbf9b005fcdc02b79255bccd78",
+          "span": "c4f5bdb76143adac",
+          "parent": "eff1cdf736e76595",
+          "start": 1798177223081,
+          "stop": 1798177223083,
+          "result": "ok"
+        },
+        {
+          "kind": "client",
+          "trace": "d91776cbf9b005fcdc02b79255bccd78",
+          "span": "eff1cdf736e76595",
+          "parent": "aeaa1a4bd6c5ba62",
+          "start": 1798177223080,
+          "stop": 1798177223083,
+          "result": "ok"
+        },
+        {
+          "kind": "consumer",
+          "trace": "d91776cbf9b005fcdc02b79255bccd78",
+          "span": "aeaa1a4bd6c5ba62",
+          "parent": "21e2a65fc131402d",
+          "start": 1798177223080,
+          "stop": 1798177223128,
+          "result": "ok"
+        }
+      ],
+      "witnesses": [],
+      "committed": true
+    },
+    {
+      "topic": "orders7955f6300d",
+      "partition": 1,
+      "offset": 32,
+      "order": "b903f82dd8a24a50b463f8ad678fa3f3",
+      "delivery": 1,
+      "trace": "e8c57aed3c0fd3ee64eedba029113dda",
+      "producer": "72079d69ea094b9c",
+      "visible_ms": 1798177223272,
+      "segments": [
+        {
+          "kind": "acquire",
+          "trace": "e8c57aed3c0fd3ee64eedba029113dda",
+          "span": "5f57dcfe7ac36fd4",
+          "parent": "abf9ed3bd22753c9",
+          "start": 1798177223226,
+          "stop": 1798177223226,
+          "result": "ok"
+        },
+        {
+          "kind": "sql",
+          "trace": "e8c57aed3c0fd3ee64eedba029113dda",
+          "span": "55dc538f19ee5773",
+          "parent": "abf9ed3bd22753c9",
+          "start": 1798177223226,
+          "stop": 1798177223226,
+          "result": "ok",
+          "pid": 96446
+        },
+        {
+          "kind": "server",
+          "trace": "e8c57aed3c0fd3ee64eedba029113dda",
+          "span": "abf9ed3bd22753c9",
+          "parent": "1a0ac90cd62f510c",
+          "start": 1798177223226,
+          "stop": 1798177223227,
+          "result": "ok"
+        },
+        {
+          "kind": "client",
+          "trace": "e8c57aed3c0fd3ee64eedba029113dda",
+          "span": "1a0ac90cd62f510c",
+          "parent": "fdcd0542ca6ca2d3",
+          "start": 1798177223225,
+          "stop": 1798177223227,
+          "result": "ok"
+        },
+        {
+          "kind": "consumer",
+          "trace": "e8c57aed3c0fd3ee64eedba029113dda",
+          "span": "fdcd0542ca6ca2d3",
+          "parent": "72079d69ea094b9c",
+          "start": 1798177223225,
+          "stop": 1798177223270,
+          "result": "ok"
+        }
+      ],
+      "witnesses": [],
+      "committed": true
+    },
+    {
+      "topic": "orders7955f6300d",
+      "partition": 0,
+      "offset": 33,
+      "order": "32c4ef918b5749839a4f4b225cac8e51",
+      "delivery": 1,
+      "trace": "c759766069046da2e73d75ef61c865f4",
+      "producer": "8e7736ed99fd1e57",
+      "visible_ms": 1798177223416,
+      "segments": [
+        {
+          "kind": "acquire",
+          "trace": "c759766069046da2e73d75ef61c865f4",
+          "span": "28e685adfed9cb7a",
+          "parent": "3e60e1807f29587f",
+          "start": 1798177223372,
+          "stop": 1798177223372,
+          "result": "ok"
+        },
+        {
+          "kind": "sql",
+          "trace": "c759766069046da2e73d75ef61c865f4",
+          "span": "2a02da4c24e46b3c",
+          "parent": "3e60e1807f29587f",
+          "start": 1798177223372,
+          "stop": 1798177223373,
+          "result": "ok",
+          "pid": 96445
+        },
+        {
+          "kind": "server",
+          "trace": "c759766069046da2e73d75ef61c865f4",
+          "span": "3e60e1807f29587f",
+          "parent": "70503c3009b4fff0",
+          "start": 1798177223372,
+          "stop": 1798177223373,
+          "result": "ok"
+        },
+        {
+          "kind": "client",
+          "trace": "c759766069046da2e73d75ef61c865f4",
+          "span": "70503c3009b4fff0",
+          "parent": "1b898062b436183b",
+          "start": 1798177223371,
+          "stop": 1798177223373,
+          "result": "ok"
+        },
+        {
+          "kind": "consumer",
+          "trace": "c759766069046da2e73d75ef61c865f4",
+          "span": "1b898062b436183b",
+          "parent": "8e7736ed99fd1e57",
+          "start": 1798177223371,
+          "stop": 1798177223414,
+          "result": "ok"
+        }
+      ],
+      "witnesses": [],
+      "committed": true
+    },
+    {
+      "topic": "orders7955f6300d",
+      "partition": 1,
+      "offset": 33,
+      "order": "93a32e69959346169cf17e29bdc5b130",
+      "delivery": 1,
+      "trace": "8bf17890292c5072969b84e7810ebb29",
+      "producer": "6a27fc28b0be3d0b",
+      "visible_ms": 1798177223565,
+      "segments": [
+        {
+          "kind": "acquire",
+          "trace": "8bf17890292c5072969b84e7810ebb29",
+          "span": "b2488827f7226f07",
+          "parent": "c71de7addfd2040f",
+          "start": 1798177223518,
+          "stop": 1798177223518,
+          "result": "ok"
+        },
+        {
+          "kind": "sql",
+          "trace": "8bf17890292c5072969b84e7810ebb29",
+          "span": "a9741d456ac5dd21",
+          "parent": "c71de7addfd2040f",
+          "start": 1798177223518,
+          "stop": 1798177223519,
+          "result": "ok",
+          "pid": 96446
+        },
+        {
+          "kind": "server",
+          "trace": "8bf17890292c5072969b84e7810ebb29",
+          "span": "c71de7addfd2040f",
+          "parent": "8edd54e05b7ff1bf",
+          "start": 1798177223518,
+          "stop": 1798177223519,
+          "result": "ok"
+        },
+        {
+          "kind": "client",
+          "trace": "8bf17890292c5072969b84e7810ebb29",
+          "span": "8edd54e05b7ff1bf",
+          "parent": "3f57146e2d51701c",
+          "start": 1798177223517,
+          "stop": 1798177223519,
+          "result": "ok"
+        },
+        {
+          "kind": "consumer",
+          "trace": "8bf17890292c5072969b84e7810ebb29",
+          "span": "3f57146e2d51701c",
+          "parent": "6a27fc28b0be3d0b",
+          "start": 1798177223517,
+          "stop": 1798177223563,
+          "result": "ok"
+        }
+      ],
+      "witnesses": [],
+      "committed": true
+    },
+    {
+      "topic": "orders7955f6300d",
+      "partition": 0,
+      "offset": 34,
+      "order": "50bdf61eb87a4b56b7dbe0fe33c3d442",
+      "delivery": 1,
+      "trace": "7ae49622ca7481049981d6405cae69ae",
+      "producer": "2111d77a973cc2a6",
+      "visible_ms": 1798177223712,
+      "segments": [
+        {
+          "kind": "acquire",
+          "trace": "7ae49622ca7481049981d6405cae69ae",
+          "span": "019c2ce160592841",
+          "parent": "23832b6e13e3acad",
+          "start": 1798177223667,
+          "stop": 1798177223667,
+          "result": "ok"
+        },
+        {
+          "kind": "sql",
+          "trace": "7ae49622ca7481049981d6405cae69ae",
+          "span": "e884235d059d6126",
+          "parent": "23832b6e13e3acad",
+          "start": 1798177223667,
+          "stop": 1798177223668,
+          "result": "ok",
+          "pid": 96445
+        },
+        {
+          "kind": "server",
+          "trace": "7ae49622ca7481049981d6405cae69ae",
+          "span": "23832b6e13e3acad",
+          "parent": "aba526282bf25637",
+          "start": 1798177223667,
+          "stop": 1798177223668,
+          "result": "ok"
+        },
+        {
+          "kind": "client",
+          "trace": "7ae49622ca7481049981d6405cae69ae",
+          "span": "aba526282bf25637",
+          "parent": "dc97295213688690",
+          "start": 1798177223665,
+          "stop": 1798177223668,
+          "result": "ok"
+        },
+        {
+          "kind": "consumer",
+          "trace": "7ae49622ca7481049981d6405cae69ae",
+          "span": "dc97295213688690",
+          "parent": "2111d77a973cc2a6",
+          "start": 1798177223665,
+          "stop": 1798177223711,
+          "result": "ok"
+        }
+      ],
+      "witnesses": [],
+      "committed": true
+    },
+    {
+      "topic": "orders7955f6300d",
+      "partition": 1,
+      "offset": 34,
+      "order": "b2c12509d5c44a67b6d5ef8290ce54ac",
+      "delivery": 1,
+      "trace": "90e2d52a3a1eaba1e1f7212a0f8b2c6d",
+      "producer": "1ea11e41d7df67da",
+      "visible_ms": 1798177224162,
+      "segments": [
+        {
+          "kind": "acquire",
+          "trace": "90e2d52a3a1eaba1e1f7212a0f8b2c6d",
+          "span": "7643ef4219a3653d",
+          "parent": "2cd3b38cf2fce6d9",
+          "start": 1798177223816,
+          "stop": 1798177224112,
+          "result": "ok"
+        },
+        {
+          "kind": "sql",
+          "trace": "90e2d52a3a1eaba1e1f7212a0f8b2c6d",
+          "span": "2e3ef370e7e29e0d",
+          "parent": "2cd3b38cf2fce6d9",
+          "start": 1798177224113,
+          "stop": 1798177224114,
+          "result": "ok",
+          "pid": 96445
+        },
+        {
+          "kind": "server",
+          "trace": "90e2d52a3a1eaba1e1f7212a0f8b2c6d",
+          "span": "2cd3b38cf2fce6d9",
+          "parent": "24d868fd376a313c",
+          "start": 1798177223816,
+          "stop": 1798177224114,
+          "result": "ok"
+        },
+        {
+          "kind": "client",
+          "trace": "90e2d52a3a1eaba1e1f7212a0f8b2c6d",
+          "span": "24d868fd376a313c",
+          "parent": "34e170178e3638ad",
+          "start": 1798177223815,
+          "stop": 1798177224115,
+          "result": "ok"
+        },
+        {
+          "kind": "consumer",
+          "trace": "90e2d52a3a1eaba1e1f7212a0f8b2c6d",
+          "span": "34e170178e3638ad",
+          "parent": "1ea11e41d7df67da",
+          "start": 1798177223812,
+          "stop": 1798177224160,
+          "result": "ok"
+        }
+      ],
+      "witnesses": [
+        {
+          "t": 1798177223816,
+          "trace": "90e2d52a3a1eaba1e1f7212a0f8b2c6d",
+          "span": "7643ef4219a3653d",
+          "size": 2,
+          "busy": 2,
+          "queued": 1
+        }
+      ],
+      "committed": true
+    },
+    {
+      "topic": "orders7955f6300d",
+      "partition": 0,
+      "offset": 35,
+      "order": "25180527b8e84a9fa3c99f11de828c47",
+      "delivery": 1,
+      "trace": "854f1301148957348e199f932a51c18e",
+      "producer": "a3e5bdfa03b70ba2",
+      "visible_ms": 1798177224507,
+      "segments": [
+        {
+          "kind": "acquire",
+          "trace": "854f1301148957348e199f932a51c18e",
+          "span": "39cb79e045f82a24",
+          "parent": "d5177f8cdd97e858",
+          "start": 1798177224168,
+          "stop": 1798177224459,
+          "result": "ok"
+        },
+        {
+          "kind": "sql",
+          "trace": "854f1301148957348e199f932a51c18e",
+          "span": "11e3b3eb9ef1b4e1",
+          "parent": "d5177f8cdd97e858",
+          "start": 1798177224459,
+          "stop": 1798177224460,
+          "result": "ok",
+          "pid": 96445
+        },
+        {
+          "kind": "server",
+          "trace": "854f1301148957348e199f932a51c18e",
+          "span": "d5177f8cdd97e858",
+          "parent": "15895f9ceb19d033",
+          "start": 1798177224168,
+          "stop": 1798177224460,
+          "result": "ok"
+        },
+        {
+          "kind": "client",
+          "trace": "854f1301148957348e199f932a51c18e",
+          "span": "15895f9ceb19d033",
+          "parent": "cff00c4e80223733",
+          "start": 1798177224166,
+          "stop": 1798177224460,
+          "result": "ok"
+        },
+        {
+          "kind": "consumer",
+          "trace": "854f1301148957348e199f932a51c18e",
+          "span": "cff00c4e80223733",
+          "parent": "a3e5bdfa03b70ba2",
+          "start": 1798177224162,
+          "stop": 1798177224505,
+          "result": "ok"
+        }
+      ],
+      "witnesses": [
+        {
+          "t": 1798177224168,
+          "trace": "854f1301148957348e199f932a51c18e",
+          "span": "39cb79e045f82a24",
+          "size": 2,
+          "busy": 2,
+          "queued": 1
+        }
+      ],
+      "committed": true
+    },
+    {
+      "topic": "orders7955f6300d",
+      "partition": 1,
+      "offset": 35,
+      "order": "6e0b164f0c944b618ed9c85994a18653",
+      "delivery": 1,
+      "trace": "7d35de25099fa3bfa23e9ad770ebac19",
+      "producer": "8b50e02a7453e3a8",
+      "visible_ms": 1798177224848,
+      "segments": [
+        {
+          "kind": "acquire",
+          "trace": "7d35de25099fa3bfa23e9ad770ebac19",
+          "span": "e0e74ff98159b31c",
+          "parent": "8b91795c063deb9c",
+          "start": 1798177224510,
+          "stop": 1798177224804,
+          "result": "ok"
+        },
+        {
+          "kind": "sql",
+          "trace": "7d35de25099fa3bfa23e9ad770ebac19",
+          "span": "2ae28535f114cc25",
+          "parent": "8b91795c063deb9c",
+          "start": 1798177224804,
+          "stop": 1798177224804,
+          "result": "ok",
+          "pid": 96445
+        },
+        {
+          "kind": "server",
+          "trace": "7d35de25099fa3bfa23e9ad770ebac19",
+          "span": "8b91795c063deb9c",
+          "parent": "4602116fefbdc729",
+          "start": 1798177224510,
+          "stop": 1798177224805,
+          "result": "ok"
+        },
+        {
+          "kind": "client",
+          "trace": "7d35de25099fa3bfa23e9ad770ebac19",
+          "span": "4602116fefbdc729",
+          "parent": "300572e6287b6849",
+          "start": 1798177224509,
+          "stop": 1798177224805,
+          "result": "ok"
+        },
+        {
+          "kind": "consumer",
+          "trace": "7d35de25099fa3bfa23e9ad770ebac19",
+          "span": "300572e6287b6849",
+          "parent": "8b50e02a7453e3a8",
+          "start": 1798177224507,
+          "stop": 1798177224846,
+          "result": "ok"
+        }
+      ],
+      "witnesses": [
+        {
+          "t": 1798177224510,
+          "trace": "7d35de25099fa3bfa23e9ad770ebac19",
+          "span": "e0e74ff98159b31c",
+          "size": 2,
+          "busy": 2,
+          "queued": 1
+        }
+      ],
+      "committed": true
+    },
+    {
+      "topic": "orders7955f6300d",
+      "partition": 0,
+      "offset": 36,
+      "order": "2989ac9529424e0abed869bee60aae00",
+      "delivery": 1,
+      "trace": "0d105f39283371c2dd47d4e3433c5ca6",
+      "producer": "de113ee4b8161d94",
+      "visible_ms": 1798177225197,
+      "segments": [
+        {
+          "kind": "acquire",
+          "trace": "0d105f39283371c2dd47d4e3433c5ca6",
+          "span": "c93aaaffdf74a288",
+          "parent": "f273c91b7674efb2",
+          "start": 1798177224855,
+          "stop": 1798177225148,
+          "result": "ok"
+        },
+        {
+          "kind": "sql",
+          "trace": "0d105f39283371c2dd47d4e3433c5ca6",
+          "span": "ac0d388b293af60b",
+          "parent": "f273c91b7674efb2",
+          "start": 1798177225148,
+          "stop": 1798177225149,
+          "result": "ok",
+          "pid": 96445
+        },
+        {
+          "kind": "server",
+          "trace": "0d105f39283371c2dd47d4e3433c5ca6",
+          "span": "f273c91b7674efb2",
+          "parent": "203d2b574fb204e8",
+          "start": 1798177224854,
+          "stop": 1798177225149,
+          "result": "ok"
+        },
+        {
+          "kind": "client",
+          "trace": "0d105f39283371c2dd47d4e3433c5ca6",
+          "span": "203d2b574fb204e8",
+          "parent": "01a88b2cf8de5cd1",
+          "start": 1798177224853,
+          "stop": 1798177225150,
+          "result": "ok"
+        },
+        {
+          "kind": "consumer",
+          "trace": "0d105f39283371c2dd47d4e3433c5ca6",
+          "span": "01a88b2cf8de5cd1",
+          "parent": "de113ee4b8161d94",
+          "start": 1798177224848,
+          "stop": 1798177225195,
+          "result": "ok"
+        }
+      ],
+      "witnesses": [
+        {
+          "t": 1798177224855,
+          "trace": "0d105f39283371c2dd47d4e3433c5ca6",
+          "span": "c93aaaffdf74a288",
+          "size": 2,
+          "busy": 2,
+          "queued": 1
+        }
+      ],
+      "committed": true
+    },
+    {
+      "topic": "orders7955f6300d",
+      "partition": 1,
+      "offset": 36,
+      "order": "faf30a3068d9470bb91f205e5fba2b0d",
+      "delivery": 1,
+      "trace": "e20ad5c952c36fcb0710a707e76d358a",
+      "producer": "0144c53f52044494",
+      "visible_ms": 1798177225547,
+      "segments": [
+        {
+          "kind": "acquire",
+          "trace": "e20ad5c952c36fcb0710a707e76d358a",
+          "span": "8e1815189ec0b3fd",
+          "parent": "7b17a33ad6c34c0b",
+          "start": 1798177225203,
+          "stop": 1798177225498,
+          "result": "ok"
+        },
+        {
+          "kind": "sql",
+          "trace": "e20ad5c952c36fcb0710a707e76d358a",
+          "span": "436a24c172ddbae3",
+          "parent": "7b17a33ad6c34c0b",
+          "start": 1798177225498,
+          "stop": 1798177225499,
+          "result": "ok",
+          "pid": 96445
+        },
+        {
+          "kind": "server",
+          "trace": "e20ad5c952c36fcb0710a707e76d358a",
+          "span": "7b17a33ad6c34c0b",
+          "parent": "cafc5843af0b15c3",
+          "start": 1798177225203,
+          "stop": 1798177225499,
+          "result": "ok"
+        },
+        {
+          "kind": "client",
+          "trace": "e20ad5c952c36fcb0710a707e76d358a",
+          "span": "cafc5843af0b15c3",
+          "parent": "362cf8a4504b74ce",
+          "start": 1798177225202,
+          "stop": 1798177225500,
+          "result": "ok"
+        },
+        {
+          "kind": "consumer",
+          "trace": "e20ad5c952c36fcb0710a707e76d358a",
+          "span": "362cf8a4504b74ce",
+          "parent": "0144c53f52044494",
+          "start": 1798177225197,
+          "stop": 1798177225545,
+          "result": "ok"
+        }
+      ],
+      "witnesses": [
+        {
+          "t": 1798177225203,
+          "trace": "e20ad5c952c36fcb0710a707e76d358a",
+          "span": "8e1815189ec0b3fd",
+          "size": 2,
+          "busy": 2,
+          "queued": 1
+        }
+      ],
+      "committed": true
+    },
+    {
+      "topic": "orders7955f6300d",
+      "partition": 0,
+      "offset": 37,
+      "order": "22ca07894af2422b9ffedef89b2c35c4",
+      "delivery": 1,
+      "trace": "ebe21668e604ef8a47b1e7c05103840a",
+      "producer": "20f886a530b52ad2",
+      "visible_ms": 1798177225895,
+      "segments": [
+        {
+          "kind": "acquire",
+          "trace": "ebe21668e604ef8a47b1e7c05103840a",
+          "span": "48b322c8f31fd6d1",
+          "parent": "da87802f0eee3f71",
+          "start": 1798177225551,
+          "stop": 1798177225843,
+          "result": "ok"
+        },
+        {
+          "kind": "sql",
+          "trace": "ebe21668e604ef8a47b1e7c05103840a",
+          "span": "b0241cb6f49d5d81",
+          "parent": "da87802f0eee3f71",
+          "start": 1798177225843,
+          "stop": 1798177225845,
+          "result": "ok",
+          "pid": 96445
+        },
+        {
+          "kind": "server",
+          "trace": "ebe21668e604ef8a47b1e7c05103840a",
+          "span": "da87802f0eee3f71",
+          "parent": "6e1e5971222742a3",
+          "start": 1798177225551,
+          "stop": 1798177225845,
+          "result": "ok"
+        },
+        {
+          "kind": "client",
+          "trace": "ebe21668e604ef8a47b1e7c05103840a",
+          "span": "6e1e5971222742a3",
+          "parent": "5f077e508bf2d79f",
+          "start": 1798177225550,
+          "stop": 1798177225846,
+          "result": "ok"
+        },
+        {
+          "kind": "consumer",
+          "trace": "ebe21668e604ef8a47b1e7c05103840a",
+          "span": "5f077e508bf2d79f",
+          "parent": "20f886a530b52ad2",
+          "start": 1798177225547,
+          "stop": 1798177225890,
+          "result": "ok"
+        }
+      ],
+      "witnesses": [
+        {
+          "t": 1798177225551,
+          "trace": "ebe21668e604ef8a47b1e7c05103840a",
+          "span": "48b322c8f31fd6d1",
+          "size": 2,
+          "busy": 2,
+          "queued": 1
+        }
+      ],
+      "committed": true
+    },
+    {
+      "topic": "orders7955f6300d",
+      "partition": 1,
+      "offset": 37,
+      "order": "b322e8e48da644b7aa99b3a8d9220c0c",
+      "delivery": 1,
+      "trace": "2ecb6867aeacf6d0f228ba3ff8e767a5",
+      "producer": "57bab75aee555ca3",
+      "visible_ms": 1798177226243,
+      "segments": [
+        {
+          "kind": "acquire",
+          "trace": "2ecb6867aeacf6d0f228ba3ff8e767a5",
+          "span": "1f38c8aa1f9b4524",
+          "parent": "a5a16984907e799c",
+          "start": 1798177225903,
+          "stop": 1798177226196,
+          "result": "ok"
+        },
+        {
+          "kind": "sql",
+          "trace": "2ecb6867aeacf6d0f228ba3ff8e767a5",
+          "span": "b2adb8e7364662e1",
+          "parent": "a5a16984907e799c",
+          "start": 1798177226196,
+          "stop": 1798177226196,
+          "result": "ok",
+          "pid": 96445
+        },
+        {
+          "kind": "server",
+          "trace": "2ecb6867aeacf6d0f228ba3ff8e767a5",
+          "span": "a5a16984907e799c",
+          "parent": "6414fc661f01e65c",
+          "start": 1798177225903,
+          "stop": 1798177226196,
+          "result": "ok"
+        },
+        {
+          "kind": "client",
+          "trace": "2ecb6867aeacf6d0f228ba3ff8e767a5",
+          "span": "6414fc661f01e65c",
+          "parent": "8845c13dfe1848a3",
+          "start": 1798177225902,
+          "stop": 1798177226197,
+          "result": "ok"
+        },
+        {
+          "kind": "consumer",
+          "trace": "2ecb6867aeacf6d0f228ba3ff8e767a5",
+          "span": "8845c13dfe1848a3",
+          "parent": "57bab75aee555ca3",
+          "start": 1798177225895,
+          "stop": 1798177226239,
+          "result": "ok"
+        }
+      ],
+      "witnesses": [
+        {
+          "t": 1798177225903,
+          "trace": "2ecb6867aeacf6d0f228ba3ff8e767a5",
+          "span": "1f38c8aa1f9b4524",
+          "size": 2,
+          "busy": 2,
+          "queued": 1
+        }
+      ],
+      "committed": true
+    },
+    {
+      "topic": "orders7955f6300d",
+      "partition": 0,
+      "offset": 38,
+      "order": "0ead94f7c5494a6586e3d318460f1169",
+      "delivery": 1,
+      "trace": "139f1662c9307dd7be234f7bba774fc1",
+      "producer": "e1729cafc1eb2038",
+      "visible_ms": 1798177226602,
+      "segments": [
+        {
+          "kind": "acquire",
+          "trace": "139f1662c9307dd7be234f7bba774fc1",
+          "span": "911058518b1336ad",
+          "parent": "ba53a13314b6c885",
+          "start": 1798177226262,
+          "stop": 1798177226554,
+          "result": "ok"
+        },
+        {
+          "kind": "sql",
+          "trace": "139f1662c9307dd7be234f7bba774fc1",
+          "span": "1a24462465b3c00a",
+          "parent": "ba53a13314b6c885",
+          "start": 1798177226554,
+          "stop": 1798177226555,
+          "result": "ok",
+          "pid": 96445
+        },
+        {
+          "kind": "server",
+          "trace": "139f1662c9307dd7be234f7bba774fc1",
+          "span": "ba53a13314b6c885",
+          "parent": "05adc96c4ee72f92",
+          "start": 1798177226262,
+          "stop": 1798177226555,
+          "result": "ok"
+        },
+        {
+          "kind": "client",
+          "trace": "139f1662c9307dd7be234f7bba774fc1",
+          "span": "05adc96c4ee72f92",
+          "parent": "cb0ca3f120db0a1b",
+          "start": 1798177226261,
+          "stop": 1798177226556,
+          "result": "ok"
+        },
+        {
+          "kind": "consumer",
+          "trace": "139f1662c9307dd7be234f7bba774fc1",
+          "span": "cb0ca3f120db0a1b",
+          "parent": "e1729cafc1eb2038",
+          "start": 1798177226243,
+          "stop": 1798177226598,
+          "result": "ok"
+        }
+      ],
+      "witnesses": [
+        {
+          "t": 1798177226262,
+          "trace": "139f1662c9307dd7be234f7bba774fc1",
+          "span": "911058518b1336ad",
+          "size": 2,
+          "busy": 2,
+          "queued": 1
+        }
+      ],
+      "committed": true
+    },
+    {
+      "topic": "orders7955f6300d",
+      "partition": 1,
+      "offset": 38,
+      "order": "05fe245c8bfa4f5f934ea7bc07ff4969",
+      "delivery": 1,
+      "trace": "b8f02534062113e4d26189876fd6f0b1",
+      "producer": "3ec378e3ce589692",
+      "visible_ms": 1798177226959,
+      "segments": [
+        {
+          "kind": "acquire",
+          "trace": "b8f02534062113e4d26189876fd6f0b1",
+          "span": "05a7aadbb11f06ac",
+          "parent": "6ed7fc02a7c7c73c",
+          "start": 1798177226612,
+          "stop": 1798177226904,
+          "result": "ok"
+        },
+        {
+          "kind": "sql",
+          "trace": "b8f02534062113e4d26189876fd6f0b1",
+          "span": "769ac2007f2ff314",
+          "parent": "6ed7fc02a7c7c73c",
+          "start": 1798177226904,
+          "stop": 1798177226910,
+          "result": "ok",
+          "pid": 96445
+        },
+        {
+          "kind": "server",
+          "trace": "b8f02534062113e4d26189876fd6f0b1",
+          "span": "6ed7fc02a7c7c73c",
+          "parent": "4fdae293c8304167",
+          "start": 1798177226612,
+          "stop": 1798177226910,
+          "result": "ok"
+        },
+        {
+          "kind": "client",
+          "trace": "b8f02534062113e4d26189876fd6f0b1",
+          "span": "4fdae293c8304167",
+          "parent": "26e440a7d7ca0436",
+          "start": 1798177226609,
+          "stop": 1798177226911,
+          "result": "ok"
+        },
+        {
+          "kind": "consumer",
+          "trace": "b8f02534062113e4d26189876fd6f0b1",
+          "span": "26e440a7d7ca0436",
+          "parent": "3ec378e3ce589692",
+          "start": 1798177226602,
+          "stop": 1798177226955,
+          "result": "ok"
+        }
+      ],
+      "witnesses": [
+        {
+          "t": 1798177226612,
+          "trace": "b8f02534062113e4d26189876fd6f0b1",
+          "span": "05a7aadbb11f06ac",
+          "size": 2,
+          "busy": 2,
+          "queued": 1
+        }
+      ],
+      "committed": true
+    },
+    {
+      "topic": "orders7955f6300d",
+      "partition": 0,
+      "offset": 39,
+      "order": "5f0cd5dcffbc4a02a85306ced0672025",
+      "delivery": 1,
+      "trace": "4543622cc430f39f1394444b9965a276",
+      "producer": "e3e82c9937ae2db1",
+      "visible_ms": 1798177227308,
+      "segments": [
+        {
+          "kind": "acquire",
+          "trace": "4543622cc430f39f1394444b9965a276",
+          "span": "8aec198b3f08d2be",
+          "parent": "bdee37c6b3cc4c47",
+          "start": 1798177226964,
+          "stop": 1798177227257,
+          "result": "ok"
+        },
+        {
+          "kind": "sql",
+          "trace": "4543622cc430f39f1394444b9965a276",
+          "span": "e9f99be5d8a48c20",
+          "parent": "bdee37c6b3cc4c47",
+          "start": 1798177227257,
+          "stop": 1798177227259,
+          "result": "ok",
+          "pid": 96445
+        },
+        {
+          "kind": "server",
+          "trace": "4543622cc430f39f1394444b9965a276",
+          "span": "bdee37c6b3cc4c47",
+          "parent": "64d697e35b87049a",
+          "start": 1798177226964,
+          "stop": 1798177227259,
+          "result": "ok"
+        },
+        {
+          "kind": "client",
+          "trace": "4543622cc430f39f1394444b9965a276",
+          "span": "64d697e35b87049a",
+          "parent": "f559af21c15ee683",
+          "start": 1798177226963,
+          "stop": 1798177227260,
+          "result": "ok"
+        },
+        {
+          "kind": "consumer",
+          "trace": "4543622cc430f39f1394444b9965a276",
+          "span": "f559af21c15ee683",
+          "parent": "e3e82c9937ae2db1",
+          "start": 1798177226960,
+          "stop": 1798177227305,
+          "result": "ok"
+        }
+      ],
+      "witnesses": [
+        {
+          "t": 1798177226964,
+          "trace": "4543622cc430f39f1394444b9965a276",
+          "span": "8aec198b3f08d2be",
+          "size": 2,
+          "busy": 2,
+          "queued": 1
+        }
+      ],
+      "committed": true
+    },
+    {
+      "topic": "orders7955f6300d",
+      "partition": 1,
+      "offset": 39,
+      "order": "2949175f5199414196053adf938ca908",
+      "delivery": 1,
+      "trace": "d542f12fb8662255a8c1e0daae9dc1f6",
+      "producer": "22a2421ab3e69902",
+      "visible_ms": 1798177227660,
+      "segments": [
+        {
+          "kind": "acquire",
+          "trace": "d542f12fb8662255a8c1e0daae9dc1f6",
+          "span": "b1e91dfb17e60882",
+          "parent": "2e75d928607a5f96",
+          "start": 1798177227317,
+          "stop": 1798177227612,
+          "result": "ok"
+        },
+        {
+          "kind": "sql",
+          "trace": "d542f12fb8662255a8c1e0daae9dc1f6",
+          "span": "9ce8eb3902dd8244",
+          "parent": "2e75d928607a5f96",
+          "start": 1798177227613,
+          "stop": 1798177227613,
+          "result": "ok",
+          "pid": 96445
+        },
+        {
+          "kind": "server",
+          "trace": "d542f12fb8662255a8c1e0daae9dc1f6",
+          "span": "2e75d928607a5f96",
+          "parent": "94e742dcef5c4a76",
+          "start": 1798177227317,
+          "stop": 1798177227613,
+          "result": "ok"
+        },
+        {
+          "kind": "client",
+          "trace": "d542f12fb8662255a8c1e0daae9dc1f6",
+          "span": "94e742dcef5c4a76",
+          "parent": "4d56573639f152cf",
+          "start": 1798177227315,
+          "stop": 1798177227614,
+          "result": "ok"
+        },
+        {
+          "kind": "consumer",
+          "trace": "d542f12fb8662255a8c1e0daae9dc1f6",
+          "span": "4d56573639f152cf",
+          "parent": "22a2421ab3e69902",
+          "start": 1798177227308,
+          "stop": 1798177227658,
+          "result": "ok"
+        }
+      ],
+      "witnesses": [
+        {
+          "t": 1798177227317,
+          "trace": "d542f12fb8662255a8c1e0daae9dc1f6",
+          "span": "b1e91dfb17e60882",
+          "size": 2,
+          "busy": 2,
+          "queued": 1
+        }
+      ],
+      "committed": true
+    },
+    {
+      "topic": "orders7955f6300d",
+      "partition": 0,
+      "offset": 40,
+      "order": "80965197a276435aa07fa49b31fcb591",
+      "delivery": 1,
+      "trace": "b139cd3f8a178e0e064673d7990135fe",
+      "producer": "3e6e90903d8eb18c",
+      "visible_ms": 1798177228001,
+      "segments": [
+        {
+          "kind": "acquire",
+          "trace": "b139cd3f8a178e0e064673d7990135fe",
+          "span": "d44090460c48d15e",
+          "parent": "b2c244bbe45420f3",
+          "start": 1798177227664,
+          "stop": 1798177227956,
+          "result": "ok"
+        },
+        {
+          "kind": "sql",
+          "trace": "b139cd3f8a178e0e064673d7990135fe",
+          "span": "8aa53b8e14fec96c",
+          "parent": "b2c244bbe45420f3",
+          "start": 1798177227956,
+          "stop": 1798177227957,
+          "result": "ok",
+          "pid": 96445
+        },
+        {
+          "kind": "server",
+          "trace": "b139cd3f8a178e0e064673d7990135fe",
+          "span": "b2c244bbe45420f3",
+          "parent": "6fe5f4b9ef3444f0",
+          "start": 1798177227664,
+          "stop": 1798177227957,
+          "result": "ok"
+        },
+        {
+          "kind": "client",
+          "trace": "b139cd3f8a178e0e064673d7990135fe",
+          "span": "6fe5f4b9ef3444f0",
+          "parent": "bff490527d6f5eb5",
+          "start": 1798177227664,
+          "stop": 1798177227957,
+          "result": "ok"
+        },
+        {
+          "kind": "consumer",
+          "trace": "b139cd3f8a178e0e064673d7990135fe",
+          "span": "bff490527d6f5eb5",
+          "parent": "3e6e90903d8eb18c",
+          "start": 1798177227660,
+          "stop": 1798177227999,
+          "result": "ok"
+        }
+      ],
+      "witnesses": [
+        {
+          "t": 1798177227664,
+          "trace": "b139cd3f8a178e0e064673d7990135fe",
+          "span": "d44090460c48d15e",
+          "size": 2,
+          "busy": 2,
+          "queued": 1
+        }
+      ],
+      "committed": true
+    },
+    {
+      "topic": "orders7955f6300d",
+      "partition": 1,
+      "offset": 40,
+      "order": "329b01e5a528472b8676b311df44b783",
+      "delivery": 1,
+      "trace": "22ada8128e7a1c8df89b65b394eccd0e",
+      "producer": "704b8544c825ec54",
+      "visible_ms": 1798177228347,
+      "segments": [
+        {
+          "kind": "acquire",
+          "trace": "22ada8128e7a1c8df89b65b394eccd0e",
+          "span": "663fde8317e68577",
+          "parent": "faabeab761f5113b",
+          "start": 1798177228005,
+          "stop": 1798177228299,
+          "result": "ok"
+        },
+        {
+          "kind": "sql",
+          "trace": "22ada8128e7a1c8df89b65b394eccd0e",
+          "span": "4795ba61c9e1aa89",
+          "parent": "faabeab761f5113b",
+          "start": 1798177228299,
+          "stop": 1798177228300,
+          "result": "ok",
+          "pid": 96445
+        },
+        {
+          "kind": "server",
+          "trace": "22ada8128e7a1c8df89b65b394eccd0e",
+          "span": "faabeab761f5113b",
+          "parent": "9395521e8c368429",
+          "start": 1798177228005,
+          "stop": 1798177228300,
+          "result": "ok"
+        },
+        {
+          "kind": "client",
+          "trace": "22ada8128e7a1c8df89b65b394eccd0e",
+          "span": "9395521e8c368429",
+          "parent": "b7c03a1df9320f39",
+          "start": 1798177228004,
+          "stop": 1798177228300,
+          "result": "ok"
+        },
+        {
+          "kind": "consumer",
+          "trace": "22ada8128e7a1c8df89b65b394eccd0e",
+          "span": "b7c03a1df9320f39",
+          "parent": "704b8544c825ec54",
+          "start": 1798177228001,
+          "stop": 1798177228346,
+          "result": "ok"
+        }
+      ],
+      "witnesses": [
+        {
+          "t": 1798177228005,
+          "trace": "22ada8128e7a1c8df89b65b394eccd0e",
+          "span": "663fde8317e68577",
+          "size": 2,
+          "busy": 2,
+          "queued": 1
+        }
+      ],
+      "committed": true
+    },
+    {
+      "topic": "orders7955f6300d",
+      "partition": 0,
+      "offset": 41,
+      "order": "a20481e451894bacb05bd6f9a79153a3",
+      "delivery": 1,
+      "trace": "187ea2fac81ad312f9c1aa00fb00f308",
+      "producer": "e6ce5236c318e475",
+      "visible_ms": 1798177228693,
+      "segments": [
+        {
+          "kind": "acquire",
+          "trace": "187ea2fac81ad312f9c1aa00fb00f308",
+          "span": "5e2aca12bb8c2162",
+          "parent": "25e678154afded5e",
+          "start": 1798177228351,
+          "stop": 1798177228646,
+          "result": "ok"
+        },
+        {
+          "kind": "sql",
+          "trace": "187ea2fac81ad312f9c1aa00fb00f308",
+          "span": "41bd99e778427fe4",
+          "parent": "25e678154afded5e",
+          "start": 1798177228646,
+          "stop": 1798177228648,
+          "result": "ok",
+          "pid": 96445
+        },
+        {
+          "kind": "server",
+          "trace": "187ea2fac81ad312f9c1aa00fb00f308",
+          "span": "25e678154afded5e",
+          "parent": "32fe9b525ab7c824",
+          "start": 1798177228351,
+          "stop": 1798177228648,
+          "result": "ok"
+        },
+        {
+          "kind": "client",
+          "trace": "187ea2fac81ad312f9c1aa00fb00f308",
+          "span": "32fe9b525ab7c824",
+          "parent": "715afe736df1604f",
+          "start": 1798177228350,
+          "stop": 1798177228648,
+          "result": "ok"
+        },
+        {
+          "kind": "consumer",
+          "trace": "187ea2fac81ad312f9c1aa00fb00f308",
+          "span": "715afe736df1604f",
+          "parent": "e6ce5236c318e475",
+          "start": 1798177228347,
+          "stop": 1798177228692,
+          "result": "ok"
+        }
+      ],
+      "witnesses": [
+        {
+          "t": 1798177228351,
+          "trace": "187ea2fac81ad312f9c1aa00fb00f308",
+          "span": "5e2aca12bb8c2162",
+          "size": 2,
+          "busy": 2,
+          "queued": 1
+        }
+      ],
+      "committed": true
+    },
+    {
+      "topic": "orders7955f6300d",
+      "partition": 1,
+      "offset": 41,
+      "order": "191133a657be4f008892e72a456399d6",
+      "delivery": 1,
+      "trace": "d57ab014ad2177003b81e6d31ed18f76",
+      "producer": "3b5ece5ab2143db0",
+      "visible_ms": 1798177229036,
+      "segments": [
+        {
+          "kind": "acquire",
+          "trace": "d57ab014ad2177003b81e6d31ed18f76",
+          "span": "adbee3327260ba22",
+          "parent": "6b704d4a2359ea77",
+          "start": 1798177228696,
+          "stop": 1798177228991,
+          "result": "ok"
+        },
+        {
+          "kind": "sql",
+          "trace": "d57ab014ad2177003b81e6d31ed18f76",
+          "span": "d6bd0a3052f852c3",
+          "parent": "6b704d4a2359ea77",
+          "start": 1798177228991,
+          "stop": 1798177228992,
+          "result": "ok",
+          "pid": 96445
+        },
+        {
+          "kind": "server",
+          "trace": "d57ab014ad2177003b81e6d31ed18f76",
+          "span": "6b704d4a2359ea77",
+          "parent": "14c0d2d0985c70dc",
+          "start": 1798177228696,
+          "stop": 1798177228992,
+          "result": "ok"
+        },
+        {
+          "kind": "client",
+          "trace": "d57ab014ad2177003b81e6d31ed18f76",
+          "span": "14c0d2d0985c70dc",
+          "parent": "d693432948edc2a8",
+          "start": 1798177228695,
+          "stop": 1798177228992,
+          "result": "ok"
+        },
+        {
+          "kind": "consumer",
+          "trace": "d57ab014ad2177003b81e6d31ed18f76",
+          "span": "d693432948edc2a8",
+          "parent": "3b5ece5ab2143db0",
+          "start": 1798177228693,
+          "stop": 1798177229034,
+          "result": "ok"
+        }
+      ],
+      "witnesses": [
+        {
+          "t": 1798177228696,
+          "trace": "d57ab014ad2177003b81e6d31ed18f76",
+          "span": "adbee3327260ba22",
+          "size": 2,
+          "busy": 2,
+          "queued": 1
+        }
+      ],
+      "committed": true
+    },
+    {
+      "topic": "orders7955f6300d",
+      "partition": 0,
+      "offset": 42,
+      "order": "c9abc8de53dd44f9bb57138fbfee898f",
+      "delivery": 1,
+      "trace": "c9cc3e00a339ee4a8e0c838301e11353",
+      "producer": "8aedf234a99684b4",
+      "visible_ms": 1798177229377,
+      "segments": [
+        {
+          "kind": "acquire",
+          "trace": "c9cc3e00a339ee4a8e0c838301e11353",
+          "span": "e01fafd4873e49f0",
+          "parent": "9b4f7bd94248b468",
+          "start": 1798177229039,
+          "stop": 1798177229332,
+          "result": "ok"
+        },
+        {
+          "kind": "sql",
+          "trace": "c9cc3e00a339ee4a8e0c838301e11353",
+          "span": "34bc7d2ceb1b4b61",
+          "parent": "9b4f7bd94248b468",
+          "start": 1798177229332,
+          "stop": 1798177229332,
+          "result": "ok",
+          "pid": 96445
+        },
+        {
+          "kind": "server",
+          "trace": "c9cc3e00a339ee4a8e0c838301e11353",
+          "span": "9b4f7bd94248b468",
+          "parent": "5340535bf809d7ae",
+          "start": 1798177229039,
+          "stop": 1798177229333,
+          "result": "ok"
+        },
+        {
+          "kind": "client",
+          "trace": "c9cc3e00a339ee4a8e0c838301e11353",
+          "span": "5340535bf809d7ae",
+          "parent": "616af772e80ff981",
+          "start": 1798177229038,
+          "stop": 1798177229333,
+          "result": "ok"
+        },
+        {
+          "kind": "consumer",
+          "trace": "c9cc3e00a339ee4a8e0c838301e11353",
+          "span": "616af772e80ff981",
+          "parent": "8aedf234a99684b4",
+          "start": 1798177229036,
+          "stop": 1798177229375,
+          "result": "ok"
+        }
+      ],
+      "witnesses": [
+        {
+          "t": 1798177229039,
+          "trace": "c9cc3e00a339ee4a8e0c838301e11353",
+          "span": "e01fafd4873e49f0",
+          "size": 2,
+          "busy": 2,
+          "queued": 1
+        }
+      ],
+      "committed": true
+    }
+  ],
+  "baseline_end": 1798177224,
+  "points": [
+    {
+      "t": 1798177218,
+      "sampled_ms": 1798177217657,
+      "visible_at": 1798177218,
+      "completed": 27,
+      "failed": 0,
+      "committed_count": 27,
+      "commit_errors": 0,
+      "commit_ms": 1.4240410091588274,
+      "members": 1,
+      "end": [
+        14,
+        14
+      ],
+      "commit": [
+        14,
+        13
+      ],
+      "handler": 47.0,
+      "produced_per_s": 7.0,
+      "consumed_per_s": 6.666666666666666
+    },
+    {
+      "t": 1798177220,
+      "sampled_ms": 1798177219657,
+      "visible_at": 1798177220,
+      "completed": 41,
+      "failed": 0,
+      "committed_count": 41,
+      "commit_errors": 0,
+      "commit_ms": 2.1436250099213794,
+      "members": 1,
+      "end": [
+        21,
+        20
+      ],
+      "commit": [
+        21,
+        20
+      ],
+      "handler": 51.0,
+      "produced_per_s": 6.666666666666666,
+      "consumed_per_s": 7.0
+    },
+    {
+      "t": 1798177222,
+      "sampled_ms": 1798177221657,
+      "visible_at": 1798177222,
+      "completed": 55,
+      "failed": 0,
+      "committed_count": 55,
+      "commit_errors": 0,
+      "commit_ms": 0.8731249981792644,
+      "members": 1,
+      "end": [
+        28,
+        27
+      ],
+      "commit": [
+        28,
+        27
+      ],
+      "handler": 48.0,
+      "produced_per_s": 6.666666666666666,
+      "consumed_per_s": 7.0
+    },
+    {
+      "t": 1798177224,
+      "sampled_ms": 1798177223658,
+      "visible_at": 1798177224,
+      "completed": 68,
+      "failed": 0,
+      "committed_count": 68,
+      "commit_errors": 0,
+      "commit_ms": 1.4091250050114468,
+      "members": 1,
+      "end": [
+        34,
+        34
+      ],
+      "commit": [
+        34,
+        34
+      ],
+      "handler": 46.0,
+      "produced_per_s": 6.666666666666666,
+      "consumed_per_s": 6.666666666666666
+    },
+    {
+      "t": 1798177226,
+      "sampled_ms": 1798177225655,
+      "visible_at": 1798177226,
+      "completed": 74,
+      "failed": 0,
+      "committed_count": 74,
+      "commit_errors": 0,
+      "commit_ms": 1.0324169998057187,
+      "members": 1,
+      "end": [
+        41,
+        41
+      ],
+      "commit": [
+        37,
+        37
+      ],
+      "handler": 348.0,
+      "produced_per_s": 6.675567423230975,
+      "consumed_per_s": 4.339118825100133
+    },
+    {
+      "t": 1798177228,
+      "sampled_ms": 1798177227655,
+      "visible_at": 1798177228,
+      "completed": 79,
+      "failed": 0,
+      "committed_count": 79,
+      "commit_errors": 0,
+      "commit_ms": 1.6740840073907748,
+      "members": 1,
+      "end": [
+        48,
+        48
+      ],
+      "commit": [
+        40,
+        39
+      ],
+      "handler": 345.0,
+      "produced_per_s": 7.0,
+      "consumed_per_s": 2.6666666666666665
+    },
+    {
+      "t": 1798177230,
+      "sampled_ms": 1798177229654,
+      "visible_at": 1798177230,
+      "completed": 85,
+      "failed": 0,
+      "committed_count": 85,
+      "commit_errors": 0,
+      "commit_ms": 0.8617919957032427,
+      "members": 1,
+      "end": [
+        55,
+        54
+      ],
+      "commit": [
+        43,
+        42
+      ],
+      "handler": 339.0,
+      "produced_per_s": 6.666666666666666,
+      "consumed_per_s": 2.6666666666666665
+    }
+  ]
+}

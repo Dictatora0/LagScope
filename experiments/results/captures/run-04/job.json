@@ -1,0 +1,1062 @@
+{
+  "id": "cf070d0d-8c68-4fb1-be74-065e905815b8",
+  "incident_id": "bca88cbb-08fe-4466-bf94-c8a98f930d17",
+  "generation": 1,
+  "state": "succeeded",
+  "version": 1,
+  "holder": null,
+  "lease_until": null,
+  "created_at": "2026-12-25T05:25:59.672655Z",
+  "deadline": "2026-12-25T05:27:59.672655Z",
+  "due": "2026-12-25T05:26:16.268023Z",
+  "finished_at": "2026-12-25T05:26:04.421334Z",
+  "error": null,
+  "snapshot_id": "dbfd373c456eaeda576a2ef68702e93019f2198c657cf27064c7034f8555b387",
+  "anchor_at": "2026-12-25T05:26:00Z",
+  "snapshot_mode": "latest",
+  "window_start": "2026-12-25T05:25:52Z",
+  "window_end": "2026-12-25T05:26:04Z",
+  "decision_at": "2026-12-25T05:26:04Z",
+  "first_event_at": "2026-12-25T05:26:00Z",
+  "detected_at": "2026-12-25T05:25:59.667662Z",
+  "partial_window": false,
+  "attempts": [
+    {
+      "job_id": "cf070d0d-8c68-4fb1-be74-065e905815b8",
+      "version": 1,
+      "holder": "3e960a000f6148ad9ec6a1baed0e87a7",
+      "started_at": "2026-12-25T05:26:04.268216Z",
+      "ended_at": "2026-12-25T05:26:04.421231Z",
+      "progress": "published",
+      "error": null,
+      "stats": {
+        "error": null,
+        "model": null,
+        "route": "DEEP",
+        "steps": [
+          {
+            "tool": "members",
+            "params": {
+              "group": "gbb583f0836",
+              "limit": 7
+            },
+            "status": "ok",
+            "purpose": "verify primary signal",
+            "evidence": "a02969df0a9247e095bf766405d3cc6c",
+            "remaining": 6
+          },
+          {
+            "tool": "offsets",
+            "params": {
+              "group": "gbb583f0836",
+              "limit": 7
+            },
+            "status": "ok",
+            "purpose": "verify primary signal",
+            "evidence": "9c6203934e19454cb8833433be7b2363",
+            "remaining": 5
+          },
+          {
+            "tool": "metrics",
+            "params": {
+              "group": "gbb583f0836",
+              "limit": 7
+            },
+            "status": "ok",
+            "purpose": "verify primary signal",
+            "evidence": "6f0812e3835e40f78356f9c3c91c66b2",
+            "remaining": 4
+          },
+          {
+            "tool": "messages",
+            "params": {
+              "group": "gbb583f0836",
+              "limit": 7
+            },
+            "status": "ok",
+            "purpose": "Sample up to five completed message attempts. Returns batch key.",
+            "evidence": "4dd75959369d4ea4b62601b5e7a31c3c",
+            "remaining": 3
+          },
+          {
+            "tool": "spans",
+            "params": {
+              "batch": "0b2237de",
+              "group": "gbb583f0836",
+              "limit": 7
+            },
+            "status": "ok",
+            "purpose": "Read timed child operations for a returned batch key.",
+            "evidence": "db7a70bce2414fb0ae8687578e862639",
+            "remaining": 2
+          },
+          {
+            "tool": "connections",
+            "params": {
+              "batch": "0b2237de",
+              "group": "gbb583f0836",
+              "limit": 7
+            },
+            "status": "ok",
+            "purpose": "Read pool gauges sampled during requests in the batch.",
+            "evidence": "f754e80ead3c4cd6818183f623f74efa",
+            "remaining": 1
+          }
+        ],
+        "policy": "C",
+        "rounds": 0,
+        "tool_ms": 0.702,
+        "rechecks": 0,
+        "elapsed_ms": 1.297,
+        "tool_calls": 6,
+        "inference_ms": 0,
+        "input_tokens": null,
+        "output_tokens": null,
+        "policy_version": "r3.1"
+      },
+      "evidence_ids": [
+        "a02969df0a9247e095bf766405d3cc6c",
+        "9c6203934e19454cb8833433be7b2363",
+        "6f0812e3835e40f78356f9c3c91c66b2",
+        "4dd75959369d4ea4b62601b5e7a31c3c",
+        "db7a70bce2414fb0ae8687578e862639",
+        "f754e80ead3c4cd6818183f623f74efa"
+      ]
+    }
+  ],
+  "evidence": [
+    {
+      "id": "a02969df0a9247e095bf766405d3cc6c",
+      "rows": [
+        {
+          "t": 1798176352,
+          "members": 1
+        },
+        {
+          "t": 1798176354,
+          "members": 1
+        },
+        {
+          "t": 1798176356,
+          "members": 1
+        },
+        {
+          "t": 1798176358,
+          "members": 1
+        },
+        {
+          "t": 1798176360,
+          "members": 1
+        },
+        {
+          "t": 1798176362,
+          "members": 1
+        },
+        {
+          "t": 1798176364,
+          "members": 1
+        }
+      ],
+      "tool": "members",
+      "unit": "members",
+      "query": {
+        "group": "gbb583f0836",
+        "limit": 7
+      },
+      "scope": {
+        "env": "lab",
+        "group": "gbb583f0836",
+        "topic": "ordersbb583f0836",
+        "cluster": "loopback",
+        "service": "consumer"
+      },
+      "source": "kafka-prometheus",
+      "status": "ok",
+      "window": [
+        1798176352,
+        1798176364
+      ],
+      "attempt": "cf070d0d-8c68-4fb1-be74-065e905815b8/1",
+      "collected": "2026-12-25T05:26:04.395137Z",
+      "remaining": 6,
+      "truncated": false,
+      "elapsed_ms": 0.29
+    },
+    {
+      "id": "9c6203934e19454cb8833433be7b2363",
+      "rows": [
+        {
+          "t": 1798176352,
+          "end": [
+            15,
+            14
+          ],
+          "commit": [
+            14,
+            14
+          ]
+        },
+        {
+          "t": 1798176354,
+          "end": [
+            21,
+            21
+          ],
+          "commit": [
+            21,
+            21
+          ]
+        },
+        {
+          "t": 1798176356,
+          "end": [
+            28,
+            28
+          ],
+          "commit": [
+            28,
+            28
+          ]
+        },
+        {
+          "t": 1798176358,
+          "end": [
+            35,
+            34
+          ],
+          "commit": [
+            35,
+            34
+          ]
+        },
+        {
+          "t": 1798176360,
+          "end": [
+            42,
+            41
+          ],
+          "commit": [
+            38,
+            37
+          ]
+        },
+        {
+          "t": 1798176362,
+          "end": [
+            49,
+            48
+          ],
+          "commit": [
+            40,
+            40
+          ]
+        },
+        {
+          "t": 1798176364,
+          "end": [
+            55,
+            55
+          ],
+          "commit": [
+            43,
+            43
+          ]
+        }
+      ],
+      "tool": "offsets",
+      "unit": "messages",
+      "query": {
+        "group": "gbb583f0836",
+        "limit": 7
+      },
+      "scope": {
+        "env": "lab",
+        "group": "gbb583f0836",
+        "topic": "ordersbb583f0836",
+        "cluster": "loopback",
+        "service": "consumer"
+      },
+      "source": "kafka-prometheus",
+      "status": "ok",
+      "window": [
+        1798176352,
+        1798176364
+      ],
+      "attempt": "cf070d0d-8c68-4fb1-be74-065e905815b8/1",
+      "collected": "2026-12-25T05:26:04.395452Z",
+      "remaining": 5,
+      "truncated": false,
+      "elapsed_ms": 0.073
+    },
+    {
+      "id": "6f0812e3835e40f78356f9c3c91c66b2",
+      "rows": [
+        {
+          "t": 1798176352,
+          "api": null,
+          "step": 2,
+          "failed": 0,
+          "handler": 48.0,
+          "commit_ms": 1.2690830044448376,
+          "completed": 28,
+          "commit_errors": 0,
+          "consumed_per_s": 6.666666666666666,
+          "produced_per_s": 7.0,
+          "committed_count": 28
+        },
+        {
+          "t": 1798176354,
+          "api": null,
+          "step": 2,
+          "failed": 0,
+          "handler": 49.0,
+          "commit_ms": 2.028500006417744,
+          "completed": 42,
+          "commit_errors": 0,
+          "consumed_per_s": 7.0,
+          "produced_per_s": 6.666666666666666,
+          "committed_count": 42
+        },
+        {
+          "t": 1798176356,
+          "api": null,
+          "step": 2,
+          "failed": 0,
+          "handler": 45.0,
+          "commit_ms": 1.3834999990649521,
+          "completed": 56,
+          "commit_errors": 0,
+          "consumed_per_s": 7.0,
+          "produced_per_s": 7.0,
+          "committed_count": 56
+        },
+        {
+          "t": 1798176358,
+          "api": null,
+          "step": 2,
+          "failed": 0,
+          "handler": 46.0,
+          "commit_ms": 1.0310419893357903,
+          "completed": 69,
+          "commit_errors": 0,
+          "consumed_per_s": 6.666666666666666,
+          "produced_per_s": 6.666666666666666,
+          "committed_count": 69
+        },
+        {
+          "t": 1798176360,
+          "api": null,
+          "step": 2,
+          "failed": 0,
+          "handler": 352.0,
+          "commit_ms": 1.4044169947737828,
+          "completed": 75,
+          "commit_errors": 0,
+          "consumed_per_s": 4.333333333333333,
+          "produced_per_s": 6.666666666666666,
+          "committed_count": 75
+        },
+        {
+          "t": 1798176362,
+          "api": null,
+          "step": 2,
+          "failed": 0,
+          "handler": 347.0,
+          "commit_ms": 1.669707999099046,
+          "completed": 80,
+          "commit_errors": 0,
+          "consumed_per_s": 2.6666666666666665,
+          "produced_per_s": 7.0,
+          "committed_count": 80
+        },
+        {
+          "t": 1798176364,
+          "api": null,
+          "step": 2,
+          "failed": 0,
+          "handler": 348.0,
+          "commit_ms": 1.3029169931542128,
+          "completed": 86,
+          "commit_errors": 0,
+          "consumed_per_s": 2.6666666666666665,
+          "produced_per_s": 6.666666666666666,
+          "committed_count": 86
+        }
+      ],
+      "tool": "metrics",
+      "unit": "ms",
+      "query": {
+        "group": "gbb583f0836",
+        "limit": 7
+      },
+      "scope": {
+        "env": "lab",
+        "group": "gbb583f0836",
+        "topic": "ordersbb583f0836",
+        "cluster": "loopback",
+        "service": "consumer"
+      },
+      "source": "kafka-prometheus",
+      "status": "ok",
+      "window": [
+        1798176352,
+        1798176364
+      ],
+      "attempt": "cf070d0d-8c68-4fb1-be74-065e905815b8/1",
+      "collected": "2026-12-25T05:26:04.395552Z",
+      "remaining": 4,
+      "truncated": false,
+      "elapsed_ms": 0.057
+    },
+    {
+      "id": "4dd75959369d4ea4b62601b5e7a31c3c",
+      "rows": [
+        {
+          "t": 1798176358,
+          "batch": "0b2237de",
+          "count": 17,
+          "order": "32ecfd05e7ea465fba2a41ef27d2808e",
+          "topic": "ordersbb583f0836",
+          "trace": "e562b73fd515dd4bd613491fe146e6b3",
+          "offset": 35,
+          "attempt": 1,
+          "consumer": {
+            "kind": "consumer",
+            "span": "35e8a91f21e49020",
+            "stop": 1798176358156,
+            "start": 1798176357804,
+            "trace": "e562b73fd515dd4bd613491fe146e6b3",
+            "parent": "4a1f4036cb0a01f6",
+            "result": "ok"
+          },
+          "producer": "4a1f4036cb0a01f6",
+          "committed": true,
+          "partition": 0
+        },
+        {
+          "t": 1798176359,
+          "batch": "0b2237de",
+          "count": 17,
+          "order": "376b1eb33de841f28933c8c2c7847357",
+          "topic": "ordersbb583f0836",
+          "trace": "fef523a3c8bbbe9d64405801f9917334",
+          "offset": 37,
+          "attempt": 1,
+          "consumer": {
+            "kind": "consumer",
+            "span": "74f6cae1fd59f3c5",
+            "stop": 1798176359578,
+            "start": 1798176359226,
+            "trace": "fef523a3c8bbbe9d64405801f9917334",
+            "parent": "d9e7683550c5c73d",
+            "result": "ok"
+          },
+          "producer": "d9e7683550c5c73d",
+          "committed": true,
+          "partition": 0
+        },
+        {
+          "t": 1798176360,
+          "batch": "0b2237de",
+          "count": 17,
+          "order": "307ec8c593d140119e97277d2da516ec",
+          "topic": "ordersbb583f0836",
+          "trace": "73f0265b6f2ff7aeb32f07e8bde3f08f",
+          "offset": 38,
+          "attempt": 1,
+          "consumer": {
+            "kind": "consumer",
+            "span": "0fa330e5602c2b3d",
+            "stop": 1798176360630,
+            "start": 1798176360281,
+            "trace": "73f0265b6f2ff7aeb32f07e8bde3f08f",
+            "parent": "629777692bfd5d20",
+            "result": "ok"
+          },
+          "producer": "629777692bfd5d20",
+          "committed": true,
+          "partition": 1
+        },
+        {
+          "t": 1798176361,
+          "batch": "0b2237de",
+          "count": 17,
+          "order": "abe4cb181eba4bd9975ca0f4b64efc56",
+          "topic": "ordersbb583f0836",
+          "trace": "493cf0210e11da3c3afe741085000122",
+          "offset": 40,
+          "attempt": 1,
+          "consumer": {
+            "kind": "consumer",
+            "span": "7c71d3121fe58e76",
+            "stop": 1798176361691,
+            "start": 1798176361346,
+            "trace": "493cf0210e11da3c3afe741085000122",
+            "parent": "6e98f2031157348a",
+            "result": "ok"
+          },
+          "producer": "6e98f2031157348a",
+          "committed": true,
+          "partition": 0
+        },
+        {
+          "t": 1798176363,
+          "batch": "0b2237de",
+          "count": 17,
+          "order": "eeb386f7879e4f5fb291da0e4b608023",
+          "topic": "ordersbb583f0836",
+          "trace": "d8b6cdd6c7f34cd9d8ce66bd77be3b33",
+          "offset": 42,
+          "attempt": 1,
+          "consumer": {
+            "kind": "consumer",
+            "span": "76a4771c8a26aaf4",
+            "stop": 1798176363089,
+            "start": 1798176362741,
+            "trace": "d8b6cdd6c7f34cd9d8ce66bd77be3b33",
+            "parent": "9030a94221d2edb6",
+            "result": "ok"
+          },
+          "producer": "9030a94221d2edb6",
+          "committed": true,
+          "partition": 0
+        }
+      ],
+      "tool": "messages",
+      "unit": "attempts",
+      "query": {
+        "group": "gbb583f0836",
+        "limit": 7
+      },
+      "scope": {
+        "env": "lab",
+        "group": "gbb583f0836",
+        "topic": "ordersbb583f0836",
+        "cluster": "loopback",
+        "service": "consumer"
+      },
+      "source": "kafka-prometheus",
+      "status": "ok",
+      "window": [
+        1798176352,
+        1798176364
+      ],
+      "attempt": "cf070d0d-8c68-4fb1-be74-065e905815b8/1",
+      "collected": "2026-12-25T05:26:04.395797Z",
+      "remaining": 3,
+      "truncated": false,
+      "elapsed_ms": 0.114
+    },
+    {
+      "id": "db7a70bce2414fb0ae8687578e862639",
+      "rows": [
+        {
+          "t": 1798176358,
+          "spans": [
+            {
+              "kind": "acquire",
+              "span": "35d452b412cb410c",
+              "stop": 1798176358108,
+              "start": 1798176357812,
+              "trace": "e562b73fd515dd4bd613491fe146e6b3",
+              "parent": "f578be456dd6ad70",
+              "result": "ok"
+            },
+            {
+              "pid": 85943,
+              "kind": "sql",
+              "span": "8425a535c54e0652",
+              "stop": 1798176358109,
+              "start": 1798176358108,
+              "trace": "e562b73fd515dd4bd613491fe146e6b3",
+              "parent": "f578be456dd6ad70",
+              "result": "ok"
+            },
+            {
+              "kind": "server",
+              "span": "f578be456dd6ad70",
+              "stop": 1798176358110,
+              "start": 1798176357812,
+              "trace": "e562b73fd515dd4bd613491fe146e6b3",
+              "parent": "2678857fd3695a73",
+              "result": "ok"
+            },
+            {
+              "kind": "client",
+              "span": "2678857fd3695a73",
+              "stop": 1798176358115,
+              "start": 1798176357810,
+              "trace": "e562b73fd515dd4bd613491fe146e6b3",
+              "parent": "35e8a91f21e49020",
+              "result": "ok"
+            }
+          ],
+          "trace": "e562b73fd515dd4bd613491fe146e6b3"
+        },
+        {
+          "t": 1798176359,
+          "spans": [
+            {
+              "kind": "acquire",
+              "span": "5b67b90a3d5394e2",
+              "stop": 1798176359527,
+              "start": 1798176359232,
+              "trace": "fef523a3c8bbbe9d64405801f9917334",
+              "parent": "53c7ddfb09911f49",
+              "result": "ok"
+            },
+            {
+              "pid": 85943,
+              "kind": "sql",
+              "span": "49f952047cc51a26",
+              "stop": 1798176359528,
+              "start": 1798176359527,
+              "trace": "fef523a3c8bbbe9d64405801f9917334",
+              "parent": "53c7ddfb09911f49",
+              "result": "ok"
+            },
+            {
+              "kind": "server",
+              "span": "53c7ddfb09911f49",
+              "stop": 1798176359530,
+              "start": 1798176359232,
+              "trace": "fef523a3c8bbbe9d64405801f9917334",
+              "parent": "c66b574399622c91",
+              "result": "ok"
+            },
+            {
+              "kind": "client",
+              "span": "c66b574399622c91",
+              "stop": 1798176359531,
+              "start": 1798176359231,
+              "trace": "fef523a3c8bbbe9d64405801f9917334",
+              "parent": "74f6cae1fd59f3c5",
+              "result": "ok"
+            }
+          ],
+          "trace": "fef523a3c8bbbe9d64405801f9917334"
+        },
+        {
+          "t": 1798176360,
+          "spans": [
+            {
+              "kind": "acquire",
+              "span": "c10fbffe2f0b2d60",
+              "stop": 1798176360583,
+              "start": 1798176360287,
+              "trace": "73f0265b6f2ff7aeb32f07e8bde3f08f",
+              "parent": "cc2364dd378dc892",
+              "result": "ok"
+            },
+            {
+              "pid": 85943,
+              "kind": "sql",
+              "span": "c3e2bec53aefb6a4",
+              "stop": 1798176360587,
+              "start": 1798176360584,
+              "trace": "73f0265b6f2ff7aeb32f07e8bde3f08f",
+              "parent": "cc2364dd378dc892",
+              "result": "ok"
+            },
+            {
+              "kind": "server",
+              "span": "cc2364dd378dc892",
+              "stop": 1798176360588,
+              "start": 1798176360287,
+              "trace": "73f0265b6f2ff7aeb32f07e8bde3f08f",
+              "parent": "dd91df3df375fdb0",
+              "result": "ok"
+            },
+            {
+              "kind": "client",
+              "span": "dd91df3df375fdb0",
+              "stop": 1798176360590,
+              "start": 1798176360286,
+              "trace": "73f0265b6f2ff7aeb32f07e8bde3f08f",
+              "parent": "0fa330e5602c2b3d",
+              "result": "ok"
+            }
+          ],
+          "trace": "73f0265b6f2ff7aeb32f07e8bde3f08f"
+        },
+        {
+          "t": 1798176361,
+          "spans": [
+            {
+              "kind": "acquire",
+              "span": "5cd1bd50114b106c",
+              "stop": 1798176361644,
+              "start": 1798176361353,
+              "trace": "493cf0210e11da3c3afe741085000122",
+              "parent": "615c0e4ca8388b3e",
+              "result": "ok"
+            },
+            {
+              "pid": 85943,
+              "kind": "sql",
+              "span": "dcaaa5c1d51910df",
+              "stop": 1798176361646,
+              "start": 1798176361644,
+              "trace": "493cf0210e11da3c3afe741085000122",
+              "parent": "615c0e4ca8388b3e",
+              "result": "ok"
+            },
+            {
+              "kind": "server",
+              "span": "615c0e4ca8388b3e",
+              "stop": 1798176361646,
+              "start": 1798176361353,
+              "trace": "493cf0210e11da3c3afe741085000122",
+              "parent": "821844def838bf53",
+              "result": "ok"
+            },
+            {
+              "kind": "client",
+              "span": "821844def838bf53",
+              "stop": 1798176361647,
+              "start": 1798176361351,
+              "trace": "493cf0210e11da3c3afe741085000122",
+              "parent": "7c71d3121fe58e76",
+              "result": "ok"
+            }
+          ],
+          "trace": "493cf0210e11da3c3afe741085000122"
+        },
+        {
+          "t": 1798176363,
+          "spans": [
+            {
+              "kind": "acquire",
+              "span": "f73695afb329d435",
+              "stop": 1798176363043,
+              "start": 1798176362747,
+              "trace": "d8b6cdd6c7f34cd9d8ce66bd77be3b33",
+              "parent": "c9e11b457665eec8",
+              "result": "ok"
+            },
+            {
+              "pid": 85943,
+              "kind": "sql",
+              "span": "9263b077049d63fb",
+              "stop": 1798176363043,
+              "start": 1798176363043,
+              "trace": "d8b6cdd6c7f34cd9d8ce66bd77be3b33",
+              "parent": "c9e11b457665eec8",
+              "result": "ok"
+            },
+            {
+              "kind": "server",
+              "span": "c9e11b457665eec8",
+              "stop": 1798176363043,
+              "start": 1798176362747,
+              "trace": "d8b6cdd6c7f34cd9d8ce66bd77be3b33",
+              "parent": "ffda0351ef04ce42",
+              "result": "ok"
+            },
+            {
+              "kind": "client",
+              "span": "ffda0351ef04ce42",
+              "stop": 1798176363044,
+              "start": 1798176362746,
+              "trace": "d8b6cdd6c7f34cd9d8ce66bd77be3b33",
+              "parent": "76a4771c8a26aaf4",
+              "result": "ok"
+            }
+          ],
+          "trace": "d8b6cdd6c7f34cd9d8ce66bd77be3b33"
+        }
+      ],
+      "tool": "spans",
+      "unit": "ms",
+      "query": {
+        "batch": "0b2237de",
+        "group": "gbb583f0836",
+        "limit": 7
+      },
+      "scope": {
+        "env": "lab",
+        "group": "gbb583f0836",
+        "topic": "ordersbb583f0836",
+        "cluster": "loopback",
+        "service": "consumer"
+      },
+      "source": "kafka-prometheus",
+      "status": "ok",
+      "window": [
+        1798176352,
+        1798176364
+      ],
+      "attempt": "cf070d0d-8c68-4fb1-be74-065e905815b8/1",
+      "collected": "2026-12-25T05:26:04.395919Z",
+      "remaining": 2,
+      "truncated": false,
+      "elapsed_ms": 0.088
+    },
+    {
+      "id": "f754e80ead3c4cd6818183f623f74efa",
+      "rows": [
+        {
+          "t": 1798176357,
+          "sample": {
+            "t": 1798176357812,
+            "busy": 2,
+            "size": 2,
+            "span": "35d452b412cb410c",
+            "trace": "e562b73fd515dd4bd613491fe146e6b3",
+            "queued": 1
+          }
+        },
+        {
+          "t": 1798176359,
+          "sample": {
+            "t": 1798176359232,
+            "busy": 2,
+            "size": 2,
+            "span": "5b67b90a3d5394e2",
+            "trace": "fef523a3c8bbbe9d64405801f9917334",
+            "queued": 1
+          }
+        },
+        {
+          "t": 1798176360,
+          "sample": {
+            "t": 1798176360287,
+            "busy": 2,
+            "size": 2,
+            "span": "c10fbffe2f0b2d60",
+            "trace": "73f0265b6f2ff7aeb32f07e8bde3f08f",
+            "queued": 1
+          }
+        },
+        {
+          "t": 1798176361,
+          "sample": {
+            "t": 1798176361353,
+            "busy": 2,
+            "size": 2,
+            "span": "5cd1bd50114b106c",
+            "trace": "493cf0210e11da3c3afe741085000122",
+            "queued": 1
+          }
+        },
+        {
+          "t": 1798176362,
+          "sample": {
+            "t": 1798176362747,
+            "busy": 2,
+            "size": 2,
+            "span": "f73695afb329d435",
+            "trace": "d8b6cdd6c7f34cd9d8ce66bd77be3b33",
+            "queued": 1
+          }
+        }
+      ],
+      "tool": "connections",
+      "unit": "slots",
+      "query": {
+        "batch": "0b2237de",
+        "group": "gbb583f0836",
+        "limit": 7
+      },
+      "scope": {
+        "env": "lab",
+        "group": "gbb583f0836",
+        "topic": "ordersbb583f0836",
+        "cluster": "loopback",
+        "service": "consumer"
+      },
+      "source": "kafka-prometheus",
+      "status": "ok",
+      "window": [
+        1798176352,
+        1798176364
+      ],
+      "attempt": "cf070d0d-8c68-4fb1-be74-065e905815b8/1",
+      "collected": "2026-12-25T05:26:04.396046Z",
+      "remaining": 1,
+      "truncated": false,
+      "elapsed_ms": 0.08
+    }
+  ],
+  "queue_ms": 4595.561,
+  "end_to_end_ms": 4748.679,
+  "retries": 0,
+  "report": {
+    "refs": [
+      "a02969df0a9247e095bf766405d3cc6c",
+      "9c6203934e19454cb8833433be7b2363",
+      "6f0812e3835e40f78356f9c3c91c66b2",
+      "4dd75959369d4ea4b62601b5e7a31c3c",
+      "db7a70bce2414fb0ae8687578e862639",
+      "f754e80ead3c4cd6818183f623f74efa"
+    ],
+    "facts": {
+      "lag": 24,
+      "skew": 0.5,
+      "onset": 1798176360,
+      "active": true,
+      "growth": 24,
+      "base_in": 6.666666666666667,
+      "base_ms": 46.0,
+      "members": 1,
+      "offered": 6.833333333333333,
+      "api_slow": null,
+      "base_out": 6.833333333333333,
+      "baseline": [
+        1798176352,
+        1798176358
+      ],
+      "committed": 2.8333333333333335,
+      "processed": 2.8333333333333335,
+      "recovered": false,
+      "commit_gap": false,
+      "handler_ms": 348.0,
+      "lag_series": [
+        1,
+        0,
+        0,
+        0,
+        8,
+        17,
+        24
+      ],
+      "observation": [
+        1798176358,
+        1798176364
+      ],
+      "partition_lag": [
+        12,
+        12
+      ],
+      "base_processed": 6.833333333333333,
+      "commit_wait_ms": 1.3029169931542128,
+      "sustained_zero": false,
+      "commit_failures": 0,
+      "onset_upper_bound": false,
+      "processing_failures": 0
+    },
+    "onset": 1798176360,
+    "state": "confirmed",
+    "impact": [
+      "lab/gbb583f0836 消费滞后"
+    ],
+    "window": [
+      1798176352,
+      1798176364
+    ],
+    "missing": [
+      "dependencies",
+      "logs",
+      "api latency"
+    ],
+    "version": "r3.1",
+    "candidates": [
+      {
+        "cause": "exit",
+        "against": [
+          "a02969df0a9247e095bf766405d3cc6c"
+        ],
+        "support": [],
+        "component": "consumer"
+      },
+      {
+        "cause": "slow",
+        "against": [],
+        "support": [
+          "a02969df0a9247e095bf766405d3cc6c",
+          "6f0812e3835e40f78356f9c3c91c66b2",
+          "9c6203934e19454cb8833433be7b2363"
+        ],
+        "component": "consumer"
+      },
+      {
+        "cause": "surge",
+        "against": [
+          "9c6203934e19454cb8833433be7b2363"
+        ],
+        "support": [],
+        "component": "producer"
+      }
+    ],
+    "next_checks": [
+      "核对连接持有时长和归还路径，尚不能判定泄漏",
+      "按分区查处理耗时和下游等待时间"
+    ],
+    "investigation": {
+      "stop": "verified",
+      "checks": [
+        {
+          "cause": "pool_exhaustion",
+          "example": {
+            "stage": "acquire",
+            "message": {
+              "order": "32ecfd05e7ea465fba2a41ef27d2808e",
+              "topic": "ordersbb583f0836",
+              "trace": "e562b73fd515dd4bd613491fe146e6b3",
+              "offset": 35,
+              "attempt": 1,
+              "partition": 0
+            },
+            "wait_ms": 296,
+            "stages_ms": {
+              "sql": 1,
+              "client": 305,
+              "server": 298,
+              "acquire": 296,
+              "consumer": 352
+            },
+            "handler_ms": 352,
+            "observation": {
+              "t": 1798176357812,
+              "busy": 2,
+              "size": 2,
+              "span": "35d452b412cb410c",
+              "trace": "e562b73fd515dd4bd613491fe146e6b3",
+              "queued": 1
+            },
+            "propagation": [
+              "4a1f4036cb0a01f6",
+              "35e8a91f21e49020",
+              "2678857fd3695a73",
+              "f578be456dd6ad70",
+              "35d452b412cb410c"
+            ]
+          },
+          "matched": 5
+        }
+      ],
+      "status": "verified",
+      "sampled": 5,
+      "accepted": [
+        "4dd75959369d4ea4b62601b5e7a31c3c",
+        "db7a70bce2414fb0ae8687578e862639",
+        "f754e80ead3c4cd6818183f623f74efa"
+      ],
+      "affected": 5,
+      "proposal": {
+        "refs": [
+          "4dd75959369d4ea4b62601b5e7a31c3c",
+          "db7a70bce2414fb0ae8687578e862639",
+          "f754e80ead3c4cd6818183f623f74efa"
+        ],
+        "component": "inventory",
+        "mechanisms": [
+          "pool_exhaustion"
+        ]
+      },
+      "rejected": [],
+      "component": "inventory",
+      "mechanisms": [
+        "pool_exhaustion"
+      ],
+      "alternatives": [
+        "row_lock",
+        "pool_exhaustion",
+        "handler_or_other_peer"
+      ],
+      "capacity_per_s": 2.86,
+      "explains_backlog": true,
+      "without_wait_per_s": 18.38
+    }
+  }
+}

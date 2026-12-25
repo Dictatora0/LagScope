@@ -1,0 +1,270 @@
+{
+  "inputs": {
+    "test.jsonl": "82879b07b66f2644f577275cb6b8b78942067f3eecc0dc73cdb62ef277a6855c",
+    "test-truth.jsonl": "3f452e46f22969535ef8a21ff13d0e5aa3791766ea0f3762285c08c40ba74c27"
+  },
+  "transport": "offline, D uses deterministic-v1 on escalation only",
+  "source": "kafka-prometheus",
+  "results": {
+    "A1": {
+      "n": 3,
+      "errors": 0,
+      "timeouts": 0,
+      "component": [
+        1,
+        2
+      ],
+      "cause": [
+        1,
+        2
+      ],
+      "joint_top1": [
+        1,
+        2
+      ],
+      "time_60s": [
+        2,
+        2
+      ],
+      "joint_with_time": [
+        1,
+        2
+      ],
+      "multi_precision": [
+        0,
+        0
+      ],
+      "multi_recall": [
+        0,
+        0
+      ],
+      "false_positive": [
+        0,
+        1
+      ],
+      "refusal": [
+        0,
+        0
+      ],
+      "coverage": [
+        3,
+        3
+      ],
+      "median_wall_ms": 0.005,
+      "calls": 0,
+      "time_step": [
+        0,
+        2
+      ],
+      "joint_step": [
+        0,
+        2
+      ],
+      "median_absolute_error_s": 15.0,
+      "timed_samples": 2,
+      "rounds": 0,
+      "rechecks": 0,
+      "supplements_failed": 0,
+      "escalations": 0,
+      "routes": {
+        "DIRECT": 3
+      },
+      "tokens": null
+    },
+    "A2": {
+      "n": 3,
+      "errors": 0,
+      "timeouts": 0,
+      "component": [
+        2,
+        2
+      ],
+      "cause": [
+        2,
+        2
+      ],
+      "joint_top1": [
+        2,
+        2
+      ],
+      "time_60s": [
+        2,
+        2
+      ],
+      "joint_with_time": [
+        2,
+        2
+      ],
+      "multi_precision": [
+        0,
+        0
+      ],
+      "multi_recall": [
+        0,
+        0
+      ],
+      "false_positive": [
+        0,
+        1
+      ],
+      "refusal": [
+        0,
+        0
+      ],
+      "coverage": [
+        3,
+        3
+      ],
+      "median_wall_ms": 89.486,
+      "calls": 9,
+      "time_step": [
+        2,
+        2
+      ],
+      "joint_step": [
+        2,
+        2
+      ],
+      "median_absolute_error_s": 5.0,
+      "timed_samples": 2,
+      "rounds": 0,
+      "rechecks": 0,
+      "supplements_failed": 0,
+      "escalations": 0,
+      "routes": {
+        "RULE_ONLY": 3
+      },
+      "tokens": null
+    },
+    "A3": {
+      "n": 3,
+      "errors": 0,
+      "timeouts": 0,
+      "component": [
+        2,
+        2
+      ],
+      "cause": [
+        2,
+        2
+      ],
+      "joint_top1": [
+        2,
+        2
+      ],
+      "time_60s": [
+        2,
+        2
+      ],
+      "joint_with_time": [
+        2,
+        2
+      ],
+      "multi_precision": [
+        0,
+        0
+      ],
+      "multi_recall": [
+        0,
+        0
+      ],
+      "false_positive": [
+        0,
+        1
+      ],
+      "refusal": [
+        0,
+        0
+      ],
+      "coverage": [
+        3,
+        3
+      ],
+      "median_wall_ms": 89.885,
+      "calls": 9,
+      "time_step": [
+        2,
+        2
+      ],
+      "joint_step": [
+        2,
+        2
+      ],
+      "median_absolute_error_s": 5.0,
+      "timed_samples": 2,
+      "rounds": 0,
+      "rechecks": 0,
+      "supplements_failed": 0,
+      "escalations": 0,
+      "routes": {
+        "RULE_ONLY": 3
+      },
+      "tokens": null
+    },
+    "D": {
+      "n": 3,
+      "errors": 0,
+      "timeouts": 0,
+      "component": [
+        2,
+        2
+      ],
+      "cause": [
+        2,
+        2
+      ],
+      "joint_top1": [
+        2,
+        2
+      ],
+      "time_60s": [
+        2,
+        2
+      ],
+      "joint_with_time": [
+        2,
+        2
+      ],
+      "multi_precision": [
+        0,
+        0
+      ],
+      "multi_recall": [
+        0,
+        0
+      ],
+      "false_positive": [
+        0,
+        1
+      ],
+      "refusal": [
+        0,
+        0
+      ],
+      "coverage": [
+        3,
+        3
+      ],
+      "median_wall_ms": 98.922,
+      "calls": 9,
+      "time_step": [
+        2,
+        2
+      ],
+      "joint_step": [
+        2,
+        2
+      ],
+      "median_absolute_error_s": 5.0,
+      "timed_samples": 2,
+      "rounds": 0,
+      "rechecks": 0,
+      "supplements_failed": 0,
+      "escalations": 0,
+      "routes": {
+        "RULE_ONLY": 3
+      },
+      "tokens": null
+    }
+  }
+}

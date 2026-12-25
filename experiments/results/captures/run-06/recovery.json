@@ -1,0 +1,22 @@
+{
+  "controller": "lock",
+  "rate": 6,
+  "drained": [
+    1,
+    [
+      78,
+      77
+    ],
+    [
+      78,
+      77
+    ]
+  ],
+  "sent": 155,
+  "reserved": 155,
+  "distinct": 155,
+  "completed": 155,
+  "committed": 155,
+  "failed": 0,
+  "commit_errors": 0
+}

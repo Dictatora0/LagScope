@@ -1,0 +1,158 @@
+{
+  "7a5dfca2c4a1c56ba4348e4eb2fbcf02f5dce353df51c369fd9a5806fd257c8b": {
+    "group": 201,
+    "physical": [
+      "row_lock"
+    ],
+    "mechanisms": [
+      "row_lock"
+    ],
+    "unrelated": false,
+    "missing": false,
+    "primary": "slow"
+  },
+  "f67eba995eb9d6aabf2799486f631726c6c0a266d3be208d5fc8089f7e5cc523": {
+    "group": 201,
+    "physical": [
+      "pool_exhaustion"
+    ],
+    "mechanisms": [
+      "pool_exhaustion"
+    ],
+    "unrelated": false,
+    "missing": false,
+    "primary": "slow"
+  },
+  "7a8eda2ae18c0d4273f45b1acbd0769be7e327f1b6e5143dd6c9e1795c3f2ec4": {
+    "group": 201,
+    "physical": [],
+    "mechanisms": [],
+    "unrelated": true,
+    "missing": true,
+    "primary": "slow"
+  },
+  "21939b375f424732ad392008056db84bea2aeda8463c103fe13c4d5475fe06a7": {
+    "group": 201,
+    "physical": [
+      "row_lock"
+    ],
+    "mechanisms": [],
+    "unrelated": false,
+    "missing": true,
+    "primary": "slow"
+  },
+  "907adbdeb599253117c0d5e8d6685e4d6c5259f8c172141f24a322bf0042e554": {
+    "group": 202,
+    "physical": [
+      "row_lock"
+    ],
+    "mechanisms": [
+      "row_lock"
+    ],
+    "unrelated": false,
+    "missing": false,
+    "primary": "slow"
+  },
+  "969113bc548a007d5d9f0b4f494174184494cf66b675f2cf674bf2ba05b1eccb": {
+    "group": 202,
+    "physical": [
+      "pool_exhaustion"
+    ],
+    "mechanisms": [
+      "pool_exhaustion"
+    ],
+    "unrelated": false,
+    "missing": false,
+    "primary": "slow"
+  },
+  "b537690f90f844b26873c45a53596a03e2e4c4147abf102867c4373dad134c81": {
+    "group": 203,
+    "physical": [
+      "row_lock"
+    ],
+    "mechanisms": [],
+    "unrelated": false,
+    "missing": true,
+    "primary": "slow"
+  },
+  "53bb26ab19de4963e7f17475d2fec21226b189a2a223ae2f14acef2f4926524f": {
+    "group": 204,
+    "physical": [],
+    "mechanisms": [],
+    "unrelated": false,
+    "missing": false,
+    "primary": "normal"
+  },
+  "2ec44e81ad32cba118f30764f99f28469eeb7af47c919fefc24fa0630f9e531a": {
+    "group": 205,
+    "physical": [],
+    "mechanisms": [],
+    "unrelated": false,
+    "missing": false,
+    "primary": "normal"
+  },
+  "319faf5f7f2fab663899c02ae56d1213b31f472cb68324d62d9fb4cc7e137961": {
+    "group": 206,
+    "physical": [],
+    "mechanisms": [],
+    "unrelated": false,
+    "missing": false,
+    "primary": "insufficient"
+  },
+  "2a679106a68954a8e49ee0978e101dec0fb178ca8c090af6d86669fa2e913756": {
+    "group": 207,
+    "physical": [
+      "row_lock",
+      "pool_exhaustion"
+    ],
+    "mechanisms": [
+      "row_lock",
+      "pool_exhaustion"
+    ],
+    "unrelated": false,
+    "missing": false,
+    "primary": "slow"
+  },
+  "749c939055e06d031589d503d8012e75bc1ceea4d6a1e91ec81b94f0376521bf": {
+    "group": 208,
+    "physical": [],
+    "mechanisms": [],
+    "unrelated": false,
+    "missing": false,
+    "primary": "surge"
+  },
+  "258370b56b1c2ecba269f1c01dda34035809c527033d563c41e165c0e80bd0e1": {
+    "group": 209,
+    "physical": [
+      "statement_timeout"
+    ],
+    "mechanisms": [],
+    "unrelated": false,
+    "missing": true,
+    "primary": "slow"
+  },
+  "687d1665c4481e6ed00aa88889c0c9f4a24632888285ec48f7be2aa1d2421938": {
+    "group": 210,
+    "physical": [
+      "row_lock"
+    ],
+    "mechanisms": [
+      "row_lock"
+    ],
+    "unrelated": false,
+    "missing": false,
+    "primary": "slow"
+  },
+  "b572da53d9bc6c9576a7f4e32441a6073d7684c7861b19159f7c321cede77e02": {
+    "group": 211,
+    "physical": [
+      "pool_exhaustion"
+    ],
+    "mechanisms": [
+      "pool_exhaustion"
+    ],
+    "unrelated": false,
+    "missing": false,
+    "primary": "slow"
+  }
+}

@@ -1,0 +1,3 @@
+{"key": "10d2c7da8056d9e9b670adacf954cc496e00f69296ffdfece3bb333536c9c461", "family": "normal", "causes": [], "state": "normal", "onset": null}
+{"key": "905a5c51a5716f36c955faec0b413aa2c09d86a45ea266907eb612a7d785439e", "family": "slow", "causes": ["slow"], "state": "confirmed", "onset": 1798135894}
+{"key": "0bee5c5e5b30aaee0f3e82be346a6b92658aa323e534a8e9169d759af80056f1", "family": "surge", "causes": ["surge"], "state": "confirmed", "onset": 1798135928}

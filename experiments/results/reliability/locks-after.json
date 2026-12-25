@@ -1,0 +1,23 @@
+{
+  "manual_wait": "advisory",
+  "batch": "committed",
+  "manual": "committed",
+  "before_redelivery": {
+    "deliveries": 3,
+    "events": 2,
+    "incidents": 2,
+    "jobs": 3,
+    "executions": 0,
+    "backlog": 2,
+    "reports": 0
+  },
+  "after_redelivery": {
+    "deliveries": 5,
+    "events": 2,
+    "incidents": 2,
+    "jobs": 3,
+    "executions": 0,
+    "backlog": 2,
+    "reports": 0
+  }
+}

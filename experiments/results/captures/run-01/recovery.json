@@ -1,0 +1,22 @@
+{
+  "controller": "pool",
+  "rate": 6,
+  "drained": [
+    1,
+    [
+      66,
+      66
+    ],
+    [
+      66,
+      66
+    ]
+  ],
+  "sent": 132,
+  "reserved": 132,
+  "distinct": 132,
+  "completed": 132,
+  "committed": 132,
+  "failed": 0,
+  "commit_errors": 0
+}

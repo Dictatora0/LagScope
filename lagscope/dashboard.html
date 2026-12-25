@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LagScope · 订单事件调查</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;max-width:1080px;padding:2rem 5%;background:#f6f7f5;color:#192d37;font:15px/1.65 system-ui,sans-serif}
+a{color:#116960;text-underline-offset:4px}header,nav{display:flex;align-items:center;gap:1rem;flex-wrap:wrap}
+header{justify-content:space-between;border-bottom:2px solid #163b45;padding-bottom:1rem}
+h1{font-size:1.65rem}h2{font-size:1.1rem;margin:1.8rem 0 .6rem}
+small,time,code{font-size:.87rem;color:#455b65}section,.summary{background:white;padding:1rem 1.4rem;overflow:auto;border:1px solid #dce3df;border-radius:8px;margin-bottom:1rem}
+.summary{border-left:5px solid #13665f}table{width:100%;border-collapse:collapse;text-align:left;font-variant-numeric:tabular-nums}
+th,td{border-bottom:1px solid #e4e9e6;padding:.6rem .5rem;vertical-align:top}th{font-size:.86rem;color:#455b65}
+td{min-width:5rem}tr:last-child td{border:0}strong{font-size:1.12em}em{font-style:normal;color:#a54513;font-weight:600}
+article{margin-top:.7rem;overflow-wrap:anywhere}p{margin:.4rem 0}nav a{margin-right:1rem}
+</style>
+<header><a href="{{ root }}/ui"><b>LagScope · 订单事件调查</b></a><small>UTC　/　只读视图</small></header>
+{% if not job %}
+<h1>事故记录</h1>
+<section><table>
+<tr><th>环境与消费组</th><th>首次告警</th><th>告警状态</th><th>投递 / 事件</th><th>调查 / 执行</th></tr>
+{% for i in incidents %}
+<tr><td><a href="{{ root }}/ui/incidents/{{ i.id }}">{{ i.env }} / {{ i.consumer_group }}</a><br>{{ i.alertname }}</td>
+<td>{{ i.first_at.strftime('%F %T') }}</td><td>{{ '已恢复' if i.closed_at else '活动中' }}</td>
+<td>{{ i.deliveries }} / {{ i.events }}</td><td>{{ i.investigations }} / {{ i.executions }}</td></tr>
+{% else %}<tr><td colspan="5">当前页没有事故记录。</td></tr>{% endfor %}
+</table></section>
+<nav>{% if offset %}<a href="?offset={{ [offset-20,0]|max }}">上一页</a>{% endif %}{% if more %}<a href="?offset={{ offset+20 }}">下一页</a>{% endif %}</nav>
+{% else %}
+{% set r = job.report %}
+{% set attempts = job.attempts %}
+{% set stats = (attempts[-1].stats or {}) if attempts else {} %}
+<h1>{{ incident.env }} / {{ incident.consumer_group }}　{{ incident.alertname }}</h1>
+<nav>投递 {{ incident.deliveries }}　独立事件 {{ incident.events }}　调查 {{ incident.investigations }}　执行 {{ incident.executions }}</nav>
+<p>告警 {{ '已恢复' if incident.closed_at else '活动中' }}　·　调查 #{{ job.generation }} {{ job.state }}　·　诊断 <b>{{ r.state if r else '暂无结论' }}</b></p>
+<small>首条事件 {{ job.first_event_at.strftime('%F %T') }}　观测锚点 {{ job.anchor_at.strftime('%F %T') }}　快照 {{ job.snapshot_mode }}</small>
+{% if job.partial_window %}<p><em>观测未覆盖全部事件，结论只适用于下列窗口。</em></p>{% endif %}
+{% if r %}
+<article class="summary">
+<strong>{{ stats.route }}　{{ r.window[0]|utc }} 至 {{ r.window[1]|utc }}</strong>
+{% if r.onset %}<p>首次确认积压上升　{{ r.onset|utc }}</p>{% endif %}
+{% for text in r.impact %}<p>{{ text }}</p>{% endfor %}
+{% if r.facts.sync_peers %}<p>同步依赖　{{ r.facts.sync_peers|join('、') }}</p>{% endif %}
+{% if r.missing %}<p>缺失或待核实　{{ r.missing|join('、') }}</p>{% endif %}
+{% for text in r.next_checks %}<p>下一步　{{ text }}</p>{% endfor %}
+</article>
+{% if r.facts %}
+<h2>窗口对照</h2><section><table>
+<tr><th>观测</th><th>基线</th><th>告警窗口</th></tr>
+{% for title,a,b in [('生产量 / 秒','base_in','offered'),('提交量 / 秒','base_out','committed'),('单条处理毫秒','base_ms','handler_ms')] %}
+<tr><td>{{ title }}</td><td>{{ r.facts[a]|round(2) }}</td><td>{{ r.facts[b]|round(2) if r.facts[b] is not none else '缺失' }}</td></tr>
+{% endfor %}</table>
+<p>当前成员 {{ r.facts.members }}　积压 {{ r.facts.lag }}　各分区 {{ r.facts.partition_lag|join(' / ') }}</p></section>
+<h2>候选原因</h2><section><table><tr><th>假设</th><th>支持证据</th><th>反证</th></tr>
+{% for c in r.candidates %}<tr><td>{{ {'slow':'处理变慢','exit':'成员退出','surge':'输入突增'}[c.cause] }}</td>
+{% for refs in [c.support,c.against] %}<td>{% for ref in refs %}<a href="#e{{ ref }}">{{ ref[:8] }}</a> {% else %}—{% endfor %}</td>{% endfor %}</tr>{% endfor %}
+</table></section>{% endif %}
+{% endif %}
+<h2>执行记录</h2>
+<section>
+{% for a in attempts %}<p>v{{ a.version }}　{{ a.started_at.strftime('%T') }}　{{ a.progress }}　{{ a.error or '' }}
+{% if a.stats %}　工具 {{ a.stats.tool_calls }} 次　模型传输 {{ a.stats.rounds }} 轮　{{ a.stats.model or '未调用模型' }}　{{ a.stats.supplement_error or '' }}{% endif %}</p>
+{% else %}等待领取{% endfor %}
+{% for e in job.evidence %}<p id="e{{ e.id }}"><time>{{ e.collected }}</time>　{{ e.tool }}　{{ e.status }}　<a href="{{ root }}/investigations/{{ job.id }}/evidence/{{ e.id }}">{{ e.id[:8] }}</a></p>{% endfor %}
+</section>
+<h2>关联通知与历史调查</h2>
+<section>
+{% for event in incident.notifications %}<article>{{ event.starts_at.strftime('%F %T') }}　{{ event.status }} × {{ event.deliveries }}　{{ event.summary }}</article>{% endfor %}
+<p>最近 20 轮　{% for j in incident.jobs %}<a href="{{ root }}/ui/investigations/{{ j.id }}">#{{ j.generation }}</a>　{% endfor %}</p>
+<nav><a href="{{ root }}/incidents/{{ incident.id }}">事故数据与分页</a><a href="{{ root }}/investigations/{{ job.id }}">本轮原始数据</a></nav>
+</section>
+{% endif %}
+</html>

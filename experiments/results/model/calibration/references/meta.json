@@ -1,0 +1,34 @@
+{
+  "gpu": {
+    "system": "Linux",
+    "arch": "x86_64",
+    "python": "3.12.12",
+    "free_bytes": 1697797697536,
+    "gpu": [
+      "0, NVIDIA RTX PRO 5000 Blackwell, 47162 MiB, 48935 MiB, 1 %"
+    ]
+  },
+  "version": "0.21.0",
+  "details": {
+    "parent_model": "",
+    "format": "gguf",
+    "family": "qwen35",
+    "families": [
+      "qwen35"
+    ],
+    "parameter_size": "9.7B",
+    "quantization_level": "Q4_K_M"
+  },
+  "digest": "6488c96fa5faab64bb65cbd30d4289e20e6130ef535a93ef9a49f42eda893ea7",
+  "model": "qwen3.5:9b",
+  "split": "dev",
+  "parameters": {
+    "temperature": 0,
+    "read_limit": 7,
+    "parallel": 2,
+    "model": "qwen3.5:9b",
+    "max_tokens": 400,
+    "rounds": 6,
+    "timeout": 85
+  }
+}

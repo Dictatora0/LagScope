@@ -1,0 +1,385 @@
+{
+  "transport": "live",
+  "split": "test",
+  "kind": "synthetic",
+  "live_results": {
+    "A": {
+      "n": 30,
+      "errors": 0,
+      "timeouts": 0,
+      "component": [
+        10,
+        15
+      ],
+      "cause": [
+        10,
+        15
+      ],
+      "joint_top1": [
+        10,
+        15
+      ],
+      "time_60s": [
+        15,
+        15
+      ],
+      "joint_with_time": [
+        10,
+        15
+      ],
+      "multi_precision": [
+        3,
+        3
+      ],
+      "multi_recall": [
+        3,
+        6
+      ],
+      "false_positive": [
+        0,
+        9
+      ],
+      "refusal": [
+        3,
+        3
+      ],
+      "coverage": [
+        27,
+        30
+      ],
+      "median_wall_ms": 0.004,
+      "calls": 0
+    },
+    "B": {
+      "n": 30,
+      "errors": 0,
+      "timeouts": 0,
+      "component": [
+        0,
+        15
+      ],
+      "cause": [
+        0,
+        15
+      ],
+      "joint_top1": [
+        0,
+        15
+      ],
+      "time_60s": [
+        10,
+        15
+      ],
+      "joint_with_time": [
+        0,
+        15
+      ],
+      "multi_precision": [
+        0,
+        0
+      ],
+      "multi_recall": [
+        0,
+        6
+      ],
+      "false_positive": [
+        0,
+        9
+      ],
+      "refusal": [
+        3,
+        3
+      ],
+      "coverage": [
+        0,
+        30
+      ],
+      "median_wall_ms": 4475.542,
+      "calls": 150
+    },
+    "C-no-recheck": {
+      "n": 30,
+      "errors": 0,
+      "timeouts": 0,
+      "component": [
+        5,
+        15
+      ],
+      "cause": [
+        5,
+        15
+      ],
+      "joint_top1": [
+        5,
+        15
+      ],
+      "time_60s": [
+        5,
+        15
+      ],
+      "joint_with_time": [
+        5,
+        15
+      ],
+      "multi_precision": [
+        2,
+        2
+      ],
+      "multi_recall": [
+        2,
+        6
+      ],
+      "false_positive": [
+        0,
+        9
+      ],
+      "refusal": [
+        3,
+        3
+      ],
+      "coverage": [
+        7,
+        30
+      ],
+      "median_wall_ms": 5329.539,
+      "calls": 150
+    },
+    "C": {
+      "n": 30,
+      "errors": 0,
+      "timeouts": 0,
+      "component": [
+        4,
+        15
+      ],
+      "cause": [
+        4,
+        15
+      ],
+      "joint_top1": [
+        4,
+        15
+      ],
+      "time_60s": [
+        4,
+        15
+      ],
+      "joint_with_time": [
+        4,
+        15
+      ],
+      "multi_precision": [
+        0,
+        0
+      ],
+      "multi_recall": [
+        0,
+        6
+      ],
+      "false_positive": [
+        0,
+        9
+      ],
+      "refusal": [
+        3,
+        3
+      ],
+      "coverage": [
+        5,
+        30
+      ],
+      "median_wall_ms": 6807.308,
+      "calls": 150
+    }
+  },
+  "results": {
+    "A": {
+      "n": 30,
+      "errors": 0,
+      "timeouts": 0,
+      "component": [
+        10,
+        15
+      ],
+      "cause": [
+        10,
+        15
+      ],
+      "joint_top1": [
+        10,
+        15
+      ],
+      "time_60s": [
+        15,
+        15
+      ],
+      "joint_with_time": [
+        10,
+        15
+      ],
+      "multi_precision": [
+        3,
+        3
+      ],
+      "multi_recall": [
+        3,
+        6
+      ],
+      "false_positive": [
+        0,
+        9
+      ],
+      "refusal": [
+        3,
+        3
+      ],
+      "coverage": [
+        27,
+        30
+      ],
+      "median_wall_ms": 0.004,
+      "calls": 0
+    },
+    "B": {
+      "n": 30,
+      "errors": 0,
+      "timeouts": 0,
+      "component": [
+        0,
+        15
+      ],
+      "cause": [
+        0,
+        15
+      ],
+      "joint_top1": [
+        0,
+        15
+      ],
+      "time_60s": [
+        10,
+        15
+      ],
+      "joint_with_time": [
+        0,
+        15
+      ],
+      "multi_precision": [
+        0,
+        0
+      ],
+      "multi_recall": [
+        0,
+        6
+      ],
+      "false_positive": [
+        0,
+        9
+      ],
+      "refusal": [
+        3,
+        3
+      ],
+      "coverage": [
+        0,
+        30
+      ],
+      "median_wall_ms": 4475.542,
+      "calls": 150
+    },
+    "C-no-recheck": {
+      "n": 30,
+      "errors": 0,
+      "timeouts": 0,
+      "component": [
+        5,
+        15
+      ],
+      "cause": [
+        5,
+        15
+      ],
+      "joint_top1": [
+        5,
+        15
+      ],
+      "time_60s": [
+        5,
+        15
+      ],
+      "joint_with_time": [
+        5,
+        15
+      ],
+      "multi_precision": [
+        2,
+        2
+      ],
+      "multi_recall": [
+        2,
+        6
+      ],
+      "false_positive": [
+        0,
+        9
+      ],
+      "refusal": [
+        3,
+        3
+      ],
+      "coverage": [
+        7,
+        30
+      ],
+      "median_wall_ms": 5329.539,
+      "calls": 150
+    },
+    "C": {
+      "n": 30,
+      "errors": 0,
+      "timeouts": 0,
+      "component": [
+        4,
+        15
+      ],
+      "cause": [
+        4,
+        15
+      ],
+      "joint_top1": [
+        4,
+        15
+      ],
+      "time_60s": [
+        4,
+        15
+      ],
+      "joint_with_time": [
+        4,
+        15
+      ],
+      "multi_precision": [
+        0,
+        0
+      ],
+      "multi_recall": [
+        0,
+        6
+      ],
+      "false_positive": [
+        0,
+        9
+      ],
+      "refusal": [
+        3,
+        3
+      ],
+      "coverage": [
+        5,
+        30
+      ],
+      "median_wall_ms": 6807.308,
+      "calls": 150
+    }
+  }
+}

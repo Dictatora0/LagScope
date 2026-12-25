@@ -1,0 +1,3667 @@
+{
+  "historical": {
+    "original": {
+      "A2": {
+        "joint": [
+          9,
+          15
+        ],
+        "calls": 0,
+        "invoked": 0
+      },
+      "A3": {
+        "joint": [
+          12,
+          15
+        ],
+        "calls": 0,
+        "invoked": 0
+      },
+      "C": {
+        "joint": [
+          4,
+          15
+        ],
+        "calls": 85,
+        "invoked": 30
+      },
+      "D": {
+        "joint": [
+          12,
+          15
+        ],
+        "calls": 30,
+        "invoked": 15
+      }
+    },
+    "current": 30,
+    "unique_signatures": 1,
+    "recorded_supplements": 0
+  },
+  "requests": {
+    "calibration/transport": 0,
+    "calibration/schema": 20,
+    "calibration/references": 24,
+    "dev": 23,
+    "test": 65
+  },
+  "live": {
+    "dev": {
+      "all": {
+        "A": {
+          "n": 5,
+          "groups": 3,
+          "joint": [
+            0,
+            2
+          ],
+          "primary": [
+            5,
+            5
+          ],
+          "coverage": [
+            0,
+            5
+          ],
+          "wrong": [
+            0,
+            5
+          ],
+          "unrelated_errors": [
+            0,
+            0
+          ],
+          "missing_refusals": [
+            2,
+            2
+          ],
+          "multi_precision": [
+            0,
+            0
+          ],
+          "multi_recall": [
+            0,
+            0
+          ],
+          "errors": {},
+          "rejected": 0,
+          "escalated": 0,
+          "costs": {
+            "tool_calls": 15,
+            "rounds": 0,
+            "input_tokens": null,
+            "output_tokens": null,
+            "rechecks": 0,
+            "tool_ms": 5.263,
+            "inference_ms": 0
+          }
+        },
+        "B": {
+          "n": 5,
+          "groups": 3,
+          "joint": [
+            2,
+            2
+          ],
+          "primary": [
+            5,
+            5
+          ],
+          "coverage": [
+            2,
+            5
+          ],
+          "wrong": [
+            0,
+            5
+          ],
+          "unrelated_errors": [
+            0,
+            0
+          ],
+          "missing_refusals": [
+            2,
+            2
+          ],
+          "multi_precision": [
+            0,
+            0
+          ],
+          "multi_recall": [
+            0,
+            0
+          ],
+          "errors": {},
+          "rejected": 0,
+          "escalated": 4,
+          "costs": {
+            "tool_calls": 31,
+            "rounds": 0,
+            "input_tokens": null,
+            "output_tokens": null,
+            "rechecks": 0,
+            "tool_ms": 7.772,
+            "inference_ms": 0
+          }
+        },
+        "C": {
+          "n": 5,
+          "groups": 3,
+          "joint": [
+            2,
+            2
+          ],
+          "primary": [
+            5,
+            5
+          ],
+          "coverage": [
+            2,
+            5
+          ],
+          "wrong": [
+            0,
+            5
+          ],
+          "unrelated_errors": [
+            0,
+            0
+          ],
+          "missing_refusals": [
+            2,
+            2
+          ],
+          "multi_precision": [
+            0,
+            0
+          ],
+          "multi_recall": [
+            0,
+            0
+          ],
+          "errors": {},
+          "rejected": 0,
+          "escalated": 4,
+          "costs": {
+            "tool_calls": 26,
+            "rounds": 0,
+            "input_tokens": null,
+            "output_tokens": null,
+            "rechecks": 0,
+            "tool_ms": 6.196,
+            "inference_ms": 0
+          }
+        },
+        "D": {
+          "n": 5,
+          "groups": 3,
+          "joint": [
+            1,
+            2
+          ],
+          "primary": [
+            5,
+            5
+          ],
+          "coverage": [
+            1,
+            5
+          ],
+          "wrong": [
+            0,
+            5
+          ],
+          "unrelated_errors": [
+            0,
+            0
+          ],
+          "missing_refusals": [
+            2,
+            2
+          ],
+          "multi_precision": [
+            0,
+            0
+          ],
+          "multi_recall": [
+            0,
+            0
+          ],
+          "errors": {},
+          "rejected": 4,
+          "escalated": 4,
+          "costs": {
+            "tool_calls": 26,
+            "rounds": 19,
+            "input_tokens": 71736,
+            "output_tokens": 581,
+            "rechecks": 0,
+            "tool_ms": 7.501,
+            "inference_ms": 20846.715
+          }
+        },
+        "E": {
+          "n": 5,
+          "groups": 3,
+          "joint": [
+            2,
+            2
+          ],
+          "primary": [
+            5,
+            5
+          ],
+          "coverage": [
+            2,
+            5
+          ],
+          "wrong": [
+            0,
+            5
+          ],
+          "unrelated_errors": [
+            0,
+            0
+          ],
+          "missing_refusals": [
+            2,
+            2
+          ],
+          "multi_precision": [
+            0,
+            0
+          ],
+          "multi_recall": [
+            0,
+            0
+          ],
+          "errors": {},
+          "rejected": 4,
+          "escalated": 4,
+          "costs": {
+            "tool_calls": 31,
+            "rounds": 4,
+            "input_tokens": 23760,
+            "output_tokens": 189,
+            "rechecks": 0,
+            "tool_ms": 7.772,
+            "inference_ms": 7192.55
+          }
+        }
+      },
+      "difficult": {
+        "A": {
+          "n": 4,
+          "groups": 2,
+          "joint": [
+            0,
+            2
+          ],
+          "primary": [
+            4,
+            4
+          ],
+          "coverage": [
+            0,
+            4
+          ],
+          "wrong": [
+            0,
+            4
+          ],
+          "unrelated_errors": [
+            0,
+            0
+          ],
+          "missing_refusals": [
+            2,
+            2
+          ],
+          "multi_precision": [
+            0,
+            0
+          ],
+          "multi_recall": [
+            0,
+            0
+          ],
+          "errors": {},
+          "rejected": 0,
+          "escalated": 0,
+          "costs": {
+            "tool_calls": 12,
+            "rounds": 0,
+            "input_tokens": null,
+            "output_tokens": null,
+            "rechecks": 0,
+            "tool_ms": 4.763,
+            "inference_ms": 0
+          }
+        },
+        "B": {
+          "n": 4,
+          "groups": 2,
+          "joint": [
+            2,
+            2
+          ],
+          "primary": [
+            4,
+            4
+          ],
+          "coverage": [
+            2,
+            4
+          ],
+          "wrong": [
+            0,
+            4
+          ],
+          "unrelated_errors": [
+            0,
+            0
+          ],
+          "missing_refusals": [
+            2,
+            2
+          ],
+          "multi_precision": [
+            0,
+            0
+          ],
+          "multi_recall": [
+            0,
+            0
+          ],
+          "errors": {},
+          "rejected": 0,
+          "escalated": 4,
+          "costs": {
+            "tool_calls": 28,
+            "rounds": 0,
+            "input_tokens": null,
+            "output_tokens": null,
+            "rechecks": 0,
+            "tool_ms": 7.374,
+            "inference_ms": 0
+          }
+        },
+        "C": {
+          "n": 4,
+          "groups": 2,
+          "joint": [
+            2,
+            2
+          ],
+          "primary": [
+            4,
+            4
+          ],
+          "coverage": [
+            2,
+            4
+          ],
+          "wrong": [
+            0,
+            4
+          ],
+          "unrelated_errors": [
+            0,
+            0
+          ],
+          "missing_refusals": [
+            2,
+            2
+          ],
+          "multi_precision": [
+            0,
+            0
+          ],
+          "multi_recall": [
+            0,
+            0
+          ],
+          "errors": {},
+          "rejected": 0,
+          "escalated": 4,
+          "costs": {
+            "tool_calls": 23,
+            "rounds": 0,
+            "input_tokens": null,
+            "output_tokens": null,
+            "rechecks": 0,
+            "tool_ms": 5.794,
+            "inference_ms": 0
+          }
+        },
+        "D": {
+          "n": 4,
+          "groups": 2,
+          "joint": [
+            1,
+            2
+          ],
+          "primary": [
+            4,
+            4
+          ],
+          "coverage": [
+            1,
+            4
+          ],
+          "wrong": [
+            0,
+            4
+          ],
+          "unrelated_errors": [
+            0,
+            0
+          ],
+          "missing_refusals": [
+            2,
+            2
+          ],
+          "multi_precision": [
+            0,
+            0
+          ],
+          "multi_recall": [
+            0,
+            0
+          ],
+          "errors": {},
+          "rejected": 4,
+          "escalated": 4,
+          "costs": {
+            "tool_calls": 23,
+            "rounds": 19,
+            "input_tokens": 71736,
+            "output_tokens": 581,
+            "rechecks": 0,
+            "tool_ms": 6.918,
+            "inference_ms": 20846.715
+          }
+        },
+        "E": {
+          "n": 4,
+          "groups": 2,
+          "joint": [
+            2,
+            2
+          ],
+          "primary": [
+            4,
+            4
+          ],
+          "coverage": [
+            2,
+            4
+          ],
+          "wrong": [
+            0,
+            4
+          ],
+          "unrelated_errors": [
+            0,
+            0
+          ],
+          "missing_refusals": [
+            2,
+            2
+          ],
+          "multi_precision": [
+            0,
+            0
+          ],
+          "multi_recall": [
+            0,
+            0
+          ],
+          "errors": {},
+          "rejected": 4,
+          "escalated": 4,
+          "costs": {
+            "tool_calls": 28,
+            "rounds": 4,
+            "input_tokens": 23760,
+            "output_tokens": 189,
+            "rechecks": 0,
+            "tool_ms": 7.374,
+            "inference_ms": 7192.55
+          }
+        }
+      },
+      "pairs": {
+        "DC": {
+          "counts": {
+            "both": 1,
+            "left_only": 0,
+            "right_only": 1,
+            "neither": 0
+          },
+          "groups": 1,
+          "delta95": [
+            -0.5,
+            -0.5
+          ]
+        },
+        "DE": {
+          "counts": {
+            "both": 1,
+            "left_only": 0,
+            "right_only": 1,
+            "neither": 0
+          },
+          "groups": 1,
+          "delta95": [
+            -0.5,
+            -0.5
+          ]
+        },
+        "BE": {
+          "counts": {
+            "both": 2,
+            "left_only": 0,
+            "right_only": 0,
+            "neither": 0
+          },
+          "groups": 1,
+          "delta95": [
+            0.0,
+            0.0
+          ]
+        }
+      }
+    },
+    "test": {
+      "all": {
+        "A": {
+          "n": 15,
+          "groups": 11,
+          "joint": [
+            0,
+            6
+          ],
+          "primary": [
+            15,
+            15
+          ],
+          "coverage": [
+            0,
+            15
+          ],
+          "wrong": [
+            0,
+            15
+          ],
+          "unrelated_errors": [
+            0,
+            1
+          ],
+          "missing_refusals": [
+            4,
+            4
+          ],
+          "multi_precision": [
+            0,
+            0
+          ],
+          "multi_recall": [
+            0,
+            2
+          ],
+          "errors": {},
+          "rejected": 0,
+          "escalated": 0,
+          "costs": {
+            "tool_calls": 45,
+            "rounds": 0,
+            "input_tokens": null,
+            "output_tokens": null,
+            "rechecks": 0,
+            "tool_ms": 10.9,
+            "inference_ms": 0
+          }
+        },
+        "B": {
+          "n": 15,
+          "groups": 11,
+          "joint": [
+            6,
+            6
+          ],
+          "primary": [
+            15,
+            15
+          ],
+          "coverage": [
+            7,
+            15
+          ],
+          "wrong": [
+            0,
+            15
+          ],
+          "unrelated_errors": [
+            0,
+            1
+          ],
+          "missing_refusals": [
+            4,
+            4
+          ],
+          "multi_precision": [
+            2,
+            2
+          ],
+          "multi_recall": [
+            2,
+            2
+          ],
+          "errors": {},
+          "rejected": 0,
+          "escalated": 11,
+          "costs": {
+            "tool_calls": 89,
+            "rounds": 0,
+            "input_tokens": null,
+            "output_tokens": null,
+            "rechecks": 0,
+            "tool_ms": 17.501,
+            "inference_ms": 0
+          }
+        },
+        "C": {
+          "n": 15,
+          "groups": 11,
+          "joint": [
+            6,
+            6
+          ],
+          "primary": [
+            15,
+            15
+          ],
+          "coverage": [
+            7,
+            15
+          ],
+          "wrong": [
+            0,
+            15
+          ],
+          "unrelated_errors": [
+            0,
+            1
+          ],
+          "missing_refusals": [
+            4,
+            4
+          ],
+          "multi_precision": [
+            2,
+            2
+          ],
+          "multi_recall": [
+            2,
+            2
+          ],
+          "errors": {},
+          "rejected": 0,
+          "escalated": 11,
+          "costs": {
+            "tool_calls": 76,
+            "rounds": 0,
+            "input_tokens": null,
+            "output_tokens": null,
+            "rechecks": 0,
+            "tool_ms": 12.599,
+            "inference_ms": 0
+          }
+        },
+        "D": {
+          "n": 15,
+          "groups": 11,
+          "joint": [
+            3,
+            6
+          ],
+          "primary": [
+            15,
+            15
+          ],
+          "coverage": [
+            3,
+            15
+          ],
+          "wrong": [
+            1,
+            15
+          ],
+          "unrelated_errors": [
+            0,
+            1
+          ],
+          "missing_refusals": [
+            4,
+            4
+          ],
+          "multi_precision": [
+            1,
+            1
+          ],
+          "multi_recall": [
+            1,
+            2
+          ],
+          "errors": {},
+          "rejected": 11,
+          "escalated": 11,
+          "costs": {
+            "tool_calls": 77,
+            "rounds": 54,
+            "input_tokens": 206328,
+            "output_tokens": 1284,
+            "rechecks": 0,
+            "tool_ms": 20.801,
+            "inference_ms": 49981.691
+          }
+        },
+        "E": {
+          "n": 15,
+          "groups": 11,
+          "joint": [
+            6,
+            6
+          ],
+          "primary": [
+            15,
+            15
+          ],
+          "coverage": [
+            7,
+            15
+          ],
+          "wrong": [
+            0,
+            15
+          ],
+          "unrelated_errors": [
+            0,
+            1
+          ],
+          "missing_refusals": [
+            4,
+            4
+          ],
+          "multi_precision": [
+            2,
+            2
+          ],
+          "multi_recall": [
+            2,
+            2
+          ],
+          "errors": {},
+          "rejected": 8,
+          "escalated": 11,
+          "costs": {
+            "tool_calls": 89,
+            "rounds": 11,
+            "input_tokens": 63823,
+            "output_tokens": 501,
+            "rechecks": 0,
+            "tool_ms": 17.501,
+            "inference_ms": 19397.918
+          }
+        }
+      },
+      "difficult": {
+        "A": {
+          "n": 11,
+          "groups": 7,
+          "joint": [
+            0,
+            6
+          ],
+          "primary": [
+            11,
+            11
+          ],
+          "coverage": [
+            0,
+            11
+          ],
+          "wrong": [
+            0,
+            11
+          ],
+          "unrelated_errors": [
+            0,
+            1
+          ],
+          "missing_refusals": [
+            4,
+            4
+          ],
+          "multi_precision": [
+            0,
+            0
+          ],
+          "multi_recall": [
+            0,
+            2
+          ],
+          "errors": {},
+          "rejected": 0,
+          "escalated": 0,
+          "costs": {
+            "tool_calls": 33,
+            "rounds": 0,
+            "input_tokens": null,
+            "output_tokens": null,
+            "rechecks": 0,
+            "tool_ms": 8.474,
+            "inference_ms": 0
+          }
+        },
+        "B": {
+          "n": 11,
+          "groups": 7,
+          "joint": [
+            6,
+            6
+          ],
+          "primary": [
+            11,
+            11
+          ],
+          "coverage": [
+            7,
+            11
+          ],
+          "wrong": [
+            0,
+            11
+          ],
+          "unrelated_errors": [
+            0,
+            1
+          ],
+          "missing_refusals": [
+            4,
+            4
+          ],
+          "multi_precision": [
+            2,
+            2
+          ],
+          "multi_recall": [
+            2,
+            2
+          ],
+          "errors": {},
+          "rejected": 0,
+          "escalated": 11,
+          "costs": {
+            "tool_calls": 77,
+            "rounds": 0,
+            "input_tokens": null,
+            "output_tokens": null,
+            "rechecks": 0,
+            "tool_ms": 15.487,
+            "inference_ms": 0
+          }
+        },
+        "C": {
+          "n": 11,
+          "groups": 7,
+          "joint": [
+            6,
+            6
+          ],
+          "primary": [
+            11,
+            11
+          ],
+          "coverage": [
+            7,
+            11
+          ],
+          "wrong": [
+            0,
+            11
+          ],
+          "unrelated_errors": [
+            0,
+            1
+          ],
+          "missing_refusals": [
+            4,
+            4
+          ],
+          "multi_precision": [
+            2,
+            2
+          ],
+          "multi_recall": [
+            2,
+            2
+          ],
+          "errors": {},
+          "rejected": 0,
+          "escalated": 11,
+          "costs": {
+            "tool_calls": 64,
+            "rounds": 0,
+            "input_tokens": null,
+            "output_tokens": null,
+            "rechecks": 0,
+            "tool_ms": 11.137,
+            "inference_ms": 0
+          }
+        },
+        "D": {
+          "n": 11,
+          "groups": 7,
+          "joint": [
+            3,
+            6
+          ],
+          "primary": [
+            11,
+            11
+          ],
+          "coverage": [
+            3,
+            11
+          ],
+          "wrong": [
+            1,
+            11
+          ],
+          "unrelated_errors": [
+            0,
+            1
+          ],
+          "missing_refusals": [
+            4,
+            4
+          ],
+          "multi_precision": [
+            1,
+            1
+          ],
+          "multi_recall": [
+            1,
+            2
+          ],
+          "errors": {},
+          "rejected": 11,
+          "escalated": 11,
+          "costs": {
+            "tool_calls": 65,
+            "rounds": 54,
+            "input_tokens": 206328,
+            "output_tokens": 1284,
+            "rechecks": 0,
+            "tool_ms": 17.837,
+            "inference_ms": 49981.691
+          }
+        },
+        "E": {
+          "n": 11,
+          "groups": 7,
+          "joint": [
+            6,
+            6
+          ],
+          "primary": [
+            11,
+            11
+          ],
+          "coverage": [
+            7,
+            11
+          ],
+          "wrong": [
+            0,
+            11
+          ],
+          "unrelated_errors": [
+            0,
+            1
+          ],
+          "missing_refusals": [
+            4,
+            4
+          ],
+          "multi_precision": [
+            2,
+            2
+          ],
+          "multi_recall": [
+            2,
+            2
+          ],
+          "errors": {},
+          "rejected": 8,
+          "escalated": 11,
+          "costs": {
+            "tool_calls": 77,
+            "rounds": 11,
+            "input_tokens": 63823,
+            "output_tokens": 501,
+            "rechecks": 0,
+            "tool_ms": 15.487,
+            "inference_ms": 19397.918
+          }
+        }
+      },
+      "pairs": {
+        "DC": {
+          "counts": {
+            "both": 3,
+            "left_only": 0,
+            "right_only": 3,
+            "neither": 0
+          },
+          "groups": 4,
+          "delta95": [
+            -0.8,
+            -0.2
+          ]
+        },
+        "DE": {
+          "counts": {
+            "both": 3,
+            "left_only": 0,
+            "right_only": 3,
+            "neither": 0
+          },
+          "groups": 4,
+          "delta95": [
+            -0.8,
+            -0.2
+          ]
+        },
+        "BE": {
+          "counts": {
+            "both": 6,
+            "left_only": 0,
+            "right_only": 0,
+            "neither": 0
+          },
+          "groups": 4,
+          "delta95": [
+            0.0,
+            0.0
+          ]
+        }
+      }
+    }
+  },
+  "offline": {
+    "recorded": {
+      "all": {
+        "A": {
+          "n": 12,
+          "groups": 12,
+          "joint": [
+            0,
+            8
+          ],
+          "primary": [
+            12,
+            12
+          ],
+          "coverage": [
+            0,
+            12
+          ],
+          "wrong": [
+            0,
+            12
+          ],
+          "unrelated_errors": [
+            0,
+            4
+          ],
+          "missing_refusals": [
+            4,
+            4
+          ],
+          "multi_precision": [
+            0,
+            0
+          ],
+          "multi_recall": [
+            0,
+            0
+          ],
+          "errors": {},
+          "rejected": 0,
+          "escalated": 0,
+          "costs": {
+            "tool_calls": 36,
+            "rounds": 0,
+            "input_tokens": null,
+            "output_tokens": null,
+            "rechecks": 0,
+            "tool_ms": 2.872,
+            "inference_ms": 0
+          }
+        },
+        "B": {
+          "n": 12,
+          "groups": 12,
+          "joint": [
+            8,
+            8
+          ],
+          "primary": [
+            12,
+            12
+          ],
+          "coverage": [
+            8,
+            12
+          ],
+          "wrong": [
+            0,
+            12
+          ],
+          "unrelated_errors": [
+            0,
+            4
+          ],
+          "missing_refusals": [
+            4,
+            4
+          ],
+          "multi_precision": [
+            0,
+            0
+          ],
+          "multi_recall": [
+            0,
+            0
+          ],
+          "errors": {},
+          "rejected": 0,
+          "escalated": 12,
+          "costs": {
+            "tool_calls": 84,
+            "rounds": 0,
+            "input_tokens": null,
+            "output_tokens": null,
+            "rechecks": 0,
+            "tool_ms": 6.001,
+            "inference_ms": 0
+          }
+        },
+        "C": {
+          "n": 12,
+          "groups": 12,
+          "joint": [
+            8,
+            8
+          ],
+          "primary": [
+            12,
+            12
+          ],
+          "coverage": [
+            8,
+            12
+          ],
+          "wrong": [
+            0,
+            12
+          ],
+          "unrelated_errors": [
+            0,
+            4
+          ],
+          "missing_refusals": [
+            4,
+            4
+          ],
+          "multi_precision": [
+            0,
+            0
+          ],
+          "multi_recall": [
+            0,
+            0
+          ],
+          "errors": {},
+          "rejected": 0,
+          "escalated": 12,
+          "costs": {
+            "tool_calls": 68,
+            "rounds": 0,
+            "input_tokens": null,
+            "output_tokens": null,
+            "rechecks": 0,
+            "tool_ms": 4.312,
+            "inference_ms": 0
+          }
+        },
+        "D": {
+          "n": 12,
+          "groups": 12,
+          "joint": [
+            8,
+            8
+          ],
+          "primary": [
+            12,
+            12
+          ],
+          "coverage": [
+            8,
+            12
+          ],
+          "wrong": [
+            0,
+            12
+          ],
+          "unrelated_errors": [
+            0,
+            4
+          ],
+          "missing_refusals": [
+            4,
+            4
+          ],
+          "multi_precision": [
+            0,
+            0
+          ],
+          "multi_recall": [
+            0,
+            0
+          ],
+          "errors": {},
+          "rejected": 0,
+          "escalated": 12,
+          "costs": {
+            "tool_calls": 68,
+            "rounds": 56,
+            "input_tokens": null,
+            "output_tokens": null,
+            "rechecks": 0,
+            "tool_ms": 6.012,
+            "inference_ms": 5.736
+          }
+        },
+        "E": {
+          "n": 12,
+          "groups": 12,
+          "joint": [
+            8,
+            8
+          ],
+          "primary": [
+            12,
+            12
+          ],
+          "coverage": [
+            8,
+            12
+          ],
+          "wrong": [
+            0,
+            12
+          ],
+          "unrelated_errors": [
+            0,
+            4
+          ],
+          "missing_refusals": [
+            4,
+            4
+          ],
+          "multi_precision": [
+            0,
+            0
+          ],
+          "multi_recall": [
+            0,
+            0
+          ],
+          "errors": {},
+          "rejected": 0,
+          "escalated": 12,
+          "costs": {
+            "tool_calls": 84,
+            "rounds": 12,
+            "input_tokens": null,
+            "output_tokens": null,
+            "rechecks": 0,
+            "tool_ms": 6.001,
+            "inference_ms": 0.56
+          }
+        }
+      },
+      "difficult": {
+        "A": {
+          "n": 12,
+          "groups": 12,
+          "joint": [
+            0,
+            8
+          ],
+          "primary": [
+            12,
+            12
+          ],
+          "coverage": [
+            0,
+            12
+          ],
+          "wrong": [
+            0,
+            12
+          ],
+          "unrelated_errors": [
+            0,
+            4
+          ],
+          "missing_refusals": [
+            4,
+            4
+          ],
+          "multi_precision": [
+            0,
+            0
+          ],
+          "multi_recall": [
+            0,
+            0
+          ],
+          "errors": {},
+          "rejected": 0,
+          "escalated": 0,
+          "costs": {
+            "tool_calls": 36,
+            "rounds": 0,
+            "input_tokens": null,
+            "output_tokens": null,
+            "rechecks": 0,
+            "tool_ms": 2.872,
+            "inference_ms": 0
+          }
+        },
+        "B": {
+          "n": 12,
+          "groups": 12,
+          "joint": [
+            8,
+            8
+          ],
+          "primary": [
+            12,
+            12
+          ],
+          "coverage": [
+            8,
+            12
+          ],
+          "wrong": [
+            0,
+            12
+          ],
+          "unrelated_errors": [
+            0,
+            4
+          ],
+          "missing_refusals": [
+            4,
+            4
+          ],
+          "multi_precision": [
+            0,
+            0
+          ],
+          "multi_recall": [
+            0,
+            0
+          ],
+          "errors": {},
+          "rejected": 0,
+          "escalated": 12,
+          "costs": {
+            "tool_calls": 84,
+            "rounds": 0,
+            "input_tokens": null,
+            "output_tokens": null,
+            "rechecks": 0,
+            "tool_ms": 6.001,
+            "inference_ms": 0
+          }
+        },
+        "C": {
+          "n": 12,
+          "groups": 12,
+          "joint": [
+            8,
+            8
+          ],
+          "primary": [
+            12,
+            12
+          ],
+          "coverage": [
+            8,
+            12
+          ],
+          "wrong": [
+            0,
+            12
+          ],
+          "unrelated_errors": [
+            0,
+            4
+          ],
+          "missing_refusals": [
+            4,
+            4
+          ],
+          "multi_precision": [
+            0,
+            0
+          ],
+          "multi_recall": [
+            0,
+            0
+          ],
+          "errors": {},
+          "rejected": 0,
+          "escalated": 12,
+          "costs": {
+            "tool_calls": 68,
+            "rounds": 0,
+            "input_tokens": null,
+            "output_tokens": null,
+            "rechecks": 0,
+            "tool_ms": 4.312,
+            "inference_ms": 0
+          }
+        },
+        "D": {
+          "n": 12,
+          "groups": 12,
+          "joint": [
+            8,
+            8
+          ],
+          "primary": [
+            12,
+            12
+          ],
+          "coverage": [
+            8,
+            12
+          ],
+          "wrong": [
+            0,
+            12
+          ],
+          "unrelated_errors": [
+            0,
+            4
+          ],
+          "missing_refusals": [
+            4,
+            4
+          ],
+          "multi_precision": [
+            0,
+            0
+          ],
+          "multi_recall": [
+            0,
+            0
+          ],
+          "errors": {},
+          "rejected": 0,
+          "escalated": 12,
+          "costs": {
+            "tool_calls": 68,
+            "rounds": 56,
+            "input_tokens": null,
+            "output_tokens": null,
+            "rechecks": 0,
+            "tool_ms": 6.012,
+            "inference_ms": 5.736
+          }
+        },
+        "E": {
+          "n": 12,
+          "groups": 12,
+          "joint": [
+            8,
+            8
+          ],
+          "primary": [
+            12,
+            12
+          ],
+          "coverage": [
+            8,
+            12
+          ],
+          "wrong": [
+            0,
+            12
+          ],
+          "unrelated_errors": [
+            0,
+            4
+          ],
+          "missing_refusals": [
+            4,
+            4
+          ],
+          "multi_precision": [
+            0,
+            0
+          ],
+          "multi_recall": [
+            0,
+            0
+          ],
+          "errors": {},
+          "rejected": 0,
+          "escalated": 12,
+          "costs": {
+            "tool_calls": 84,
+            "rounds": 12,
+            "input_tokens": null,
+            "output_tokens": null,
+            "rechecks": 0,
+            "tool_ms": 6.001,
+            "inference_ms": 0.56
+          }
+        }
+      },
+      "pairs": {
+        "DC": {
+          "counts": {
+            "both": 8,
+            "left_only": 0,
+            "right_only": 0,
+            "neither": 0
+          },
+          "groups": 8,
+          "delta95": [
+            0.0,
+            0.0
+          ]
+        },
+        "DE": {
+          "counts": {
+            "both": 8,
+            "left_only": 0,
+            "right_only": 0,
+            "neither": 0
+          },
+          "groups": 8,
+          "delta95": [
+            0.0,
+            0.0
+          ]
+        },
+        "BE": {
+          "counts": {
+            "both": 8,
+            "left_only": 0,
+            "right_only": 0,
+            "neither": 0
+          },
+          "groups": 8,
+          "delta95": [
+            0.0,
+            0.0
+          ]
+        }
+      }
+    },
+    "dev": {
+      "all": {
+        "A": {
+          "n": 5,
+          "groups": 3,
+          "joint": [
+            0,
+            2
+          ],
+          "primary": [
+            5,
+            5
+          ],
+          "coverage": [
+            0,
+            5
+          ],
+          "wrong": [
+            0,
+            5
+          ],
+          "unrelated_errors": [
+            0,
+            0
+          ],
+          "missing_refusals": [
+            2,
+            2
+          ],
+          "multi_precision": [
+            0,
+            0
+          ],
+          "multi_recall": [
+            0,
+            0
+          ],
+          "errors": {},
+          "rejected": 0,
+          "escalated": 0,
+          "costs": {
+            "tool_calls": 15,
+            "rounds": 0,
+            "input_tokens": null,
+            "output_tokens": null,
+            "rechecks": 0,
+            "tool_ms": 1.461,
+            "inference_ms": 0
+          }
+        },
+        "B": {
+          "n": 5,
+          "groups": 3,
+          "joint": [
+            2,
+            2
+          ],
+          "primary": [
+            5,
+            5
+          ],
+          "coverage": [
+            2,
+            5
+          ],
+          "wrong": [
+            0,
+            5
+          ],
+          "unrelated_errors": [
+            0,
+            0
+          ],
+          "missing_refusals": [
+            2,
+            2
+          ],
+          "multi_precision": [
+            0,
+            0
+          ],
+          "multi_recall": [
+            0,
+            0
+          ],
+          "errors": {},
+          "rejected": 0,
+          "escalated": 4,
+          "costs": {
+            "tool_calls": 31,
+            "rounds": 0,
+            "input_tokens": null,
+            "output_tokens": null,
+            "rechecks": 0,
+            "tool_ms": 2.651,
+            "inference_ms": 0
+          }
+        },
+        "C": {
+          "n": 5,
+          "groups": 3,
+          "joint": [
+            2,
+            2
+          ],
+          "primary": [
+            5,
+            5
+          ],
+          "coverage": [
+            2,
+            5
+          ],
+          "wrong": [
+            0,
+            5
+          ],
+          "unrelated_errors": [
+            0,
+            0
+          ],
+          "missing_refusals": [
+            2,
+            2
+          ],
+          "multi_precision": [
+            0,
+            0
+          ],
+          "multi_recall": [
+            0,
+            0
+          ],
+          "errors": {},
+          "rejected": 0,
+          "escalated": 4,
+          "costs": {
+            "tool_calls": 26,
+            "rounds": 0,
+            "input_tokens": null,
+            "output_tokens": null,
+            "rechecks": 0,
+            "tool_ms": 2.453,
+            "inference_ms": 0
+          }
+        },
+        "D": {
+          "n": 5,
+          "groups": 3,
+          "joint": [
+            2,
+            2
+          ],
+          "primary": [
+            5,
+            5
+          ],
+          "coverage": [
+            2,
+            5
+          ],
+          "wrong": [
+            0,
+            5
+          ],
+          "unrelated_errors": [
+            0,
+            0
+          ],
+          "missing_refusals": [
+            2,
+            2
+          ],
+          "multi_precision": [
+            0,
+            0
+          ],
+          "multi_recall": [
+            0,
+            0
+          ],
+          "errors": {},
+          "rejected": 0,
+          "escalated": 4,
+          "costs": {
+            "tool_calls": 26,
+            "rounds": 19,
+            "input_tokens": null,
+            "output_tokens": null,
+            "rechecks": 0,
+            "tool_ms": 2.659,
+            "inference_ms": 1.225
+          }
+        },
+        "E": {
+          "n": 5,
+          "groups": 3,
+          "joint": [
+            2,
+            2
+          ],
+          "primary": [
+            5,
+            5
+          ],
+          "coverage": [
+            2,
+            5
+          ],
+          "wrong": [
+            0,
+            5
+          ],
+          "unrelated_errors": [
+            0,
+            0
+          ],
+          "missing_refusals": [
+            2,
+            2
+          ],
+          "multi_precision": [
+            0,
+            0
+          ],
+          "multi_recall": [
+            0,
+            0
+          ],
+          "errors": {},
+          "rejected": 0,
+          "escalated": 4,
+          "costs": {
+            "tool_calls": 31,
+            "rounds": 4,
+            "input_tokens": null,
+            "output_tokens": null,
+            "rechecks": 0,
+            "tool_ms": 2.651,
+            "inference_ms": 0.226
+          }
+        }
+      },
+      "difficult": {
+        "A": {
+          "n": 4,
+          "groups": 2,
+          "joint": [
+            0,
+            2
+          ],
+          "primary": [
+            4,
+            4
+          ],
+          "coverage": [
+            0,
+            4
+          ],
+          "wrong": [
+            0,
+            4
+          ],
+          "unrelated_errors": [
+            0,
+            0
+          ],
+          "missing_refusals": [
+            2,
+            2
+          ],
+          "multi_precision": [
+            0,
+            0
+          ],
+          "multi_recall": [
+            0,
+            0
+          ],
+          "errors": {},
+          "rejected": 0,
+          "escalated": 0,
+          "costs": {
+            "tool_calls": 12,
+            "rounds": 0,
+            "input_tokens": null,
+            "output_tokens": null,
+            "rechecks": 0,
+            "tool_ms": 1.148,
+            "inference_ms": 0
+          }
+        },
+        "B": {
+          "n": 4,
+          "groups": 2,
+          "joint": [
+            2,
+            2
+          ],
+          "primary": [
+            4,
+            4
+          ],
+          "coverage": [
+            2,
+            4
+          ],
+          "wrong": [
+            0,
+            4
+          ],
+          "unrelated_errors": [
+            0,
+            0
+          ],
+          "missing_refusals": [
+            2,
+            2
+          ],
+          "multi_precision": [
+            0,
+            0
+          ],
+          "multi_recall": [
+            0,
+            0
+          ],
+          "errors": {},
+          "rejected": 0,
+          "escalated": 4,
+          "costs": {
+            "tool_calls": 28,
+            "rounds": 0,
+            "input_tokens": null,
+            "output_tokens": null,
+            "rechecks": 0,
+            "tool_ms": 2.389,
+            "inference_ms": 0
+          }
+        },
+        "C": {
+          "n": 4,
+          "groups": 2,
+          "joint": [
+            2,
+            2
+          ],
+          "primary": [
+            4,
+            4
+          ],
+          "coverage": [
+            2,
+            4
+          ],
+          "wrong": [
+            0,
+            4
+          ],
+          "unrelated_errors": [
+            0,
+            0
+          ],
+          "missing_refusals": [
+            2,
+            2
+          ],
+          "multi_precision": [
+            0,
+            0
+          ],
+          "multi_recall": [
+            0,
+            0
+          ],
+          "errors": {},
+          "rejected": 0,
+          "escalated": 4,
+          "costs": {
+            "tool_calls": 23,
+            "rounds": 0,
+            "input_tokens": null,
+            "output_tokens": null,
+            "rechecks": 0,
+            "tool_ms": 2.208,
+            "inference_ms": 0
+          }
+        },
+        "D": {
+          "n": 4,
+          "groups": 2,
+          "joint": [
+            2,
+            2
+          ],
+          "primary": [
+            4,
+            4
+          ],
+          "coverage": [
+            2,
+            4
+          ],
+          "wrong": [
+            0,
+            4
+          ],
+          "unrelated_errors": [
+            0,
+            0
+          ],
+          "missing_refusals": [
+            2,
+            2
+          ],
+          "multi_precision": [
+            0,
+            0
+          ],
+          "multi_recall": [
+            0,
+            0
+          ],
+          "errors": {},
+          "rejected": 0,
+          "escalated": 4,
+          "costs": {
+            "tool_calls": 23,
+            "rounds": 19,
+            "input_tokens": null,
+            "output_tokens": null,
+            "rechecks": 0,
+            "tool_ms": 2.439,
+            "inference_ms": 1.225
+          }
+        },
+        "E": {
+          "n": 4,
+          "groups": 2,
+          "joint": [
+            2,
+            2
+          ],
+          "primary": [
+            4,
+            4
+          ],
+          "coverage": [
+            2,
+            4
+          ],
+          "wrong": [
+            0,
+            4
+          ],
+          "unrelated_errors": [
+            0,
+            0
+          ],
+          "missing_refusals": [
+            2,
+            2
+          ],
+          "multi_precision": [
+            0,
+            0
+          ],
+          "multi_recall": [
+            0,
+            0
+          ],
+          "errors": {},
+          "rejected": 0,
+          "escalated": 4,
+          "costs": {
+            "tool_calls": 28,
+            "rounds": 4,
+            "input_tokens": null,
+            "output_tokens": null,
+            "rechecks": 0,
+            "tool_ms": 2.389,
+            "inference_ms": 0.226
+          }
+        }
+      },
+      "pairs": {
+        "DC": {
+          "counts": {
+            "both": 2,
+            "left_only": 0,
+            "right_only": 0,
+            "neither": 0
+          },
+          "groups": 1,
+          "delta95": [
+            0.0,
+            0.0
+          ]
+        },
+        "DE": {
+          "counts": {
+            "both": 2,
+            "left_only": 0,
+            "right_only": 0,
+            "neither": 0
+          },
+          "groups": 1,
+          "delta95": [
+            0.0,
+            0.0
+          ]
+        },
+        "BE": {
+          "counts": {
+            "both": 2,
+            "left_only": 0,
+            "right_only": 0,
+            "neither": 0
+          },
+          "groups": 1,
+          "delta95": [
+            0.0,
+            0.0
+          ]
+        }
+      }
+    },
+    "test": {
+      "all": {
+        "A": {
+          "n": 15,
+          "groups": 11,
+          "joint": [
+            0,
+            6
+          ],
+          "primary": [
+            15,
+            15
+          ],
+          "coverage": [
+            0,
+            15
+          ],
+          "wrong": [
+            0,
+            15
+          ],
+          "unrelated_errors": [
+            0,
+            1
+          ],
+          "missing_refusals": [
+            4,
+            4
+          ],
+          "multi_precision": [
+            0,
+            0
+          ],
+          "multi_recall": [
+            0,
+            2
+          ],
+          "errors": {},
+          "rejected": 0,
+          "escalated": 0,
+          "costs": {
+            "tool_calls": 45,
+            "rounds": 0,
+            "input_tokens": null,
+            "output_tokens": null,
+            "rechecks": 0,
+            "tool_ms": 4.024,
+            "inference_ms": 0
+          }
+        },
+        "B": {
+          "n": 15,
+          "groups": 11,
+          "joint": [
+            6,
+            6
+          ],
+          "primary": [
+            15,
+            15
+          ],
+          "coverage": [
+            7,
+            15
+          ],
+          "wrong": [
+            0,
+            15
+          ],
+          "unrelated_errors": [
+            0,
+            1
+          ],
+          "missing_refusals": [
+            4,
+            4
+          ],
+          "multi_precision": [
+            2,
+            2
+          ],
+          "multi_recall": [
+            2,
+            2
+          ],
+          "errors": {},
+          "rejected": 0,
+          "escalated": 11,
+          "costs": {
+            "tool_calls": 89,
+            "rounds": 0,
+            "input_tokens": null,
+            "output_tokens": null,
+            "rechecks": 0,
+            "tool_ms": 6.992,
+            "inference_ms": 0
+          }
+        },
+        "C": {
+          "n": 15,
+          "groups": 11,
+          "joint": [
+            6,
+            6
+          ],
+          "primary": [
+            15,
+            15
+          ],
+          "coverage": [
+            7,
+            15
+          ],
+          "wrong": [
+            0,
+            15
+          ],
+          "unrelated_errors": [
+            0,
+            1
+          ],
+          "missing_refusals": [
+            4,
+            4
+          ],
+          "multi_precision": [
+            2,
+            2
+          ],
+          "multi_recall": [
+            2,
+            2
+          ],
+          "errors": {},
+          "rejected": 0,
+          "escalated": 11,
+          "costs": {
+            "tool_calls": 76,
+            "rounds": 0,
+            "input_tokens": null,
+            "output_tokens": null,
+            "rechecks": 0,
+            "tool_ms": 6.069,
+            "inference_ms": 0
+          }
+        },
+        "D": {
+          "n": 15,
+          "groups": 11,
+          "joint": [
+            6,
+            6
+          ],
+          "primary": [
+            15,
+            15
+          ],
+          "coverage": [
+            7,
+            15
+          ],
+          "wrong": [
+            0,
+            15
+          ],
+          "unrelated_errors": [
+            0,
+            1
+          ],
+          "missing_refusals": [
+            4,
+            4
+          ],
+          "multi_precision": [
+            2,
+            2
+          ],
+          "multi_recall": [
+            2,
+            2
+          ],
+          "errors": {},
+          "rejected": 0,
+          "escalated": 11,
+          "costs": {
+            "tool_calls": 76,
+            "rounds": 52,
+            "input_tokens": null,
+            "output_tokens": null,
+            "rechecks": 0,
+            "tool_ms": 7.281,
+            "inference_ms": 3.145
+          }
+        },
+        "E": {
+          "n": 15,
+          "groups": 11,
+          "joint": [
+            6,
+            6
+          ],
+          "primary": [
+            15,
+            15
+          ],
+          "coverage": [
+            7,
+            15
+          ],
+          "wrong": [
+            0,
+            15
+          ],
+          "unrelated_errors": [
+            0,
+            1
+          ],
+          "missing_refusals": [
+            4,
+            4
+          ],
+          "multi_precision": [
+            2,
+            2
+          ],
+          "multi_recall": [
+            2,
+            2
+          ],
+          "errors": {},
+          "rejected": 0,
+          "escalated": 11,
+          "costs": {
+            "tool_calls": 89,
+            "rounds": 11,
+            "input_tokens": null,
+            "output_tokens": null,
+            "rechecks": 0,
+            "tool_ms": 6.992,
+            "inference_ms": 0.528
+          }
+        }
+      },
+      "difficult": {
+        "A": {
+          "n": 11,
+          "groups": 7,
+          "joint": [
+            0,
+            6
+          ],
+          "primary": [
+            11,
+            11
+          ],
+          "coverage": [
+            0,
+            11
+          ],
+          "wrong": [
+            0,
+            11
+          ],
+          "unrelated_errors": [
+            0,
+            1
+          ],
+          "missing_refusals": [
+            4,
+            4
+          ],
+          "multi_precision": [
+            0,
+            0
+          ],
+          "multi_recall": [
+            0,
+            2
+          ],
+          "errors": {},
+          "rejected": 0,
+          "escalated": 0,
+          "costs": {
+            "tool_calls": 33,
+            "rounds": 0,
+            "input_tokens": null,
+            "output_tokens": null,
+            "rechecks": 0,
+            "tool_ms": 2.967,
+            "inference_ms": 0
+          }
+        },
+        "B": {
+          "n": 11,
+          "groups": 7,
+          "joint": [
+            6,
+            6
+          ],
+          "primary": [
+            11,
+            11
+          ],
+          "coverage": [
+            7,
+            11
+          ],
+          "wrong": [
+            0,
+            11
+          ],
+          "unrelated_errors": [
+            0,
+            1
+          ],
+          "missing_refusals": [
+            4,
+            4
+          ],
+          "multi_precision": [
+            2,
+            2
+          ],
+          "multi_recall": [
+            2,
+            2
+          ],
+          "errors": {},
+          "rejected": 0,
+          "escalated": 11,
+          "costs": {
+            "tool_calls": 77,
+            "rounds": 0,
+            "input_tokens": null,
+            "output_tokens": null,
+            "rechecks": 0,
+            "tool_ms": 6.003,
+            "inference_ms": 0
+          }
+        },
+        "C": {
+          "n": 11,
+          "groups": 7,
+          "joint": [
+            6,
+            6
+          ],
+          "primary": [
+            11,
+            11
+          ],
+          "coverage": [
+            7,
+            11
+          ],
+          "wrong": [
+            0,
+            11
+          ],
+          "unrelated_errors": [
+            0,
+            1
+          ],
+          "missing_refusals": [
+            4,
+            4
+          ],
+          "multi_precision": [
+            2,
+            2
+          ],
+          "multi_recall": [
+            2,
+            2
+          ],
+          "errors": {},
+          "rejected": 0,
+          "escalated": 11,
+          "costs": {
+            "tool_calls": 64,
+            "rounds": 0,
+            "input_tokens": null,
+            "output_tokens": null,
+            "rechecks": 0,
+            "tool_ms": 5.142,
+            "inference_ms": 0
+          }
+        },
+        "D": {
+          "n": 11,
+          "groups": 7,
+          "joint": [
+            6,
+            6
+          ],
+          "primary": [
+            11,
+            11
+          ],
+          "coverage": [
+            7,
+            11
+          ],
+          "wrong": [
+            0,
+            11
+          ],
+          "unrelated_errors": [
+            0,
+            1
+          ],
+          "missing_refusals": [
+            4,
+            4
+          ],
+          "multi_precision": [
+            2,
+            2
+          ],
+          "multi_recall": [
+            2,
+            2
+          ],
+          "errors": {},
+          "rejected": 0,
+          "escalated": 11,
+          "costs": {
+            "tool_calls": 64,
+            "rounds": 52,
+            "input_tokens": null,
+            "output_tokens": null,
+            "rechecks": 0,
+            "tool_ms": 6.273,
+            "inference_ms": 3.145
+          }
+        },
+        "E": {
+          "n": 11,
+          "groups": 7,
+          "joint": [
+            6,
+            6
+          ],
+          "primary": [
+            11,
+            11
+          ],
+          "coverage": [
+            7,
+            11
+          ],
+          "wrong": [
+            0,
+            11
+          ],
+          "unrelated_errors": [
+            0,
+            1
+          ],
+          "missing_refusals": [
+            4,
+            4
+          ],
+          "multi_precision": [
+            2,
+            2
+          ],
+          "multi_recall": [
+            2,
+            2
+          ],
+          "errors": {},
+          "rejected": 0,
+          "escalated": 11,
+          "costs": {
+            "tool_calls": 77,
+            "rounds": 11,
+            "input_tokens": null,
+            "output_tokens": null,
+            "rechecks": 0,
+            "tool_ms": 6.003,
+            "inference_ms": 0.528
+          }
+        }
+      },
+      "pairs": {
+        "DC": {
+          "counts": {
+            "both": 6,
+            "left_only": 0,
+            "right_only": 0,
+            "neither": 0
+          },
+          "groups": 4,
+          "delta95": [
+            0.0,
+            0.0
+          ]
+        },
+        "DE": {
+          "counts": {
+            "both": 6,
+            "left_only": 0,
+            "right_only": 0,
+            "neither": 0
+          },
+          "groups": 4,
+          "delta95": [
+            0.0,
+            0.0
+          ]
+        },
+        "BE": {
+          "counts": {
+            "both": 6,
+            "left_only": 0,
+            "right_only": 0,
+            "neither": 0
+          },
+          "groups": 4,
+          "delta95": [
+            0.0,
+            0.0
+          ]
+        }
+      }
+    }
+  },
+  "loads": {
+    "distinct-1": [
+      {
+        "kind": "distinct",
+        "workers": 1,
+        "concurrency": 40,
+        "input": 100,
+        "accepted": 100,
+        "responses": {
+          "202": 100
+        },
+        "rejection_rate": 0.0,
+        "db": {
+          "deliveries": 100,
+          "events": 100,
+          "incidents": 100,
+          "jobs": 100,
+          "executions": 100,
+          "backlog": 0,
+          "reports": 100
+        },
+        "terminal": {
+          "succeeded": 100
+        },
+        "attempts_errors": {},
+        "foreign_refs": 0,
+        "peak": {
+          "backlog": 97,
+          "leases": 1,
+          "active": 98
+        },
+        "ingress_rps": 659.78,
+        "published_rps": 18.5,
+        "intake_s": 0.15156516700517386,
+        "drain_s": 5.253374916006578,
+        "elapsed_s": 5.404940083011752,
+        "intake_ms": [
+          54.1,
+          66.58
+        ],
+        "queue_ms": [
+          2538.65,
+          4898.28
+        ],
+        "total_ms": [
+          2588.05,
+          4954.39
+        ]
+      },
+      {
+        "kind": "distinct",
+        "workers": 1,
+        "concurrency": 40,
+        "input": 100,
+        "accepted": 100,
+        "responses": {
+          "202": 100
+        },
+        "rejection_rate": 0.0,
+        "db": {
+          "deliveries": 100,
+          "events": 100,
+          "incidents": 100,
+          "jobs": 100,
+          "executions": 100,
+          "backlog": 0,
+          "reports": 100
+        },
+        "terminal": {
+          "succeeded": 100
+        },
+        "attempts_errors": {},
+        "foreign_refs": 0,
+        "peak": {
+          "backlog": 96,
+          "leases": 1,
+          "active": 97
+        },
+        "ingress_rps": 409.42,
+        "published_rps": 17.14,
+        "intake_s": 0.24424954199639615,
+        "drain_s": 5.58918325000559,
+        "elapsed_s": 5.833432792001986,
+        "intake_ms": [
+          81.81,
+          119.62
+        ],
+        "queue_ms": [
+          2829.04,
+          5181.55
+        ],
+        "total_ms": [
+          2882.06,
+          5243.25
+        ]
+      }
+    ],
+    "distinct-2": [
+      {
+        "kind": "distinct",
+        "workers": 2,
+        "concurrency": 40,
+        "input": 100,
+        "accepted": 100,
+        "responses": {
+          "202": 100
+        },
+        "rejection_rate": 0.0,
+        "db": {
+          "deliveries": 100,
+          "events": 100,
+          "incidents": 100,
+          "jobs": 100,
+          "executions": 100,
+          "backlog": 0,
+          "reports": 100
+        },
+        "terminal": {
+          "succeeded": 100
+        },
+        "attempts_errors": {},
+        "foreign_refs": 0,
+        "peak": {
+          "backlog": 94,
+          "leases": 2,
+          "active": 96
+        },
+        "ingress_rps": 612.45,
+        "published_rps": 34.93,
+        "intake_s": 0.16327916699810885,
+        "drain_s": 2.699575165999704,
+        "elapsed_s": 2.862854332997813,
+        "intake_ms": [
+          57.41,
+          73.09
+        ],
+        "queue_ms": [
+          1268.4,
+          2499.32
+        ],
+        "total_ms": [
+          1320.75,
+          2553.14
+        ]
+      },
+      {
+        "kind": "distinct",
+        "workers": 2,
+        "concurrency": 40,
+        "input": 100,
+        "accepted": 100,
+        "responses": {
+          "202": 100
+        },
+        "rejection_rate": 0.0,
+        "db": {
+          "deliveries": 100,
+          "events": 100,
+          "incidents": 100,
+          "jobs": 100,
+          "executions": 100,
+          "backlog": 0,
+          "reports": 100
+        },
+        "terminal": {
+          "succeeded": 100
+        },
+        "attempts_errors": {},
+        "foreign_refs": 0,
+        "peak": {
+          "backlog": 90,
+          "leases": 2,
+          "active": 92
+        },
+        "ingress_rps": 281.22,
+        "published_rps": 34.91,
+        "intake_s": 0.3555881250067614,
+        "drain_s": 2.5085672499990324,
+        "elapsed_s": 2.8641553750057938,
+        "intake_ms": [
+          123.86,
+          142.27
+        ],
+        "queue_ms": [
+          1253.63,
+          2310.6
+        ],
+        "total_ms": [
+          1305.78,
+          2361.46
+        ]
+      }
+    ],
+    "distinct-4": [
+      {
+        "kind": "distinct",
+        "workers": 4,
+        "concurrency": 40,
+        "input": 100,
+        "accepted": 100,
+        "responses": {
+          "202": 100
+        },
+        "rejection_rate": 0.0,
+        "db": {
+          "deliveries": 100,
+          "events": 100,
+          "incidents": 100,
+          "jobs": 100,
+          "executions": 100,
+          "backlog": 0,
+          "reports": 100
+        },
+        "terminal": {
+          "succeeded": 100
+        },
+        "attempts_errors": {},
+        "foreign_refs": 0,
+        "peak": {
+          "backlog": 86,
+          "leases": 4,
+          "active": 90
+        },
+        "ingress_rps": 378.76,
+        "published_rps": 59.97,
+        "intake_s": 0.2640218750020722,
+        "drain_s": 1.4035585840028943,
+        "elapsed_s": 1.6675804590049665,
+        "intake_ms": [
+          78.73,
+          144.49
+        ],
+        "queue_ms": [
+          674.74,
+          1235.53
+        ],
+        "total_ms": [
+          729.38,
+          1293.88
+        ]
+      },
+      {
+        "kind": "distinct",
+        "workers": 4,
+        "concurrency": 40,
+        "input": 100,
+        "accepted": 100,
+        "responses": {
+          "202": 100
+        },
+        "rejection_rate": 0.0,
+        "db": {
+          "deliveries": 100,
+          "events": 100,
+          "incidents": 100,
+          "jobs": 100,
+          "executions": 100,
+          "backlog": 0,
+          "reports": 100
+        },
+        "terminal": {
+          "succeeded": 100
+        },
+        "attempts_errors": {},
+        "foreign_refs": 0,
+        "peak": {
+          "backlog": 86,
+          "leases": 4,
+          "active": 90
+        },
+        "ingress_rps": 442.69,
+        "published_rps": 61.38,
+        "intake_s": 0.22589383300510235,
+        "drain_s": 1.4033171249902807,
+        "elapsed_s": 1.629210957995383,
+        "intake_ms": [
+          80.71,
+          94.95
+        ],
+        "queue_ms": [
+          567.59,
+          1245.83
+        ],
+        "total_ms": [
+          619.77,
+          1306.3
+        ]
+      }
+    ],
+    "fault-2": [
+      {
+        "kind": "fault",
+        "workers": 2,
+        "concurrency": 1,
+        "input": 4,
+        "accepted": 4,
+        "responses": {
+          "202": 4
+        },
+        "rejection_rate": 0.0,
+        "db": {
+          "deliveries": 4,
+          "events": 4,
+          "incidents": 4,
+          "jobs": 4,
+          "executions": 7,
+          "backlog": 0,
+          "reports": 3
+        },
+        "terminal": {
+          "succeeded": 3,
+          "cancelled": 1
+        },
+        "attempts_errors": {
+          "cancelled": 1,
+          "timeout": 1,
+          "rate_limit": 1,
+          "lease_expired": 1
+        },
+        "foreign_refs": 0,
+        "peak": {
+          "backlog": 2,
+          "leases": 2,
+          "active": 3
+        },
+        "ingress_rps": 7.75,
+        "published_rps": 1.33,
+        "intake_s": 0.5161471669998718,
+        "drain_s": 1.7460672080051154,
+        "elapsed_s": 2.2622143750049872,
+        "intake_ms": [
+          2.67,
+          6.48
+        ],
+        "queue_ms": [
+          12.69,
+          62.84
+        ],
+        "total_ms": [
+          1336.35,
+          1711.28
+        ]
+      },
+      {
+        "kind": "fault",
+        "workers": 2,
+        "concurrency": 1,
+        "input": 4,
+        "accepted": 4,
+        "responses": {
+          "202": 4
+        },
+        "rejection_rate": 0.0,
+        "db": {
+          "deliveries": 4,
+          "events": 4,
+          "incidents": 4,
+          "jobs": 4,
+          "executions": 7,
+          "backlog": 0,
+          "reports": 3
+        },
+        "terminal": {
+          "succeeded": 3,
+          "cancelled": 1
+        },
+        "attempts_errors": {
+          "cancelled": 1,
+          "timeout": 1,
+          "rate_limit": 1,
+          "lease_expired": 1
+        },
+        "foreign_refs": 0,
+        "peak": {
+          "backlog": 2,
+          "leases": 2,
+          "active": 3
+        },
+        "ingress_rps": 9.91,
+        "published_rps": 1.42,
+        "intake_s": 0.4038109999964945,
+        "drain_s": 1.7019051249953918,
+        "elapsed_s": 2.1057161249918863,
+        "intake_ms": [
+          2.68,
+          6.43
+        ],
+        "queue_ms": [
+          11.32,
+          62.28
+        ],
+        "total_ms": [
+          708.28,
+          1675.23
+        ]
+      }
+    ],
+    "hot-1": [
+      {
+        "kind": "hot",
+        "workers": 1,
+        "concurrency": 40,
+        "input": 100,
+        "accepted": 100,
+        "responses": {
+          "202": 100
+        },
+        "rejection_rate": 0.0,
+        "db": {
+          "deliveries": 100,
+          "events": 1,
+          "incidents": 1,
+          "jobs": 1,
+          "executions": 1,
+          "backlog": 0,
+          "reports": 1
+        },
+        "terminal": {
+          "succeeded": 1
+        },
+        "attempts_errors": {},
+        "foreign_refs": 0,
+        "peak": {
+          "backlog": 0,
+          "leases": 1,
+          "active": 1
+        },
+        "ingress_rps": 448.11,
+        "published_rps": 4.37,
+        "intake_s": 0.2231571660086047,
+        "drain_s": 0.005794041993794963,
+        "elapsed_s": 0.22895120800239965,
+        "intake_ms": [
+          77.87,
+          90.92
+        ],
+        "queue_ms": [
+          10.71,
+          10.71
+        ],
+        "total_ms": [
+          65.7,
+          65.7
+        ]
+      },
+      {
+        "kind": "hot",
+        "workers": 1,
+        "concurrency": 40,
+        "input": 100,
+        "accepted": 100,
+        "responses": {
+          "202": 100
+        },
+        "rejection_rate": 0.0,
+        "db": {
+          "deliveries": 100,
+          "events": 1,
+          "incidents": 1,
+          "jobs": 1,
+          "executions": 1,
+          "backlog": 0,
+          "reports": 1
+        },
+        "terminal": {
+          "succeeded": 1
+        },
+        "attempts_errors": {},
+        "foreign_refs": 0,
+        "peak": {
+          "backlog": 0,
+          "leases": 1,
+          "active": 1
+        },
+        "ingress_rps": 512.99,
+        "published_rps": 5.02,
+        "intake_s": 0.19493487500585616,
+        "drain_s": 0.0043105839868076146,
+        "elapsed_s": 0.19924545899266377,
+        "intake_ms": [
+          66.01,
+          85.45
+        ],
+        "queue_ms": [
+          7.0,
+          7.0
+        ],
+        "total_ms": [
+          64.72,
+          64.72
+        ]
+      }
+    ],
+    "hot-2": [
+      {
+        "kind": "hot",
+        "workers": 2,
+        "concurrency": 40,
+        "input": 100,
+        "accepted": 100,
+        "responses": {
+          "202": 100
+        },
+        "rejection_rate": 0.0,
+        "db": {
+          "deliveries": 100,
+          "events": 1,
+          "incidents": 1,
+          "jobs": 1,
+          "executions": 1,
+          "backlog": 0,
+          "reports": 1
+        },
+        "terminal": {
+          "succeeded": 1
+        },
+        "attempts_errors": {},
+        "foreign_refs": 0,
+        "peak": {
+          "backlog": 0,
+          "leases": 1,
+          "active": 1
+        },
+        "ingress_rps": 415.41,
+        "published_rps": 4.09,
+        "intake_s": 0.24072687499574386,
+        "drain_s": 0.0038861250068293884,
+        "elapsed_s": 0.24461300000257324,
+        "intake_ms": [
+          87.45,
+          136.99
+        ],
+        "queue_ms": [
+          9.82,
+          9.82
+        ],
+        "total_ms": [
+          91.79,
+          91.79
+        ]
+      },
+      {
+        "kind": "hot",
+        "workers": 2,
+        "concurrency": 40,
+        "input": 100,
+        "accepted": 100,
+        "responses": {
+          "202": 100
+        },
+        "rejection_rate": 0.0,
+        "db": {
+          "deliveries": 100,
+          "events": 1,
+          "incidents": 1,
+          "jobs": 1,
+          "executions": 1,
+          "backlog": 0,
+          "reports": 1
+        },
+        "terminal": {
+          "succeeded": 1
+        },
+        "attempts_errors": {},
+        "foreign_refs": 0,
+        "peak": {
+          "backlog": 0,
+          "leases": 1,
+          "active": 1
+        },
+        "ingress_rps": 425.91,
+        "published_rps": 4.19,
+        "intake_s": 0.23478870899998583,
+        "drain_s": 0.003680916008306667,
+        "elapsed_s": 0.2384696250082925,
+        "intake_ms": [
+          68.73,
+          84.85
+        ],
+        "queue_ms": [
+          3.26,
+          3.26
+        ],
+        "total_ms": [
+          57.52,
+          57.52
+        ]
+      }
+    ],
+    "hot-4": [
+      {
+        "kind": "hot",
+        "workers": 4,
+        "concurrency": 40,
+        "input": 100,
+        "accepted": 100,
+        "responses": {
+          "202": 100
+        },
+        "rejection_rate": 0.0,
+        "db": {
+          "deliveries": 100,
+          "events": 1,
+          "incidents": 1,
+          "jobs": 1,
+          "executions": 1,
+          "backlog": 0,
+          "reports": 1
+        },
+        "terminal": {
+          "succeeded": 1
+        },
+        "attempts_errors": {},
+        "foreign_refs": 0,
+        "peak": {
+          "backlog": 0,
+          "leases": 1,
+          "active": 1
+        },
+        "ingress_rps": 776.43,
+        "published_rps": 7.57,
+        "intake_s": 0.12879470799816772,
+        "drain_s": 0.0033452500065322965,
+        "elapsed_s": 0.13213995800470002,
+        "intake_ms": [
+          44.85,
+          55.45
+        ],
+        "queue_ms": [
+          14.1,
+          14.1
+        ],
+        "total_ms": [
+          64.11,
+          64.11
+        ]
+      },
+      {
+        "kind": "hot",
+        "workers": 4,
+        "concurrency": 40,
+        "input": 100,
+        "accepted": 100,
+        "responses": {
+          "202": 100
+        },
+        "rejection_rate": 0.0,
+        "db": {
+          "deliveries": 100,
+          "events": 1,
+          "incidents": 1,
+          "jobs": 1,
+          "executions": 1,
+          "backlog": 0,
+          "reports": 1
+        },
+        "terminal": {
+          "succeeded": 1
+        },
+        "attempts_errors": {},
+        "foreign_refs": 0,
+        "peak": {
+          "backlog": 0,
+          "leases": 1,
+          "active": 1
+        },
+        "ingress_rps": 580.63,
+        "published_rps": 5.68,
+        "intake_s": 0.17222670900810044,
+        "drain_s": 0.003890833002515137,
+        "elapsed_s": 0.17611754201061558,
+        "intake_ms": [
+          56.71,
+          76.13
+        ],
+        "queue_ms": [
+          4.43,
+          4.43
+        ],
+        "total_ms": [
+          63.62,
+          63.62
+        ]
+      }
+    ],
+    "overload-1": [
+      {
+        "kind": "overload",
+        "workers": 1,
+        "concurrency": 40,
+        "input": 340,
+        "accepted": 264,
+        "responses": {
+          "202": 264,
+          "429": 76
+        },
+        "rejection_rate": 0.2235294117647059,
+        "db": {
+          "deliveries": 264,
+          "events": 264,
+          "incidents": 264,
+          "jobs": 264,
+          "executions": 264,
+          "backlog": 0,
+          "reports": 264
+        },
+        "terminal": {
+          "succeeded": 264
+        },
+        "attempts_errors": {},
+        "foreign_refs": 0,
+        "peak": {
+          "backlog": 255,
+          "leases": 1,
+          "active": 256
+        },
+        "ingress_rps": 453.23,
+        "published_rps": 17.31,
+        "intake_s": 0.5824816670065047,
+        "drain_s": 14.669864332987345,
+        "elapsed_s": 15.25234599999385,
+        "intake_ms": [
+          56.62,
+          147.93
+        ],
+        "queue_ms": [
+          7605.99,
+          14064.32
+        ],
+        "total_ms": [
+          7662.52,
+          14124.39
+        ]
+      },
+      {
+        "kind": "overload",
+        "workers": 1,
+        "concurrency": 40,
+        "input": 340,
+        "accepted": 267,
+        "responses": {
+          "202": 267,
+          "429": 73
+        },
+        "rejection_rate": 0.21470588235294116,
+        "db": {
+          "deliveries": 267,
+          "events": 267,
+          "incidents": 267,
+          "jobs": 267,
+          "executions": 267,
+          "backlog": 0,
+          "reports": 267
+        },
+        "terminal": {
+          "succeeded": 267
+        },
+        "attempts_errors": {},
+        "foreign_refs": 0,
+        "peak": {
+          "backlog": 255,
+          "leases": 1,
+          "active": 256
+        },
+        "ingress_rps": 299.75,
+        "published_rps": 17.93,
+        "intake_s": 0.8907290000061039,
+        "drain_s": 14.004483124997932,
+        "elapsed_s": 14.895212125004036,
+        "intake_ms": [
+          78.77,
+          197.63
+        ],
+        "queue_ms": [
+          7165.51,
+          13360.43
+        ],
+        "total_ms": [
+          7219.34,
+          13411.82
+        ]
+      }
+    ],
+    "overload-2": [
+      {
+        "kind": "overload",
+        "workers": 2,
+        "concurrency": 40,
+        "input": 340,
+        "accepted": 271,
+        "responses": {
+          "202": 271,
+          "429": 69
+        },
+        "rejection_rate": 0.20294117647058824,
+        "db": {
+          "deliveries": 271,
+          "events": 271,
+          "incidents": 271,
+          "jobs": 271,
+          "executions": 271,
+          "backlog": 0,
+          "reports": 271
+        },
+        "terminal": {
+          "succeeded": 271
+        },
+        "attempts_errors": {},
+        "foreign_refs": 0,
+        "peak": {
+          "backlog": 254,
+          "leases": 2,
+          "active": 256
+        },
+        "ingress_rps": 471.85,
+        "published_rps": 35.77,
+        "intake_s": 0.574340207997011,
+        "drain_s": 7.001976250001462,
+        "elapsed_s": 7.576316457998473,
+        "intake_ms": [
+          56.68,
+          138.99
+        ],
+        "queue_ms": [
+          3613.12,
+          6764.32
+        ],
+        "total_ms": [
+          3666.11,
+          6817.06
+        ]
+      },
+      {
+        "kind": "overload",
+        "workers": 2,
+        "concurrency": 40,
+        "input": 340,
+        "accepted": 278,
+        "responses": {
+          "202": 278,
+          "429": 62
+        },
+        "rejection_rate": 0.18235294117647058,
+        "db": {
+          "deliveries": 278,
+          "events": 278,
+          "incidents": 278,
+          "jobs": 278,
+          "executions": 278,
+          "backlog": 0,
+          "reports": 278
+        },
+        "terminal": {
+          "succeeded": 278
+        },
+        "attempts_errors": {},
+        "foreign_refs": 0,
+        "peak": {
+          "backlog": 255,
+          "leases": 2,
+          "active": 256
+        },
+        "ingress_rps": 295.0,
+        "published_rps": 35.84,
+        "intake_s": 0.9423756670003058,
+        "drain_s": 6.814185541996267,
+        "elapsed_s": 7.7565612089965725,
+        "intake_ms": [
+          85.76,
+          260.54
+        ],
+        "queue_ms": [
+          3625.75,
+          6676.38
+        ],
+        "total_ms": [
+          3680.07,
+          6728.56
+        ]
+      }
+    ],
+    "overload-4": [
+      {
+        "kind": "overload",
+        "workers": 4,
+        "concurrency": 40,
+        "input": 340,
+        "accepted": 287,
+        "responses": {
+          "202": 287,
+          "429": 53
+        },
+        "rejection_rate": 0.15588235294117647,
+        "db": {
+          "deliveries": 287,
+          "events": 287,
+          "incidents": 287,
+          "jobs": 287,
+          "executions": 287,
+          "backlog": 0,
+          "reports": 287
+        },
+        "terminal": {
+          "succeeded": 287
+        },
+        "attempts_errors": {},
+        "foreign_refs": 0,
+        "peak": {
+          "backlog": 253,
+          "leases": 4,
+          "active": 256
+        },
+        "ingress_rps": 491.66,
+        "published_rps": 71.64,
+        "intake_s": 0.5837327089975588,
+        "drain_s": 3.422451833001105,
+        "elapsed_s": 4.006184541998664,
+        "intake_ms": [
+          57.2,
+          140.5
+        ],
+        "queue_ms": [
+          1799.63,
+          3331.4
+        ],
+        "total_ms": [
+          1851.02,
+          3384.11
+        ]
+      },
+      {
+        "kind": "overload",
+        "workers": 4,
+        "concurrency": 40,
+        "input": 340,
+        "accepted": 312,
+        "responses": {
+          "202": 312,
+          "429": 28
+        },
+        "rejection_rate": 0.08235294117647059,
+        "db": {
+          "deliveries": 312,
+          "events": 312,
+          "incidents": 312,
+          "jobs": 312,
+          "executions": 312,
+          "backlog": 0,
+          "reports": 312
+        },
+        "terminal": {
+          "succeeded": 312
+        },
+        "attempts_errors": {},
+        "foreign_refs": 0,
+        "peak": {
+          "backlog": 252,
+          "leases": 4,
+          "active": 256
+        },
+        "ingress_rps": 307.97,
+        "published_rps": 69.19,
+        "intake_s": 1.0130945830023848,
+        "drain_s": 3.49622020899551,
+        "elapsed_s": 4.509314791997895,
+        "intake_ms": [
+          94.57,
+          210.6
+        ],
+        "queue_ms": [
+          2015.52,
+          3342.75
+        ],
+        "total_ms": [
+          2063.93,
+          3394.35
+        ]
+      }
+    ]
+  }
+}

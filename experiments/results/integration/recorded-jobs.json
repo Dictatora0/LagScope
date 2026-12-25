@@ -1,0 +1,1302 @@
+{
+  "counts": {
+    "deliveries": 9,
+    "events": 6,
+    "incidents": 3,
+    "jobs": 3,
+    "executions": 3,
+    "backlog": 0,
+    "reports": 3
+  },
+  "jobs": [
+    {
+      "id": "64c7c6ef-b525-487d-8cdd-335085ff86b3",
+      "incident_id": "5a17c434-2003-489a-9abd-3b46cfc5d96c",
+      "generation": 1,
+      "state": "succeeded",
+      "version": 1,
+      "holder": null,
+      "lease_until": null,
+      "created_at": "2026-12-25T04:41:58.919222Z",
+      "deadline": "2026-12-25T04:43:58.919222Z",
+      "due": "2026-12-25T04:42:13.119982Z",
+      "finished_at": "2026-12-25T04:42:01.272617Z",
+      "error": null,
+      "snapshot_id": "da0a608f49b53f8a6431a18c435922426e1be2e0a151dc05fabe82027b356143",
+      "anchor_at": "2026-12-24T17:49:05Z",
+      "snapshot_mode": "latest",
+      "window_start": "2026-12-24T17:48:45Z",
+      "window_end": "2026-12-24T17:49:15Z",
+      "decision_at": "2026-12-24T17:49:15Z",
+      "first_event_at": "2026-12-24T17:49:05Z",
+      "detected_at": "2026-12-25T04:41:58.917920Z",
+      "partial_window": false,
+      "attempts": [
+        {
+          "job_id": "64c7c6ef-b525-487d-8cdd-335085ff86b3",
+          "version": 1,
+          "holder": "6f37fabe8dd545c99896e7bc0443eca4",
+          "started_at": "2026-12-25T04:41:59.098200Z",
+          "ended_at": "2026-12-25T04:42:01.272515Z",
+          "progress": "published",
+          "error": null,
+          "stats": {
+            "model": "deterministic-v1",
+            "route": "AGENT_INVESTIGATION",
+            "rounds": 3,
+            "outcome": "NORMAL",
+            "feedback": [
+              [],
+              [
+                "members",
+                "offsets"
+              ],
+              [
+                "dependencies",
+                "logs",
+                "members",
+                "metrics",
+                "offsets"
+              ]
+            ],
+            "rechecks": 0,
+            "added_refs": 0,
+            "elapsed_ms": 1632.1,
+            "tool_calls": 5,
+            "input_tokens": null,
+            "output_tokens": null,
+            "finish_reasons": [],
+            "reasoning_effort": null,
+            "supplement_error": null,
+            "supplement_tools": []
+          },
+          "evidence_ids": [
+            "c11f278b0ce84d83af90e488ec1d22a0",
+            "8b3ca59d0487400fb89bcd1982aab1c1",
+            "fb1b0fd8c7024178929127b2ce939bf9",
+            "d936a2798c594336b425c9ebb66fd192",
+            "a89cd4fc35b14ac1af279386ecf1b41b"
+          ]
+        }
+      ],
+      "evidence": [
+        {
+          "id": "c11f278b0ce84d83af90e488ec1d22a0",
+          "rows": [
+            {
+              "t": 1798134525,
+              "members": 1
+            },
+            {
+              "t": 1798134530,
+              "members": 1
+            },
+            {
+              "t": 1798134535,
+              "members": 1
+            },
+            {
+              "t": 1798134540,
+              "members": 1
+            },
+            {
+              "t": 1798134545,
+              "members": 1
+            },
+            {
+              "t": 1798134550,
+              "members": 1
+            },
+            {
+              "t": 1798134555,
+              "members": 1
+            }
+          ],
+          "tool": "members",
+          "unit": "members",
+          "query": {
+            "group": "order-processing",
+            "limit": 7
+          },
+          "scope": {
+            "env": "lab",
+            "group": "order-processing"
+          },
+          "source": "kafka-prometheus",
+          "status": "ok",
+          "window": [
+            1798134525,
+            1798134555
+          ],
+          "attempt": "64c7c6ef-b525-487d-8cdd-335085ff86b3/1",
+          "collected": "2026-12-25T04:42:00.854931Z",
+          "truncated": false
+        },
+        {
+          "id": "8b3ca59d0487400fb89bcd1982aab1c1",
+          "rows": [
+            {
+              "t": 1798134525,
+              "end": [
+                18,
+                18
+              ],
+              "commit": [
+                18,
+                17
+              ]
+            },
+            {
+              "t": 1798134530,
+              "end": [
+                33,
+                32
+              ],
+              "commit": [
+                33,
+                32
+              ]
+            },
+            {
+              "t": 1798134535,
+              "end": [
+                47,
+                47
+              ],
+              "commit": [
+                47,
+                47
+              ]
+            },
+            {
+              "t": 1798134540,
+              "end": [
+                62,
+                61
+              ],
+              "commit": [
+                62,
+                61
+              ]
+            },
+            {
+              "t": 1798134545,
+              "end": [
+                77,
+                76
+              ],
+              "commit": [
+                77,
+                76
+              ]
+            },
+            {
+              "t": 1798134550,
+              "end": [
+                91,
+                91
+              ],
+              "commit": [
+                91,
+                91
+              ]
+            },
+            {
+              "t": 1798134555,
+              "end": [
+                106,
+                106
+              ],
+              "commit": [
+                106,
+                106
+              ]
+            }
+          ],
+          "tool": "offsets",
+          "unit": "messages",
+          "query": {
+            "group": "order-processing",
+            "limit": 7
+          },
+          "scope": {
+            "env": "lab",
+            "group": "order-processing"
+          },
+          "source": "kafka-prometheus",
+          "status": "ok",
+          "window": [
+            1798134525,
+            1798134555
+          ],
+          "attempt": "64c7c6ef-b525-487d-8cdd-335085ff86b3/1",
+          "collected": "2026-12-25T04:42:00.855270Z",
+          "truncated": false
+        },
+        {
+          "id": "fb1b0fd8c7024178929127b2ce939bf9",
+          "rows": [
+            {
+              "t": 1798134525,
+              "api": null,
+              "handler": 50.85766700358363,
+              "consumed_per_s": 9.275500000000001,
+              "produced_per_s": 3.9242500000000002
+            },
+            {
+              "t": 1798134530,
+              "api": null,
+              "handler": 55.848915995738935,
+              "consumed_per_s": 5.64596479574892,
+              "produced_per_s": 5.978080371969445
+            },
+            {
+              "t": 1798134535,
+              "api": null,
+              "handler": 54.349708996596746,
+              "consumed_per_s": 6.0,
+              "produced_per_s": 5.666666666666666
+            },
+            {
+              "t": 1798134540,
+              "api": null,
+              "handler": 50.47891599679133,
+              "consumed_per_s": 5.666666666666666,
+              "produced_per_s": 5.666666666666666
+            },
+            {
+              "t": 1798134545,
+              "api": null,
+              "handler": 51.853666998795234,
+              "consumed_per_s": 5.666666666666666,
+              "produced_per_s": 6.0
+            },
+            {
+              "t": 1798134550,
+              "api": null,
+              "handler": 54.84533400158398,
+              "consumed_per_s": 6.0,
+              "produced_per_s": 5.666666666666666
+            },
+            {
+              "t": 1798134555,
+              "api": null,
+              "handler": 54.115291000925936,
+              "consumed_per_s": 6.0,
+              "produced_per_s": 6.0
+            }
+          ],
+          "tool": "metrics",
+          "unit": "ms",
+          "query": {
+            "group": "order-processing",
+            "limit": 7
+          },
+          "scope": {
+            "env": "lab",
+            "group": "order-processing"
+          },
+          "source": "kafka-prometheus",
+          "status": "ok",
+          "window": [
+            1798134525,
+            1798134555
+          ],
+          "attempt": "64c7c6ef-b525-487d-8cdd-335085ff86b3/1",
+          "collected": "2026-12-25T04:42:00.856321Z",
+          "truncated": false
+        },
+        {
+          "id": "d936a2798c594336b425c9ebb66fd192",
+          "rows": [],
+          "tool": "logs",
+          "unit": "text",
+          "query": {
+            "group": "order-processing",
+            "limit": 7
+          },
+          "scope": {
+            "env": "lab",
+            "group": "order-processing"
+          },
+          "source": "kafka-prometheus",
+          "status": "missing",
+          "window": [
+            1798134525,
+            1798134555
+          ],
+          "attempt": "64c7c6ef-b525-487d-8cdd-335085ff86b3/1",
+          "collected": "2026-12-25T04:42:00.856521Z",
+          "truncated": false
+        },
+        {
+          "id": "a89cd4fc35b14ac1af279386ecf1b41b",
+          "rows": [],
+          "tool": "dependencies",
+          "unit": "ms",
+          "query": {
+            "group": "order-processing",
+            "limit": 7
+          },
+          "scope": {
+            "env": "lab",
+            "group": "order-processing"
+          },
+          "source": "kafka-prometheus",
+          "status": "missing",
+          "window": [
+            1798134525,
+            1798134555
+          ],
+          "attempt": "64c7c6ef-b525-487d-8cdd-335085ff86b3/1",
+          "collected": "2026-12-25T04:42:00.856595Z",
+          "truncated": false
+        }
+      ],
+      "queue_ms": 178.978,
+      "end_to_end_ms": 2353.395,
+      "retries": 0,
+      "report": {
+        "refs": [
+          "c11f278b0ce84d83af90e488ec1d22a0",
+          "8b3ca59d0487400fb89bcd1982aab1c1",
+          "fb1b0fd8c7024178929127b2ce939bf9"
+        ],
+        "facts": {
+          "lag": 0,
+          "skew": null,
+          "onset": null,
+          "active": true,
+          "growth": 0,
+          "base_in": 5.8,
+          "base_ms": 54.349708996596746,
+          "members": 1,
+          "offered": 5.933333333333334,
+          "api_slow": null,
+          "base_out": 5.866666666666666,
+          "committed": 5.933333333333334,
+          "recovered": true,
+          "handler_ms": 54.115291000925936,
+          "lag_series": [
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "partition_lag": [
+            0,
+            0
+          ],
+          "sustained_zero": false
+        },
+        "onset": null,
+        "state": "normal",
+        "impact": [],
+        "window": [
+          1798134525,
+          1798134555
+        ],
+        "missing": [
+          "dependencies",
+          "logs",
+          "api latency"
+        ],
+        "version": "v2",
+        "candidates": [
+          {
+            "cause": "exit",
+            "against": [
+              "c11f278b0ce84d83af90e488ec1d22a0"
+            ],
+            "support": [],
+            "component": "consumer"
+          },
+          {
+            "cause": "slow",
+            "against": [
+              "fb1b0fd8c7024178929127b2ce939bf9"
+            ],
+            "support": [],
+            "component": "consumer"
+          },
+          {
+            "cause": "surge",
+            "against": [
+              "8b3ca59d0487400fb89bcd1982aab1c1"
+            ],
+            "support": [],
+            "component": "producer"
+          }
+        ],
+        "next_checks": [
+          "延长观察窗口，复核再均衡与批量提交周期"
+        ]
+      }
+    },
+    {
+      "id": "f5961607-e210-48ce-8d5d-286bc482fa8b",
+      "incident_id": "eb3c80f0-62d8-409d-b3c8-ce902ffe0477",
+      "generation": 1,
+      "state": "succeeded",
+      "version": 1,
+      "holder": null,
+      "lease_until": null,
+      "created_at": "2026-12-25T04:42:01.306061Z",
+      "deadline": "2026-12-25T04:44:01.306061Z",
+      "due": "2026-12-25T04:42:15.500617Z",
+      "finished_at": "2026-12-25T04:42:03.674539Z",
+      "error": null,
+      "snapshot_id": "62a8d5f75537036ce89a30b13263b9575caf8cef477a317fd7e924295201b9f8",
+      "anchor_at": "2026-12-24T17:49:36Z",
+      "snapshot_mode": "latest",
+      "window_start": "2026-12-24T17:49:16Z",
+      "window_end": "2026-12-24T17:49:46Z",
+      "decision_at": "2026-12-24T17:49:46Z",
+      "first_event_at": "2026-12-24T17:49:36Z",
+      "detected_at": "2026-12-25T04:42:01.305564Z",
+      "partial_window": false,
+      "attempts": [
+        {
+          "job_id": "f5961607-e210-48ce-8d5d-286bc482fa8b",
+          "version": 1,
+          "holder": "4c814d7da6d54e8292809b909eda0256",
+          "started_at": "2026-12-25T04:42:01.481638Z",
+          "ended_at": "2026-12-25T04:42:03.674439Z",
+          "progress": "published",
+          "error": null,
+          "stats": {
+            "model": "deterministic-v1",
+            "route": "AGENT_INVESTIGATION",
+            "rounds": 3,
+            "outcome": "CONFIRMED",
+            "feedback": [
+              [],
+              [
+                "members",
+                "offsets"
+              ],
+              [
+                "dependencies",
+                "logs",
+                "members",
+                "metrics",
+                "offsets"
+              ]
+            ],
+            "rechecks": 0,
+            "added_refs": 0,
+            "elapsed_ms": 1657.747,
+            "tool_calls": 5,
+            "input_tokens": null,
+            "output_tokens": null,
+            "finish_reasons": [],
+            "reasoning_effort": null,
+            "supplement_error": null,
+            "supplement_tools": []
+          },
+          "evidence_ids": [
+            "2530cafe02c949f19bb479114a5b0559",
+            "af518200d62046ad8ae52b5327d4838a",
+            "183590d7c7e94ce6b01522bb7e83cda6",
+            "c68042c2b569403f98b440defbe5a85b",
+            "16849a91843b42819b555a723ce15f6f"
+          ]
+        }
+      ],
+      "evidence": [
+        {
+          "id": "2530cafe02c949f19bb479114a5b0559",
+          "rows": [
+            {
+              "t": 1798134556,
+              "members": 1
+            },
+            {
+              "t": 1798134561,
+              "members": 1
+            },
+            {
+              "t": 1798134566,
+              "members": 1
+            },
+            {
+              "t": 1798134571,
+              "members": 1
+            },
+            {
+              "t": 1798134576,
+              "members": 1
+            },
+            {
+              "t": 1798134581,
+              "members": 1
+            },
+            {
+              "t": 1798134586,
+              "members": 1
+            }
+          ],
+          "tool": "members",
+          "unit": "members",
+          "query": {
+            "group": "order-processing",
+            "limit": 7
+          },
+          "scope": {
+            "env": "lab",
+            "group": "order-processing"
+          },
+          "source": "kafka-prometheus",
+          "status": "ok",
+          "window": [
+            1798134556,
+            1798134586
+          ],
+          "attempt": "f5961607-e210-48ce-8d5d-286bc482fa8b/1",
+          "collected": "2026-12-25T04:42:03.254997Z",
+          "truncated": false
+        },
+        {
+          "id": "af518200d62046ad8ae52b5327d4838a",
+          "rows": [
+            {
+              "t": 1798134556,
+              "end": [
+                109,
+                109
+              ],
+              "commit": [
+                109,
+                108
+              ]
+            },
+            {
+              "t": 1798134561,
+              "end": [
+                124,
+                123
+              ],
+              "commit": [
+                124,
+                123
+              ]
+            },
+            {
+              "t": 1798134566,
+              "end": [
+                138,
+                138
+              ],
+              "commit": [
+                138,
+                138
+              ]
+            },
+            {
+              "t": 1798134571,
+              "end": [
+                153,
+                153
+              ],
+              "commit": [
+                153,
+                152
+              ]
+            },
+            {
+              "t": 1798134576,
+              "end": [
+                168,
+                167
+              ],
+              "commit": [
+                160,
+                159
+              ]
+            },
+            {
+              "t": 1798134581,
+              "end": [
+                182,
+                182
+              ],
+              "commit": [
+                167,
+                166
+              ]
+            },
+            {
+              "t": 1798134586,
+              "end": [
+                197,
+                197
+              ],
+              "commit": [
+                174,
+                173
+              ]
+            }
+          ],
+          "tool": "offsets",
+          "unit": "messages",
+          "query": {
+            "group": "order-processing",
+            "limit": 7
+          },
+          "scope": {
+            "env": "lab",
+            "group": "order-processing"
+          },
+          "source": "kafka-prometheus",
+          "status": "ok",
+          "window": [
+            1798134556,
+            1798134586
+          ],
+          "attempt": "f5961607-e210-48ce-8d5d-286bc482fa8b/1",
+          "collected": "2026-12-25T04:42:03.255146Z",
+          "truncated": false
+        },
+        {
+          "id": "183590d7c7e94ce6b01522bb7e83cda6",
+          "rows": [
+            {
+              "t": 1798134556,
+              "api": null,
+              "handler": 51.332208000530954,
+              "consumed_per_s": 5.56829348182116,
+              "produced_per_s": 5.895840157222404
+            },
+            {
+              "t": 1798134561,
+              "api": null,
+              "handler": 54.742791995522566,
+              "consumed_per_s": 6.0,
+              "produced_per_s": 6.0
+            },
+            {
+              "t": 1798134566,
+              "api": null,
+              "handler": 53.65604100370547,
+              "consumed_per_s": 6.0,
+              "produced_per_s": 5.666666666666666
+            },
+            {
+              "t": 1798134571,
+              "api": null,
+              "handler": 51.95179200381972,
+              "consumed_per_s": 5.666666666666666,
+              "produced_per_s": 6.0
+            },
+            {
+              "t": 1798134576,
+              "api": null,
+              "handler": 355.0224169957801,
+              "consumed_per_s": 2.6666666666666665,
+              "produced_per_s": 6.0
+            },
+            {
+              "t": 1798134581,
+              "api": null,
+              "handler": 351.14058399631176,
+              "consumed_per_s": 2.6666666666666665,
+              "produced_per_s": 5.666666666666666
+            },
+            {
+              "t": 1798134586,
+              "api": null,
+              "handler": 353.0572090021451,
+              "consumed_per_s": 2.6666666666666665,
+              "produced_per_s": 6.0
+            }
+          ],
+          "tool": "metrics",
+          "unit": "ms",
+          "query": {
+            "group": "order-processing",
+            "limit": 7
+          },
+          "scope": {
+            "env": "lab",
+            "group": "order-processing"
+          },
+          "source": "kafka-prometheus",
+          "status": "ok",
+          "window": [
+            1798134556,
+            1798134586
+          ],
+          "attempt": "f5961607-e210-48ce-8d5d-286bc482fa8b/1",
+          "collected": "2026-12-25T04:42:03.256610Z",
+          "truncated": false
+        },
+        {
+          "id": "c68042c2b569403f98b440defbe5a85b",
+          "rows": [],
+          "tool": "logs",
+          "unit": "text",
+          "query": {
+            "group": "order-processing",
+            "limit": 7
+          },
+          "scope": {
+            "env": "lab",
+            "group": "order-processing"
+          },
+          "source": "kafka-prometheus",
+          "status": "missing",
+          "window": [
+            1798134556,
+            1798134586
+          ],
+          "attempt": "f5961607-e210-48ce-8d5d-286bc482fa8b/1",
+          "collected": "2026-12-25T04:42:03.256837Z",
+          "truncated": false
+        },
+        {
+          "id": "16849a91843b42819b555a723ce15f6f",
+          "rows": [],
+          "tool": "dependencies",
+          "unit": "ms",
+          "query": {
+            "group": "order-processing",
+            "limit": 7
+          },
+          "scope": {
+            "env": "lab",
+            "group": "order-processing"
+          },
+          "source": "kafka-prometheus",
+          "status": "missing",
+          "window": [
+            1798134556,
+            1798134586
+          ],
+          "attempt": "f5961607-e210-48ce-8d5d-286bc482fa8b/1",
+          "collected": "2026-12-25T04:42:03.256926Z",
+          "truncated": false
+        }
+      ],
+      "queue_ms": 175.577,
+      "end_to_end_ms": 2368.478,
+      "retries": 0,
+      "report": {
+        "refs": [
+          "2530cafe02c949f19bb479114a5b0559",
+          "af518200d62046ad8ae52b5327d4838a",
+          "183590d7c7e94ce6b01522bb7e83cda6"
+        ],
+        "facts": {
+          "lag": 47,
+          "skew": 0.5106382978723404,
+          "onset": 1798134576,
+          "active": true,
+          "growth": 46,
+          "base_in": 5.866666666666666,
+          "base_ms": 53.65604100370547,
+          "members": 1,
+          "offered": 5.866666666666666,
+          "api_slow": null,
+          "base_out": 5.866666666666666,
+          "committed": 2.8,
+          "recovered": false,
+          "handler_ms": 353.0572090021451,
+          "lag_series": [
+            1,
+            0,
+            0,
+            1,
+            16,
+            31,
+            47
+          ],
+          "partition_lag": [
+            23,
+            24
+          ],
+          "sustained_zero": false
+        },
+        "onset": 1798134576,
+        "state": "confirmed",
+        "impact": [
+          "lab/order-processing 消费滞后"
+        ],
+        "window": [
+          1798134556,
+          1798134586
+        ],
+        "missing": [
+          "dependencies",
+          "logs",
+          "api latency"
+        ],
+        "version": "v2",
+        "candidates": [
+          {
+            "cause": "exit",
+            "against": [
+              "2530cafe02c949f19bb479114a5b0559"
+            ],
+            "support": [],
+            "component": "consumer"
+          },
+          {
+            "cause": "slow",
+            "against": [],
+            "support": [
+              "2530cafe02c949f19bb479114a5b0559",
+              "183590d7c7e94ce6b01522bb7e83cda6",
+              "af518200d62046ad8ae52b5327d4838a"
+            ],
+            "component": "consumer"
+          },
+          {
+            "cause": "surge",
+            "against": [
+              "af518200d62046ad8ae52b5327d4838a"
+            ],
+            "support": [],
+            "component": "producer"
+          }
+        ],
+        "next_checks": [
+          "按分区查处理耗时和下游等待时间"
+        ]
+      }
+    },
+    {
+      "id": "f8a0b4de-cc5e-4747-9c4b-54402d0a5389",
+      "incident_id": "db774af6-fe4a-496f-a636-13355d47c6a8",
+      "generation": 1,
+      "state": "succeeded",
+      "version": 1,
+      "holder": null,
+      "lease_until": null,
+      "created_at": "2026-12-25T04:42:03.708678Z",
+      "deadline": "2026-12-25T04:44:03.708678Z",
+      "due": "2026-12-25T04:42:17.895943Z",
+      "finished_at": "2026-12-25T04:42:05.985371Z",
+      "error": null,
+      "snapshot_id": "8c955fd3bd9322250e692e2fae6c932ca12797caa961019812dbb4f06168ad79",
+      "anchor_at": "2026-12-24T17:50:10Z",
+      "snapshot_mode": "latest",
+      "window_start": "2026-12-24T17:49:50Z",
+      "window_end": "2026-12-24T17:50:20Z",
+      "decision_at": "2026-12-24T17:50:20Z",
+      "first_event_at": "2026-12-24T17:50:10Z",
+      "detected_at": "2026-12-25T04:42:03.708231Z",
+      "partial_window": false,
+      "attempts": [
+        {
+          "job_id": "f8a0b4de-cc5e-4747-9c4b-54402d0a5389",
+          "version": 1,
+          "holder": "6f3f03a351cb471d89f1fb141cd9bd59",
+          "started_at": "2026-12-25T04:42:03.875006Z",
+          "ended_at": "2026-12-25T04:42:05.985271Z",
+          "progress": "published",
+          "error": null,
+          "stats": {
+            "model": "deterministic-v1",
+            "route": "AGENT_INVESTIGATION",
+            "rounds": 3,
+            "outcome": "CONFIRMED",
+            "feedback": [
+              [],
+              [
+                "members",
+                "offsets"
+              ],
+              [
+                "dependencies",
+                "logs",
+                "members",
+                "metrics",
+                "offsets"
+              ]
+            ],
+            "rechecks": 0,
+            "added_refs": 0,
+            "elapsed_ms": 1577.92,
+            "tool_calls": 5,
+            "input_tokens": null,
+            "output_tokens": null,
+            "finish_reasons": [],
+            "reasoning_effort": null,
+            "supplement_error": null,
+            "supplement_tools": []
+          },
+          "evidence_ids": [
+            "0971192404664aaa936748a460b47b06",
+            "5b3f152fbf884ef1846e2cf1aa94eb42",
+            "cee3d9b1eaf04562bf17dc9b1137984f",
+            "6d41d34c705745b2a7850f8ec5fb26e8",
+            "3a2e2f72444449d68068b2b23622a3c0"
+          ]
+        }
+      ],
+      "evidence": [
+        {
+          "id": "0971192404664aaa936748a460b47b06",
+          "rows": [
+            {
+              "t": 1798134590,
+              "members": 1
+            },
+            {
+              "t": 1798134595,
+              "members": 1
+            },
+            {
+              "t": 1798134600,
+              "members": 1
+            },
+            {
+              "t": 1798134605,
+              "members": 1
+            },
+            {
+              "t": 1798134610,
+              "members": 1
+            },
+            {
+              "t": 1798134615,
+              "members": 1
+            },
+            {
+              "t": 1798134620,
+              "members": 1
+            }
+          ],
+          "tool": "members",
+          "unit": "members",
+          "query": {
+            "group": "order-processing",
+            "limit": 7
+          },
+          "scope": {
+            "env": "lab",
+            "group": "order-processing"
+          },
+          "source": "kafka-prometheus",
+          "status": "ok",
+          "window": [
+            1798134590,
+            1798134620
+          ],
+          "attempt": "f8a0b4de-cc5e-4747-9c4b-54402d0a5389/1",
+          "collected": "2026-12-25T04:42:05.572508Z",
+          "truncated": false
+        },
+        {
+          "id": "5b3f152fbf884ef1846e2cf1aa94eb42",
+          "rows": [
+            {
+              "t": 1798134590,
+              "end": [
+                200,
+                200
+              ],
+              "commit": [
+                200,
+                199
+              ]
+            },
+            {
+              "t": 1798134595,
+              "end": [
+                215,
+                214
+              ],
+              "commit": [
+                215,
+                214
+              ]
+            },
+            {
+              "t": 1798134600,
+              "end": [
+                229,
+                229
+              ],
+              "commit": [
+                229,
+                229
+              ]
+            },
+            {
+              "t": 1798134605,
+              "end": [
+                244,
+                244
+              ],
+              "commit": [
+                244,
+                243
+              ]
+            },
+            {
+              "t": 1798134610,
+              "end": [
+                315,
+                315
+              ],
+              "commit": [
+                288,
+                287
+              ]
+            },
+            {
+              "t": 1798134615,
+              "end": [
+                388,
+                388
+              ],
+              "commit": [
+                333,
+                332
+              ]
+            },
+            {
+              "t": 1798134620,
+              "end": [
+                458,
+                457
+              ],
+              "commit": [
+                374,
+                373
+              ]
+            }
+          ],
+          "tool": "offsets",
+          "unit": "messages",
+          "query": {
+            "group": "order-processing",
+            "limit": 7
+          },
+          "scope": {
+            "env": "lab",
+            "group": "order-processing"
+          },
+          "source": "kafka-prometheus",
+          "status": "ok",
+          "window": [
+            1798134590,
+            1798134620
+          ],
+          "attempt": "f8a0b4de-cc5e-4747-9c4b-54402d0a5389/1",
+          "collected": "2026-12-25T04:42:05.572860Z",
+          "truncated": false
+        },
+        {
+          "id": "cee3d9b1eaf04562bf17dc9b1137984f",
+          "rows": [
+            {
+              "t": 1798134590,
+              "api": null,
+              "handler": 55.203666001034435,
+              "consumed_per_s": 13.333333333333332,
+              "produced_per_s": 1.0
+            },
+            {
+              "t": 1798134595,
+              "api": null,
+              "handler": 50.97741699864855,
+              "consumed_per_s": 5.666666666666666,
+              "produced_per_s": 6.0
+            },
+            {
+              "t": 1798134600,
+              "api": null,
+              "handler": 51.59733400068944,
+              "consumed_per_s": 6.0,
+              "produced_per_s": 5.666666666666666
+            },
+            {
+              "t": 1798134605,
+              "api": null,
+              "handler": 52.64224999700673,
+              "consumed_per_s": 5.666666666666666,
+              "produced_per_s": 6.0
+            },
+            {
+              "t": 1798134610,
+              "api": null,
+              "handler": 53.6523330010823,
+              "consumed_per_s": 18.0,
+              "produced_per_s": 29.666666666666664
+            },
+            {
+              "t": 1798134615,
+              "api": null,
+              "handler": 50.49487499491079,
+              "consumed_per_s": 18.0,
+              "produced_per_s": 29.333333333333332
+            },
+            {
+              "t": 1798134620,
+              "api": null,
+              "handler": 52.644499999587424,
+              "consumed_per_s": 16.711229946524064,
+              "produced_per_s": 28.40909090909091
+            }
+          ],
+          "tool": "metrics",
+          "unit": "ms",
+          "query": {
+            "group": "order-processing",
+            "limit": 7
+          },
+          "scope": {
+            "env": "lab",
+            "group": "order-processing"
+          },
+          "source": "kafka-prometheus",
+          "status": "ok",
+          "window": [
+            1798134590,
+            1798134620
+          ],
+          "attempt": "f8a0b4de-cc5e-4747-9c4b-54402d0a5389/1",
+          "collected": "2026-12-25T04:42:05.573922Z",
+          "truncated": false
+        },
+        {
+          "id": "6d41d34c705745b2a7850f8ec5fb26e8",
+          "rows": [],
+          "tool": "logs",
+          "unit": "text",
+          "query": {
+            "group": "order-processing",
+            "limit": 7
+          },
+          "scope": {
+            "env": "lab",
+            "group": "order-processing"
+          },
+          "source": "kafka-prometheus",
+          "status": "missing",
+          "window": [
+            1798134590,
+            1798134620
+          ],
+          "attempt": "f8a0b4de-cc5e-4747-9c4b-54402d0a5389/1",
+          "collected": "2026-12-25T04:42:05.574120Z",
+          "truncated": false
+        },
+        {
+          "id": "3a2e2f72444449d68068b2b23622a3c0",
+          "rows": [],
+          "tool": "dependencies",
+          "unit": "ms",
+          "query": {
+            "group": "order-processing",
+            "limit": 7
+          },
+          "scope": {
+            "env": "lab",
+            "group": "order-processing"
+          },
+          "source": "kafka-prometheus",
+          "status": "missing",
+          "window": [
+            1798134590,
+            1798134620
+          ],
+          "attempt": "f8a0b4de-cc5e-4747-9c4b-54402d0a5389/1",
+          "collected": "2026-12-25T04:42:05.574197Z",
+          "truncated": false
+        }
+      ],
+      "queue_ms": 166.328,
+      "end_to_end_ms": 2276.6929999999998,
+      "retries": 0,
+      "report": {
+        "refs": [
+          "0971192404664aaa936748a460b47b06",
+          "5b3f152fbf884ef1846e2cf1aa94eb42",
+          "cee3d9b1eaf04562bf17dc9b1137984f"
+        ],
+        "facts": {
+          "lag": 168,
+          "skew": 0.5,
+          "onset": 1798134610,
+          "active": true,
+          "growth": 167,
+          "base_in": 5.866666666666666,
+          "base_ms": 51.59733400068944,
+          "members": 1,
+          "offered": 28.466666666666665,
+          "api_slow": null,
+          "base_out": 5.866666666666666,
+          "committed": 17.333333333333332,
+          "recovered": false,
+          "handler_ms": 52.644499999587424,
+          "lag_series": [
+            1,
+            0,
+            0,
+            1,
+            55,
+            111,
+            168
+          ],
+          "partition_lag": [
+            84,
+            84
+          ],
+          "sustained_zero": false
+        },
+        "onset": 1798134610,
+        "state": "confirmed",
+        "impact": [
+          "lab/order-processing 消费滞后"
+        ],
+        "window": [
+          1798134590,
+          1798134620
+        ],
+        "missing": [
+          "dependencies",
+          "logs",
+          "api latency"
+        ],
+        "version": "v2",
+        "candidates": [
+          {
+            "cause": "exit",
+            "against": [
+              "0971192404664aaa936748a460b47b06"
+            ],
+            "support": [],
+            "component": "consumer"
+          },
+          {
+            "cause": "slow",
+            "against": [
+              "cee3d9b1eaf04562bf17dc9b1137984f"
+            ],
+            "support": [],
+            "component": "consumer"
+          },
+          {
+            "cause": "surge",
+            "against": [],
+            "support": [
+              "0971192404664aaa936748a460b47b06",
+              "cee3d9b1eaf04562bf17dc9b1137984f",
+              "5b3f152fbf884ef1846e2cf1aa94eb42"
+            ],
+            "component": "producer"
+          }
+        ],
+        "next_checks": [
+          "核对订单生产请求量、批量重发和分区键分布"
+        ]
+      }
+    }
+  ]
+}

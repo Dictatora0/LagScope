@@ -1,0 +1,50 @@
+[
+  {
+    "status": "active",
+    "labels": {
+      "env": "lab",
+      "group": "orders",
+      "alertname": "OrderEventLag",
+      "partition": "0",
+      "severity": "warning"
+    },
+    "startsAt": "2025-01-01T00:00:40Z",
+    "annotations": {
+      "summary": "订单事件消费延迟持续上升"
+    },
+    "fingerprint": "partition0",
+    "endsAt": "0001-01-01T00:00:00Z"
+  },
+  {
+    "status": "active",
+    "labels": {
+      "env": "lab",
+      "group": "orders",
+      "alertname": "OrderEventLag",
+      "partition": "0",
+      "severity": "warning"
+    },
+    "startsAt": "2025-01-01T00:00:40Z",
+    "annotations": {
+      "summary": "订单事件消费延迟持续上升"
+    },
+    "fingerprint": "partition0",
+    "endsAt": "0001-01-01T00:00:00Z"
+  },
+  {
+    "status": "active",
+    "labels": {
+      "env": "lab",
+      "group": "orders",
+      "alertname": "OrderEventLag",
+      "partition": "1",
+      "severity": "warning"
+    },
+    "startsAt": "2025-01-01T00:00:41Z",
+    "annotations": {
+      "summary": "订单事件消费延迟持续上升"
+    },
+    "fingerprint": "partition1",
+    "endsAt": "0001-01-01T00:00:00Z"
+  }
+]

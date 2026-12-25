@@ -1,0 +1,11 @@
+**
+!lagscope/
+!lagscope/__init__.py
+!lagscope/telemetry.py
+!lagscope/events.py
+!experiments/
+!experiments/__init__.py
+!experiments/lab/
+!experiments/lab/requirements.txt
+!experiments/lab/__init__.py
+!experiments/lab/record.py

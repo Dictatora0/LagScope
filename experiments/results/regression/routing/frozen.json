@@ -1,0 +1,278 @@
+{
+  "inputs": {
+    "test.jsonl": "31c987e3908d642405511ffcd7531ddc2e1323faf9a9a34220ec975151e68dc9",
+    "test-truth.jsonl": "99b2caec11959d3d4c3c47c04f539146fc1e13ae902f6d873c275a810d435e26"
+  },
+  "transport": "offline, D uses deterministic-v1 on escalation only",
+  "source": "synthetic",
+  "results": {
+    "A1": {
+      "n": 30,
+      "errors": 0,
+      "timeouts": 0,
+      "component": [
+        10,
+        15
+      ],
+      "cause": [
+        10,
+        15
+      ],
+      "joint_top1": [
+        10,
+        15
+      ],
+      "time_60s": [
+        15,
+        15
+      ],
+      "joint_with_time": [
+        10,
+        15
+      ],
+      "multi_precision": [
+        3,
+        3
+      ],
+      "multi_recall": [
+        3,
+        6
+      ],
+      "false_positive": [
+        0,
+        9
+      ],
+      "refusal": [
+        3,
+        3
+      ],
+      "coverage": [
+        27,
+        30
+      ],
+      "median_wall_ms": 0.001,
+      "calls": 0,
+      "time_step": [
+        0,
+        15
+      ],
+      "joint_step": [
+        0,
+        15
+      ],
+      "median_absolute_error_s": 20,
+      "timed_samples": 15,
+      "rounds": 0,
+      "rechecks": 0,
+      "supplements_failed": 0,
+      "escalations": 0,
+      "routes": {
+        "DIRECT": 30
+      },
+      "tokens": null
+    },
+    "A2": {
+      "n": 30,
+      "errors": 0,
+      "timeouts": 0,
+      "component": [
+        9,
+        15
+      ],
+      "cause": [
+        9,
+        15
+      ],
+      "joint_top1": [
+        9,
+        15
+      ],
+      "time_60s": [
+        12,
+        15
+      ],
+      "joint_with_time": [
+        9,
+        15
+      ],
+      "multi_precision": [
+        6,
+        6
+      ],
+      "multi_recall": [
+        6,
+        6
+      ],
+      "false_positive": [
+        0,
+        9
+      ],
+      "refusal": [
+        3,
+        3
+      ],
+      "coverage": [
+        21,
+        30
+      ],
+      "median_wall_ms": 90.931,
+      "calls": 90,
+      "time_step": [
+        12,
+        15
+      ],
+      "joint_step": [
+        9,
+        15
+      ],
+      "median_absolute_error_s": 0.0,
+      "timed_samples": 12,
+      "rounds": 0,
+      "rechecks": 0,
+      "supplements_failed": 0,
+      "escalations": 0,
+      "routes": {
+        "RULE_ONLY": 21,
+        "INSUFFICIENT_EVIDENCE": 6,
+        "PARTIAL_RESULT": 3
+      },
+      "tokens": null
+    },
+    "A3": {
+      "n": 30,
+      "errors": 0,
+      "timeouts": 0,
+      "component": [
+        12,
+        15
+      ],
+      "cause": [
+        12,
+        15
+      ],
+      "joint_top1": [
+        12,
+        15
+      ],
+      "time_60s": [
+        15,
+        15
+      ],
+      "joint_with_time": [
+        12,
+        15
+      ],
+      "multi_precision": [
+        6,
+        6
+      ],
+      "multi_recall": [
+        6,
+        6
+      ],
+      "false_positive": [
+        0,
+        9
+      ],
+      "refusal": [
+        3,
+        3
+      ],
+      "coverage": [
+        24,
+        30
+      ],
+      "median_wall_ms": 92.985,
+      "calls": 96,
+      "time_step": [
+        15,
+        15
+      ],
+      "joint_step": [
+        12,
+        15
+      ],
+      "median_absolute_error_s": 0,
+      "timed_samples": 15,
+      "rounds": 0,
+      "rechecks": 6,
+      "supplements_failed": 0,
+      "escalations": 0,
+      "routes": {
+        "RULE_ONLY": 21,
+        "INSUFFICIENT_EVIDENCE": 3,
+        "RULE_WITH_RECHECK": 3,
+        "PARTIAL_RESULT": 3
+      },
+      "tokens": null
+    },
+    "D": {
+      "n": 30,
+      "errors": 0,
+      "timeouts": 0,
+      "component": [
+        12,
+        15
+      ],
+      "cause": [
+        12,
+        15
+      ],
+      "joint_top1": [
+        12,
+        15
+      ],
+      "time_60s": [
+        15,
+        15
+      ],
+      "joint_with_time": [
+        12,
+        15
+      ],
+      "multi_precision": [
+        6,
+        6
+      ],
+      "multi_recall": [
+        6,
+        6
+      ],
+      "false_positive": [
+        0,
+        9
+      ],
+      "refusal": [
+        3,
+        3
+      ],
+      "coverage": [
+        24,
+        30
+      ],
+      "median_wall_ms": 1143.38,
+      "calls": 126,
+      "time_step": [
+        15,
+        15
+      ],
+      "joint_step": [
+        12,
+        15
+      ],
+      "median_absolute_error_s": 0,
+      "timed_samples": 15,
+      "rounds": 30,
+      "rechecks": 6,
+      "supplements_failed": 0,
+      "escalations": 15,
+      "routes": {
+        "RULE_ONLY": 9,
+        "AGENT_INVESTIGATION": 15,
+        "INSUFFICIENT_EVIDENCE": 3,
+        "RULE_WITH_RECHECK": 3
+      },
+      "tokens": null
+    }
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "controller": "independent",
+  "rate": 6,
+  "drained": [
+    1,
+    [
+      67,
+      66
+    ],
+    [
+      67,
+      66
+    ]
+  ],
+  "sent": 133,
+  "reserved": 133,
+  "distinct": 133,
+  "completed": 133,
+  "committed": 133,
+  "failed": 0,
+  "commit_errors": 0
+}

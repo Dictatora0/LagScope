@@ -1,0 +1,85 @@
+{
+  "rejected": [
+    "heartbeat",
+    "progress",
+    "publish"
+  ],
+  "waited_s": 0.7938152499991702,
+  "published": [
+    {
+      "version": 2,
+      "holder": "B",
+      "conclusion": "confirmed"
+    }
+  ],
+  "attempts": [
+    {
+      "job_id": "6ad9e74d-9b85-4a47-b5ca-c5b55331408b",
+      "version": 1,
+      "holder": "A",
+      "started_at": "2026-12-25 05:34:53.881926+00:00",
+      "ended_at": "2026-12-25 05:34:54.685646+00:00",
+      "progress": "paused",
+      "error": "lease_expired",
+      "stats": null,
+      "evidence_ids": [
+        "eaaa1270f78c4dfda68ea4b826669a6b"
+      ]
+    },
+    {
+      "job_id": "6ad9e74d-9b85-4a47-b5ca-c5b55331408b",
+      "version": 2,
+      "holder": "B",
+      "started_at": "2026-12-25 05:34:54.685933+00:00",
+      "ended_at": "2026-12-25 05:34:56.911706+00:00",
+      "progress": "published",
+      "error": null,
+      "stats": {
+        "model": "deterministic-v1",
+        "route": "AGENT_INVESTIGATION",
+        "rounds": 3,
+        "outcome": "CONFIRMED",
+        "feedback": [
+          [],
+          [
+            "members",
+            "offsets"
+          ],
+          [
+            "dependencies",
+            "logs",
+            "members",
+            "metrics",
+            "offsets"
+          ]
+        ],
+        "rechecks": 0,
+        "added_refs": 0,
+        "elapsed_ms": 1681.55,
+        "tool_calls": 5,
+        "input_tokens": null,
+        "output_tokens": null,
+        "finish_reasons": [],
+        "reasoning_effort": null,
+        "supplement_error": null,
+        "supplement_tools": []
+      },
+      "evidence_ids": [
+        "6e1a32fcdf6a41bcb01abe105c9c8783",
+        "4d7da434dcbd4c789c9838ddcaec1a9d",
+        "93be396db3b94f708ffedd079e00e6ad",
+        "92db8f1500724082b2828fecfce1d165",
+        "bc13a4153109496bb31e24511bd2f45e"
+      ]
+    }
+  ],
+  "db": {
+    "deliveries": 3,
+    "events": 2,
+    "incidents": 1,
+    "jobs": 1,
+    "executions": 2,
+    "backlog": 0,
+    "reports": 1
+  }
+}

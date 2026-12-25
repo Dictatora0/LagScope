@@ -1,0 +1,23 @@
+{
+  "manual_wait": "transactionid",
+  "manual": "40P01",
+  "batch": "committed",
+  "before_redelivery": {
+    "deliveries": 3,
+    "events": 2,
+    "incidents": 2,
+    "jobs": 2,
+    "executions": 0,
+    "backlog": 1,
+    "reports": 0
+  },
+  "after_redelivery": {
+    "deliveries": 5,
+    "events": 2,
+    "incidents": 2,
+    "jobs": 2,
+    "executions": 0,
+    "backlog": 1,
+    "reports": 0
+  }
+}

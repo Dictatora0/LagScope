@@ -1,0 +1,103 @@
+{
+  "transport": "live",
+  "split": "test",
+  "kind": "synthetic",
+  "live_results": {
+    "D": {
+      "n": 30,
+      "errors": 0,
+      "timeouts": 0,
+      "component": [
+        12,
+        15
+      ],
+      "cause": [
+        12,
+        15
+      ],
+      "joint_top1": [
+        12,
+        15
+      ],
+      "time_60s": [
+        15,
+        15
+      ],
+      "joint_with_time": [
+        12,
+        15
+      ],
+      "multi_precision": [
+        6,
+        6
+      ],
+      "multi_recall": [
+        6,
+        6
+      ],
+      "false_positive": [
+        0,
+        9
+      ],
+      "refusal": [
+        3,
+        3
+      ],
+      "coverage": [
+        24,
+        30
+      ],
+      "median_wall_ms": 1936.703,
+      "calls": 126
+    }
+  },
+  "results": {
+    "D": {
+      "n": 30,
+      "errors": 0,
+      "timeouts": 0,
+      "component": [
+        12,
+        15
+      ],
+      "cause": [
+        12,
+        15
+      ],
+      "joint_top1": [
+        12,
+        15
+      ],
+      "time_60s": [
+        15,
+        15
+      ],
+      "joint_with_time": [
+        12,
+        15
+      ],
+      "multi_precision": [
+        6,
+        6
+      ],
+      "multi_recall": [
+        6,
+        6
+      ],
+      "false_positive": [
+        0,
+        9
+      ],
+      "refusal": [
+        3,
+        3
+      ],
+      "coverage": [
+        24,
+        30
+      ],
+      "median_wall_ms": 1936.703,
+      "calls": 126
+    }
+  }
+}

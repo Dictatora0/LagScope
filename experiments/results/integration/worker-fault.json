@@ -1,0 +1,290 @@
+{
+  "summary": {
+    "kind": "fault",
+    "workers": 2,
+    "concurrency": 1,
+    "input": 4,
+    "accepted": 4,
+    "responses": {
+      "202": 4
+    },
+    "rejection_rate": 0.0,
+    "db": {
+      "deliveries": 4,
+      "events": 4,
+      "incidents": 4,
+      "jobs": 4,
+      "executions": 7,
+      "backlog": 0,
+      "reports": 3
+    },
+    "terminal": {
+      "succeeded": 3,
+      "cancelled": 1
+    },
+    "attempts_errors": {
+      "cancelled": 1,
+      "timeout": 1,
+      "rate_limit": 1,
+      "lease_expired": 1
+    },
+    "foreign_refs": 0,
+    "peak": {
+      "backlog": 2,
+      "leases": 2,
+      "active": 3
+    },
+    "ingress_rps": 10.14,
+    "published_rps": 1.29,
+    "intake_s": 0.39453845800017007,
+    "drain_s": 1.9367490000004182,
+    "elapsed_s": 2.3312874580005882,
+    "intake_ms": [
+      2.73,
+      8.32
+    ],
+    "queue_ms": [
+      10.52,
+      54.79
+    ],
+    "total_ms": [
+      492.95,
+      1910.48
+    ]
+  },
+  "requests": [
+    {
+      "name": "kill",
+      "status": 202,
+      "job": "11da0fab-07b4-498b-a280-56eefdc4c8ef",
+      "latency_ms": 8.316
+    },
+    {
+      "name": "cancel",
+      "status": 202,
+      "job": "f76097f6-96ed-4d63-a72f-d39029dd49a8",
+      "latency_ms": 3.991
+    },
+    {
+      "name": "timeout",
+      "status": 202,
+      "job": "1128a1eb-0065-4988-b3ad-78e65ec34476",
+      "latency_ms": 2.649
+    },
+    {
+      "name": "rate_limit",
+      "status": 202,
+      "job": "88f3e3b8-ae91-43b6-ba5a-478b006893ae",
+      "latency_ms": 2.728
+    }
+  ],
+  "jobs": [
+    {
+      "name": "kill",
+      "id": "11da0fab-07b4-498b-a280-56eefdc4c8ef",
+      "state": "succeeded",
+      "version": 2,
+      "error": null,
+      "queue_ms": 10.517,
+      "total_ms": 1373.8809999999999,
+      "published_version": 2,
+      "refs": [
+        "007cabd89d0049d9be86d56f39a2f7d4",
+        "2e46538c1e024f25bf07001623251b8c",
+        "03bbe1a7bf344d9ba90b85a51d15c7c5"
+      ],
+      "total_cost": {
+        "rounds": null,
+        "tool_calls": null,
+        "input_tokens": null,
+        "output_tokens": null,
+        "inference_ms": null,
+        "tool_ms": null
+      }
+    },
+    {
+      "name": "cancel",
+      "id": "f76097f6-96ed-4d63-a72f-d39029dd49a8",
+      "state": "cancelled",
+      "version": 1,
+      "error": null,
+      "queue_ms": 13.407,
+      "total_ms": 32.059999999999995,
+      "published_version": null,
+      "refs": null,
+      "total_cost": {
+        "rounds": null,
+        "tool_calls": null,
+        "input_tokens": null,
+        "output_tokens": null,
+        "inference_ms": null,
+        "tool_ms": null
+      }
+    },
+    {
+      "name": "timeout",
+      "id": "1128a1eb-0065-4988-b3ad-78e65ec34476",
+      "state": "succeeded",
+      "version": 2,
+      "error": null,
+      "queue_ms": 7.168,
+      "total_ms": 492.94500000000005,
+      "published_version": 2,
+      "refs": [
+        "a305a5ba3fef472d887761c8dd57ed77",
+        "a63c0f566ab549d287227854a9ad5664",
+        "7b94801974824b73abf0b322c158c912"
+      ],
+      "total_cost": {
+        "rounds": 1,
+        "tool_calls": 3,
+        "input_tokens": null,
+        "output_tokens": null,
+        "inference_ms": null,
+        "tool_ms": null
+      }
+    },
+    {
+      "name": "rate_limit",
+      "id": "88f3e3b8-ae91-43b6-ba5a-478b006893ae",
+      "state": "succeeded",
+      "version": 2,
+      "error": null,
+      "queue_ms": 54.785000000000004,
+      "total_ms": 1910.4779999999998,
+      "published_version": 2,
+      "refs": [
+        "f41a18d7ea4a43f5bfc764933187ee56",
+        "5ebb47e21029495789c8e9c1f051b7ec",
+        "1980a34b57bf47eeb272ca60604d74cf"
+      ],
+      "total_cost": {
+        "rounds": 1,
+        "tool_calls": 3,
+        "input_tokens": null,
+        "output_tokens": null,
+        "inference_ms": null,
+        "tool_ms": null
+      }
+    }
+  ],
+  "attempts": [
+    {
+      "job_id": "f76097f6-96ed-4d63-a72f-d39029dd49a8",
+      "version": 1,
+      "holder": "w14121",
+      "error": "cancelled",
+      "started_at": "2026-12-25 06:07:50.815788+00:00",
+      "ended_at": "2026-12-25 06:07:50.834659+00:00",
+      "stats": null
+    },
+    {
+      "job_id": "1128a1eb-0065-4988-b3ad-78e65ec34476",
+      "version": 1,
+      "holder": "w14192",
+      "error": "timeout",
+      "started_at": "2026-12-25 06:07:50.844526+00:00",
+      "ended_at": "2026-12-25 06:07:50.893342+00:00",
+      "stats": {
+        "rounds": 1,
+        "tool_calls": 0
+      }
+    },
+    {
+      "job_id": "88f3e3b8-ae91-43b6-ba5a-478b006893ae",
+      "version": 1,
+      "holder": "w14192",
+      "error": "rate_limit",
+      "started_at": "2026-12-25 06:07:50.894716+00:00",
+      "ended_at": "2026-12-25 06:07:50.941329+00:00",
+      "stats": {
+        "rounds": 1,
+        "tool_calls": 0
+      }
+    },
+    {
+      "job_id": "1128a1eb-0065-4988-b3ad-78e65ec34476",
+      "version": 2,
+      "holder": "w14192",
+      "error": null,
+      "started_at": "2026-12-25 06:07:51.275235+00:00",
+      "ended_at": "2026-12-25 06:07:51.330208+00:00",
+      "stats": {
+        "model": null,
+        "route": "RULE_ONLY",
+        "rounds": 0,
+        "outcome": "CONFIRMED",
+        "feedback": [],
+        "rechecks": 0,
+        "added_refs": 0,
+        "elapsed_ms": 1.569,
+        "tool_calls": 3,
+        "input_tokens": null,
+        "output_tokens": null,
+        "finish_reasons": [],
+        "reasoning_effort": null,
+        "supplement_error": null,
+        "supplement_tools": []
+      }
+    },
+    {
+      "job_id": "11da0fab-07b4-498b-a280-56eefdc4c8ef",
+      "version": 1,
+      "holder": "w14093",
+      "error": "lease_expired",
+      "started_at": "2026-12-25 06:07:50.463178+00:00",
+      "ended_at": "2026-12-25 06:07:51.775770+00:00",
+      "stats": null
+    },
+    {
+      "job_id": "11da0fab-07b4-498b-a280-56eefdc4c8ef",
+      "version": 2,
+      "holder": "w14192",
+      "error": null,
+      "started_at": "2026-12-25 06:07:51.776084+00:00",
+      "ended_at": "2026-12-25 06:07:51.826458+00:00",
+      "stats": {
+        "model": null,
+        "route": "RULE_ONLY",
+        "rounds": 0,
+        "outcome": "CONFIRMED",
+        "feedback": [],
+        "rechecks": 0,
+        "added_refs": 0,
+        "elapsed_ms": 0.958,
+        "tool_calls": 3,
+        "input_tokens": null,
+        "output_tokens": null,
+        "finish_reasons": [],
+        "reasoning_effort": null,
+        "supplement_error": null,
+        "supplement_tools": []
+      }
+    },
+    {
+      "job_id": "88f3e3b8-ae91-43b6-ba5a-478b006893ae",
+      "version": 2,
+      "holder": "w14192",
+      "error": null,
+      "started_at": "2026-12-25 06:07:52.698063+00:00",
+      "ended_at": "2026-12-25 06:07:52.750310+00:00",
+      "stats": {
+        "model": null,
+        "route": "RULE_ONLY",
+        "rounds": 0,
+        "outcome": "CONFIRMED",
+        "feedback": [],
+        "rechecks": 0,
+        "added_refs": 0,
+        "elapsed_ms": 0.715,
+        "tool_calls": 3,
+        "input_tokens": null,
+        "output_tokens": null,
+        "finish_reasons": [],
+        "reasoning_effort": null,
+        "supplement_error": null,
+        "supplement_tools": []
+      }
+    }
+  ]
+}

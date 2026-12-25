@@ -1,0 +1,196 @@
+{
+  "transport": "deterministic-v1",
+  "split": "dev",
+  "kind": "synthetic",
+  "live_results": null,
+  "results": {
+    "A": {
+      "n": 10,
+      "errors": 0,
+      "timeouts": 0,
+      "component": [
+        4,
+        5
+      ],
+      "cause": [
+        4,
+        5
+      ],
+      "joint_top1": [
+        4,
+        5
+      ],
+      "time_60s": [
+        5,
+        5
+      ],
+      "joint_with_time": [
+        4,
+        5
+      ],
+      "multi_precision": [
+        1,
+        1
+      ],
+      "multi_recall": [
+        1,
+        2
+      ],
+      "false_positive": [
+        0,
+        3
+      ],
+      "refusal": [
+        1,
+        1
+      ],
+      "coverage": [
+        9,
+        10
+      ],
+      "median_wall_ms": 0.02,
+      "calls": 0
+    },
+    "B": {
+      "n": 10,
+      "errors": 0,
+      "timeouts": 0,
+      "component": [
+        3,
+        5
+      ],
+      "cause": [
+        3,
+        5
+      ],
+      "joint_top1": [
+        3,
+        5
+      ],
+      "time_60s": [
+        4,
+        5
+      ],
+      "joint_with_time": [
+        3,
+        5
+      ],
+      "multi_precision": [
+        2,
+        2
+      ],
+      "multi_recall": [
+        2,
+        2
+      ],
+      "false_positive": [
+        0,
+        3
+      ],
+      "refusal": [
+        1,
+        1
+      ],
+      "coverage": [
+        7,
+        10
+      ],
+      "median_wall_ms": 4891.306,
+      "calls": 50
+    },
+    "C-no-recheck": {
+      "n": 10,
+      "errors": 0,
+      "timeouts": 0,
+      "component": [
+        3,
+        5
+      ],
+      "cause": [
+        3,
+        5
+      ],
+      "joint_top1": [
+        3,
+        5
+      ],
+      "time_60s": [
+        4,
+        5
+      ],
+      "joint_with_time": [
+        3,
+        5
+      ],
+      "multi_precision": [
+        2,
+        2
+      ],
+      "multi_recall": [
+        2,
+        2
+      ],
+      "false_positive": [
+        0,
+        3
+      ],
+      "refusal": [
+        1,
+        1
+      ],
+      "coverage": [
+        7,
+        10
+      ],
+      "median_wall_ms": 6364.353,
+      "calls": 50
+    },
+    "C": {
+      "n": 10,
+      "errors": 0,
+      "timeouts": 0,
+      "component": [
+        4,
+        5
+      ],
+      "cause": [
+        4,
+        5
+      ],
+      "joint_top1": [
+        4,
+        5
+      ],
+      "time_60s": [
+        5,
+        5
+      ],
+      "joint_with_time": [
+        4,
+        5
+      ],
+      "multi_precision": [
+        2,
+        2
+      ],
+      "multi_recall": [
+        2,
+        2
+      ],
+      "false_positive": [
+        0,
+        3
+      ],
+      "refusal": [
+        1,
+        1
+      ],
+      "coverage": [
+        8,
+        10
+      ],
+      "median_wall_ms": 5813.897,
+      "calls": 51
+    }
+  }
+}

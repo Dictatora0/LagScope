@@ -1,0 +1,13 @@
+{
+  "source": "synthetic", "decision": 1735689660, "step": 10,
+  "scope": {"env":"lab", "group":"orders"},
+  "points": [
+    {"t":1735689600,"members":2,"end":[0,0],"commit":[0,0],"handler":10,"api":80},
+    {"t":1735689610,"members":2,"end":[50,50],"commit":[50,50],"handler":10,"api":81},
+    {"t":1735689620,"members":2,"end":[100,100],"commit":[100,100],"handler":10,"api":79},
+    {"t":1735689630,"members":2,"end":[150,150],"commit":[150,150],"handler":10,"api":80},
+    {"t":1735689640,"members":2,"end":[200,200],"commit":[165,185],"handler":30,"api":180},
+    {"t":1735689650,"members":2,"end":[250,250],"commit":[180,220],"handler":32,"api":200,"log":"batch completed","sync_peer":"payment","sync_ms":130},
+    {"t":1735689660,"members":2,"end":[300,300],"commit":[195,255],"handler":30,"api":195}
+  ]
+}

@@ -1,0 +1,5 @@
+{"alerts":[
+ {"status":"firing","labels":{"env":"lab","group":"orders","alertname":"OrderEventLag","partition":"0"},"startsAt":"2025-01-01T00:00:40Z","annotations":{"summary":"订单事件消费延迟持续上升"}},
+ {"status":"firing","labels":{"env":"lab","group":"orders","alertname":"OrderEventLag","partition":"0"},"startsAt":"2025-01-01T00:00:40Z","annotations":{"summary":"订单事件消费延迟持续上升"}},
+ {"status":"firing","labels":{"env":"lab","group":"orders","alertname":"OrderEventLag","partition":"1"},"startsAt":"2025-01-01T00:00:41Z","annotations":{"summary":"订单事件消费延迟持续上升"}}
+]}

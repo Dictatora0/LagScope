@@ -1,0 +1,12 @@
+LagScope
+Independent project for investigating Kafka consumer lag.
+
+This distribution includes code from HolmesGPT (Robusta and HolmesGPT
+contributors) under the Apache License, Version 2.0. See LICENSE.
+Source: https://github.com/HolmesGPT/holmesgpt
+Upstream archive revision: 0075c46b02737230c01892eed41b365e27b7b441.
+
+The vendored CLI, alert source, environment flags, server and tool executor
+have been adapted for structured ingestion, fixed investigation toolsets
+and compatibility with the LagScope queue and API. LagScope is independently
+maintained and is not an official release of the upstream project.

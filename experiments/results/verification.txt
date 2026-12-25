@@ -1,0 +1,68 @@
+LagScope 0.1.0 | macOS arm64 | Python 3.12.12 | PostgreSQL 14.24
+Independent service verification. No model inference or external telemetry.
+
+[Private PostgreSQL, coverage run --source=lagscope -m pytest -q tests]
+160 passed, 2 warnings in 41.44s
+Name                      Stmts   Miss  Cover
+---------------------------------------------
+lagscope/__init__.py          0      0   100%
+lagscope/__main__.py          3      3     0%
+lagscope/agent.py           202     30    85%
+lagscope/api.py              93      7    92%
+lagscope/archive.py          52     35    33%
+lagscope/child.py            15     15     0%
+lagscope/cli.py             144     24    83%
+lagscope/deep.py            214     11    95%
+lagscope/demo.py            109     48    56%
+lagscope/diagnosis.py       170      8    95%
+lagscope/engine.py           86     13    85%
+lagscope/events.py           59      1    98%
+lagscope/import_data.py      15      4    73%
+lagscope/planner.py         106     29    73%
+lagscope/recheck.py          16      0   100%
+lagscope/server.py           27      0   100%
+lagscope/store.py           313     15    95%
+lagscope/telemetry.py       192      6    97%
+lagscope/worker.py          146     31    79%
+---------------------------------------------
+TOTAL                      1962    280    86%
+
+[Selected upstream compatibility suite, make test-vendor]
+53 passed, 2 warnings in 12.25s
+
+[Authenticated loopback HTTP and worker, make smoke-http twice]
+HTTP 202, queued -> succeeded {'deliveries': 3, 'events': 2, 'incidents': 1, 'jobs': 1, 'executions': 1, 'backlog': 0, 'reports': 1}
+UI, readiness, metrics, hybrid AGENT_INVESTIGATION 2
+HTTP 202, queued -> succeeded {'deliveries': 3, 'events': 2, 'incidents': 1, 'jobs': 1, 'executions': 1, 'backlog': 0, 'reports': 1}
+UI, readiness, metrics, hybrid AGENT_INVESTIGATION 2
+
+[Standalone service, two workers, fault injection with controlled inference delays]
+make test-fault | integration/worker-fault.json
+{"accepted": 4, "attempts_errors": {"cancelled": 1, "lease_expired": 1, "rate_limit": 1, "timeout": 1}, "concurrency": 1, "db": {"backlog": 0, "deliveries": 4, "events": 4, "executions": 7, "incidents": 4, "jobs": 4, "reports": 3}, "drain_s": 1.9367490000004182, "elapsed_s": 2.3312874580005882, "foreign_refs": 0, "ingress_rps": 10.14, "input": 4, "intake_ms": [2.73, 8.32], "intake_s": 0.39453845800017007, "kind": "fault", "peak": {"active": 3, "backlog": 2, "leases": 2}, "published_rps": 1.29, "queue_ms": [10.52, 54.79], "rejection_rate": 0.0, "responses": {"202": 4}, "terminal": {"cancelled": 1, "succeeded": 3}, "total_ms": [492.95, 1910.48], "workers": 2}
+
+[Fresh wheel environment, make wheel]
+  - Built lagscope-0.1.0-py3-none-any.whl
+All installed packages are compatible
+lagscope import observations.json
+lagscope pull --file alertmanager.json
+queued 3528f946-f0a9-4fd8-8d73-275a81353e7c deliveries 3 events 2
+lagscope worker --once --policy hybrid
+lagscope show 3528f946-f0a9-4fd8-8d73-275a81353e7c
+Database {'deliveries': 3, 'events': 2, 'incidents': 1, 'jobs': 1, 'executions': 1, 'backlog': 0, 'reports': 1}
+LagScope AGENT_INVESTIGATION [[], ['dependencies', 'logs']] deterministic-v1
+策略 C 读取 6 传输 None 轮次 0 耗时 ms 1.43
+replay 75f50aa6-75a5-450c-a295-44a8f601da27 b350920421 confirmed
+latest a08cbc49-4508-4fa4-8b48-060159b86fda da226e7c03 normal
+策略 C 读取 6 传输 None 轮次 0 耗时 ms 1.572
+replay d7aa6672-8582-4589-8b32-57ce95a73adf 19e8dda3b1 confirmed
+latest 7e17de3a-bff5-43bf-82d4-b67da243e4e9 30f8447312 normal
+策略 C 读取 5 传输 None 轮次 0 耗时 ms 2.313
+replay 58e79543-fcb6-46fb-bbb2-a7f57461e925 8f5e895bc4 confirmed
+latest 59672d72-3f7b-40f5-87fb-880820af4ef5 b79f2e5598 normal
+
+[Archived model service receipts. Historical, no new model calls.]
+calibration/transport 0 requests
+calibration/schema 20 requests
+calibration/references 24 requests
+dev 23 requests
+test 65 requests

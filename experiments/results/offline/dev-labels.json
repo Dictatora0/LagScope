@@ -1,0 +1,54 @@
+{
+  "6d12cad0bf4b7aee81596d731393dd5a53c832d6e9ca0ace50410d10e6fc2909": {
+    "group": 101,
+    "physical": [
+      "row_lock"
+    ],
+    "mechanisms": [
+      "row_lock"
+    ],
+    "unrelated": false,
+    "missing": false,
+    "primary": "slow"
+  },
+  "c52c8641afe7c4c3d8fb11eb45cfd54c7c840d7d02c29b2d86f943e260dc158d": {
+    "group": 101,
+    "physical": [
+      "pool_exhaustion"
+    ],
+    "mechanisms": [
+      "pool_exhaustion"
+    ],
+    "unrelated": false,
+    "missing": false,
+    "primary": "slow"
+  },
+  "f516a9ca12beaafa568035e1e21655046a90e6d60eda7c6fa4e159ca702ad5bb": {
+    "group": 101,
+    "physical": [
+      "row_lock"
+    ],
+    "mechanisms": [],
+    "unrelated": false,
+    "missing": true,
+    "primary": "slow"
+  },
+  "a8999586d6204e7be4013afd851b60598146df5bda5c87d5e2c6032311fc64ff": {
+    "group": 102,
+    "physical": [],
+    "mechanisms": [],
+    "unrelated": false,
+    "missing": false,
+    "primary": "normal"
+  },
+  "387841b64b1365a38e72a40ca6763d5ef0280f24f8bf97dcf0bc40910c21c28b": {
+    "group": 103,
+    "physical": [
+      "row_lock"
+    ],
+    "mechanisms": [],
+    "unrelated": false,
+    "missing": true,
+    "primary": "slow"
+  }
+}
