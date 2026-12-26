@@ -1,9 +1,10 @@
 """Trusted operator CLI. Paths are never accepted by the API or the model."""
 import argparse
+import json
 from pathlib import Path
 
 from lagscope.store import Store
-from lagscope.telemetry import Snapshot
+from lagscope.recording import decode
 
 
 def load(path: Path, store: Store) -> None:
@@ -11,7 +12,7 @@ def load(path: Path, store: Store) -> None:
         raise ValueError("recording too large")
     content = path.read_text()
     for row in content.splitlines() if path.suffix == ".jsonl" else [content]:
-        snap = Snapshot.model_validate_json(row)
+        snap = decode(json.loads(row))
         print(snap.scope.group, snap.window, store.record(snap))
 
 

@@ -56,6 +56,10 @@ def render_wait(job: dict) -> None:
           "处理 /s", facts.get("processed"), "提交等待 ms", facts.get("commit_wait_ms"))
     print("候选", *d["alternatives"], "组件", d["component"], "核准", d["mechanisms"],
           "驳回", d["rejected"], "停止", d["stop"])
+    if d.get("timeline"):
+        print("分区恢复", d["origin"], d["signals"], "峰值", d["peak"], "库存", d["inventory"])
+        for item in d["redeliveries"]:
+            print("重投", item)
     for check in d["checks"]:
         e = check["example"]
         print("消息", e["message"], "匹配数", check["matched"])
@@ -63,7 +67,7 @@ def render_wait(job: dict) -> None:
         print("分段耗时 ms（嵌套）", e["stages_ms"], "现场", e["observation"])
     if d["checks"]:
         print("抽样受影响", d["affected"], "/", d["sampled"], "串行能力估算 /s",
-              d["capacity_per_s"], "扣除等待阶段后", d["without_wait_per_s"],
+              d.get("capacity_per_s"), "扣除等待阶段后", d.get("without_wait_per_s"),
               "足以解释积压", d["explains_backlog"])
         for ident in d["accepted"]:
             print("GET /investigations/" + str(job["id"]) + "/evidence/" + ident)

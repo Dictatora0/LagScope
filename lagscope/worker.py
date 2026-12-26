@@ -17,6 +17,8 @@ from tenacity import Retrying, retry_if_exception_type, stop_after_attempt, wait
 
 from lagscope.deep import Verdict, validate
 from lagscope.diagnosis import Proposal, Report, verify
+from lagscope.recording import Recording
+from lagscope.recovery import checked
 from lagscope.store import Claim, LostLease, Store
 from lagscope.telemetry import Evidence, Session, Snapshot
 
@@ -56,8 +58,12 @@ def run_child(snapshot: Snapshot, attempt: str, heartbeat: Callable[[], None] | 
                 process.wait()
 
 
-def checked_report(snapshot: Snapshot, attempt: str, result: dict, evidence: list[Evidence]) -> Report:
+def checked_report(snapshot: Snapshot, attempt: str, result: dict, evidence: list[Evidence],
+                   *, variant: str | None = None) -> Report:
     # Publication never trusts a positive report serialized by the inference child.
+    if (isinstance(snapshot, Recording) or (variant == "R4" and snapshot.messages is not None)
+            or result["stats"].get("policy_version") == "r4"):
+        return checked(snapshot, attempt, evidence)
     candidate = Report.model_validate(result["report"])
     if candidate.state == "insufficient" and not candidate.refs:
         return Report(window=snapshot.window, missing=candidate.missing, next_checks=candidate.next_checks)
@@ -148,7 +154,7 @@ def work(store: Store, holder: str, live: bool = False, *, stop: Event | Shutdow
             store.fail(claim, result["error"], evidence=evidence, stats=result.get("stats"))
         else:
             store.progress(claim, "collected", evidence)
-            report = checked_report(snap, claim.attempt, result, evidence)
+            report = checked_report(snap, claim.attempt, result, evidence, variant=variant)
             publish_checked(store, claim, report, result["stats"])
     except Stopping:
         try:
@@ -179,7 +185,7 @@ def serve(store: Store, holder: str, stop: Event | Shutdown, live: bool = False,
 
 
 def run_worker(*, once: bool, policy: str, live: bool = False, store: Store | None = None) -> None:
-    variant = {"agent": "C", "rules": "A3", "hybrid": "D", "tree": "R3C", "dynamic": "R3D", "fixed": "R3B"}[policy]
+    variant = {"agent": "C", "rules": "A3", "hybrid": "D", "tree": "R4", "dynamic": "R3D", "fixed": "R3B"}[policy]
     stop = Shutdown()
     previous = {sig: signal.signal(sig, stop.request) for sig in (signal.SIGTERM, signal.SIGINT)}
     try:

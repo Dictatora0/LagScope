@@ -7,6 +7,7 @@ import time
 from importlib import import_module
 
 from lagscope.diagnosis import Report, from_observations, verify
+from lagscope.recording import Recording, decode
 from lagscope.recheck import RecheckSession
 from lagscope.telemetry import Session, Snapshot
 
@@ -27,6 +28,10 @@ def classify_error(error: Exception) -> str:
 
 def execute(snapshot: Snapshot, attempt: str, variant: str = "C", live: bool = False,
             first_empty: bool = False) -> dict:
+    if isinstance(snapshot, Recording) or (variant == "R4" and snapshot.messages is not None):
+        return import_module("lagscope.recovery").run(snapshot, attempt)
+    if variant == "R4":
+        variant = "R3C"
     if variant.startswith("R3"):
         if snapshot.messages is not None:
             return import_module("lagscope.deep").investigate(
@@ -116,7 +121,7 @@ if __name__ == "__main__":
     logging.disable(logging.CRITICAL)
     payload = json.load(sys.stdin)
     try:
-        result = execute(Snapshot.model_validate(payload["snapshot"]), payload["attempt"],
+        result = execute(decode(payload["snapshot"]), payload["attempt"],
                          payload["variant"], payload["live"], payload["first_empty"])
     except Exception as exc:
         result = {"error": classify_error(exc)}

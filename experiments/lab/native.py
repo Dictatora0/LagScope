@@ -47,7 +47,7 @@ def ready(kafka, prometheus):
 
 
 @contextmanager
-def instruments(*, scratch: Path = BASE):
+def instruments(*, scratch: Path = BASE, recovery=False):
     signal.signal(signal.SIGTERM, interrupted)
     for port in PORTS:
         with socket.socket() as check:
@@ -75,11 +75,16 @@ offsets.topic.replication.factor=1
 group.initial.rebalance.delay.ms=0
 auto.create.topics.enable=false
 """)
+        if recovery:
+            with config.open("a") as stream:
+                print("group.min.session.timeout.ms=2500", file=stream)
         prom = folder / "prom.yml"
         prom.write_text(Path("experiments/lab/prometheus.yml").read_text().replace(
             "recorder:9101", "127.0.0.1:39195"))
         storage = KAFKA / "kafka-storage.sh"
         key = subprocess.check_output([storage, "random-uuid"], env=env, text=True).strip()
+        if recovery:
+            (folder / "cluster-id").write_text(key)
         subprocess.run([storage, "format", "-t", key, "-c", config], env=env, check=True)
         kafka = stack.enter_context(service([KAFKA/"kafka-server-start.sh", config],
                                             env, folder/"kafka.log"))

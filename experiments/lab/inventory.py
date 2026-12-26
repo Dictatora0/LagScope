@@ -1,9 +1,11 @@
 """Loopback inventory and observations. The controller alone can hold resources."""
+import json
 import time
 from concurrent.futures import ThreadPoolExecutor
 from contextlib import ExitStack
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from threading import Event, Thread
+from uuid import uuid4
 
 import requests
 from opentelemetry.sdk.trace import TracerProvider
@@ -11,9 +13,11 @@ from opentelemetry.sdk.trace.export import SimpleSpanProcessor
 from opentelemetry.sdk.trace.export.in_memory_span_exporter import InMemorySpanExporter
 from opentelemetry.trace import SpanKind
 from opentelemetry.trace.propagation.tracecontext import TraceContextTextMapPropagator
+from psycopg.types.json import Jsonb
 from psycopg_pool import ConnectionPool
 from tenacity import retry, stop_after_delay, wait_fixed
 
+from lagscope.recording import request_digest
 from lagscope.telemetry import Message, Segment, Witness
 from experiments.lab.checkout import export
 
@@ -44,7 +48,7 @@ class Injection:
         row = monitor.execute("""SELECT wait_event_type, wait_event FROM pg_stat_activity
             WHERE pid=%s AND %s=ANY(pg_blocking_pids(pid)) AND wait_event_type='Lock'
             AND EXISTS(SELECT FROM pg_locks WHERE pid=%s AND relation='inventory'::regclass
-                AND mode='RowShareLock' AND granted)""", (self.pid, owner, self.pid)).fetchone()
+                AND mode='RowExclusiveLock' AND granted)""", (self.pid, owner, self.pid)).fetchone()
         assert row
         return Witness(t=millis(), trace=self.trace, span=self.span, pid=self.pid,
                        blocker=owner, wait=row["wait_event_type"], event=row["wait_event"],
@@ -81,7 +85,11 @@ class Inventory:
         with db.connect() as conn:
             conn.execute("CREATE TABLE inventory(sku int PRIMARY KEY,qty int)")
             conn.execute("INSERT INTO inventory VALUES (1,100000),(2,100000)")
-            conn.execute("CREATE TABLE reservations(order_id text PRIMARY KEY, sku int NOT NULL)")
+            conn.execute("""CREATE TABLE reservations(order_id text PRIMARY KEY, sku int NOT NULL,
+                         fingerprint text NOT NULL, result jsonb NOT NULL)""")
+            conn.execute("""CREATE TABLE receipts(id bigserial PRIMARY KEY, topic text, partition int,
+                         "offset" bigint, actor text, request text, trace text, "order" text,
+                         sku int, fingerprint text, outcome text NOT NULL, result jsonb, at_ms bigint)""")
         self.sink = InMemorySpanExporter()
         provider = TracerProvider(shutdown_on_exit=False)
         provider.add_span_processor(SimpleSpanProcessor(self.sink))
@@ -105,8 +113,13 @@ class Inventory:
                 try:
                     with service.tracer.start_as_current_span("server", kind=SpanKind.SERVER,
                             context=PROP.extract({k.lower(): v for k, v in self.headers.items()})):
-                        service.reserve(self.headers["Order"], int(self.headers["Sku"]))
-                    self.send_response(200)
+                        result = service.reserve(self.headers["Order"], int(self.headers["Sku"]),
+                                                 json.loads(self.headers.get("Delivery", "{}")))
+                    self.send_response(200 if result else 409)
+                    self.send_header("Content-Type", "application/json")
+                    self.end_headers()
+                    self.wfile.write(json.dumps(result).encode())
+                    return
                 except Exception:
                     self.send_response(503)
                 self.end_headers()
@@ -118,7 +131,7 @@ class Inventory:
         stack.callback(thread.join, 3)
         stack.callback(http.shutdown)
 
-    def reserve(self, order, sku):
+    def reserve(self, order, sku, delivery=None):
         controller = self.controllers.get(order)
         with ExitStack() as stack:
             with self.tracer.start_as_current_span("acquire") as span:
@@ -131,11 +144,27 @@ class Inventory:
                 conn.execute("SET LOCAL statement_timeout='2s'")
                 if controller and controller.mode == "lock":
                     controller.signal(span, pid)
-                conn.execute("SELECT qty FROM inventory WHERE sku=%s FOR UPDATE", (sku,))
-                # Commit the idempotency key and inventory delta together.
-                if conn.execute("""INSERT INTO reservations VALUES (%s,%s) ON CONFLICT DO NOTHING
-                                   RETURNING sku""", (order, sku)).fetchone():
-                    conn.execute("UPDATE inventory SET qty=qty-1 WHERE sku=%s", (sku,))
+                key = request_digest(order, sku)
+                result = dict(order=order, sku=sku, quantity=1)
+                created = conn.execute("""INSERT INTO reservations VALUES (%s,%s,%s,%s)
+                    ON CONFLICT DO NOTHING RETURNING order_id""", (order, sku, key, Jsonb(result))).fetchone()
+                if created:
+                    if not conn.execute("""UPDATE inventory SET qty=qty-1 WHERE sku=%s AND qty>0
+                                           RETURNING qty""", (sku,)).fetchone():
+                        raise ValueError("unknown sku or insufficient stock")
+                    outcome = "applied"
+                else:
+                    saved = conn.execute("SELECT * FROM reservations WHERE order_id=%s", (order,)).fetchone()
+                    result = saved["result"]
+                    outcome = "duplicate" if saved["fingerprint"] == key else "conflict"
+                meta = delivery or {}
+                conn.execute("""INSERT INTO receipts(topic,partition,"offset",actor,request,trace,
+                    "order",sku,fingerprint,outcome,result,at_ms)
+                    VALUES (%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s)""",
+                    (meta.get("topic"), meta.get("partition"), meta.get("offset"), meta.get("actor"),
+                     meta.get("request", uuid4().hex), f"{span.get_span_context().trace_id:032x}",
+                     order, sku, key, outcome, Jsonb(result), millis()))
+                return None if outcome == "conflict" else result
 
     def request(self, order, sku, mode):
         gate = None

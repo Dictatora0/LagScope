@@ -1,6 +1,6 @@
 # LagScope · Kafka 消费积压根因分析平台
 
-LagScope 用于诊断 Kafka 订单事件的消费积压。服务通过 FastAPI 或 CLI 接收 Alertmanager 告警，将调查任务写入 PostgreSQL。Worker 从固定的观测快照中读取消费组成员、分区位点和处理指标，识别消费者退出、输入突增和处理变慢。报告保留证据引用，支持按原快照重放。
+LagScope 用于诊断 Kafka 订单消费故障并验证恢复过程。分区位点、业务回执和调用链能帮助区分处理积压与提交滞后。服务通过 FastAPI 或 CLI 接收 Alertmanager 告警，将调查任务写入 PostgreSQL。Worker 从固定的观测快照中读取消费组成员、分区位点和处理指标，识别消费者退出、输入突增和处理变慢。报告保留证据引用，支持按原快照重放。
 
 检测到处理变慢时，默认的自适应规则树（`tree`）沿单次消费的 OpenTelemetry 链路检查库存 HTTP 请求、连接获取和 SQL 执行，再用同一请求的资源观测核验等待原因。下表中的三次隔离实验记录了相同的积压序列（0、0、0、1、6、13、19）。只有前两次的资源等待发生在目标请求上。
 
@@ -22,6 +22,7 @@ LagScope 用于诊断 Kafka 订单事件的消费积压。服务通过 FastAPI �
 make setup
 .rca/venv/bin/lagscope --version
 make demo
+make demo-recovery
 make trace
 make audit
 ```
@@ -48,6 +49,7 @@ make audit
 |目标|命令|范围|
 |---|---|---|
 |完整回归|`make verify`|业务与集成测试、上游选测、证据审计|
+|双消费者接管回放|`make demo-recovery`|生成可离线查看的事故页、三代调查和原始证据|
 |故障回放|`make demo`|临时数据库与三次隔离实验的采集记录|
 |指定轨迹|`make trace SAMPLE=2a679106`|对照双等待样本的五种策略|
 |故障恢复|`make test-fault`|独立 API、两个 Worker、进程终止、超时、限流与取消|
@@ -89,6 +91,36 @@ make db-up
 `lagscope restart INCIDENT_ID` 选最新匹配快照，附加 `--replay` 可复用上次调查固定的快照。活动任务可用 `lagscope cancel JOB_ID` 取消。快照必须匹配环境、消费组、覆盖时间和决策时刻，缺少必要观测则报告证据不足。当前 CLI Worker 默认 tree，可选 fixed、dynamic（离线契约）和兼容策略 hybrid、rules、agent。无消息字段的旧快照在 tree 下使用旧 hybrid 离线兼容路径。真实模型仅由实验室评测脚本启动。
 
 数据库保存在 `.rca/db/data`，使用权限 0700 的 `.rca/db` 中的 Unix socket，不监听 TCP。`make db-up` 同时执行迁移。跨工作目录使用同一库时需设置 `LAGSCOPE_DB_DIR` 为 socket 目录绝对路径，并保持 `RCA_SCHEMA` 一致。停止常驻服务和 Worker 后运行 `make down`，保留已有数据。
+
+### 独立采集与分区进度
+
+`make db-up` 后，分别启动 API、Worker 和采集器。采集器也能先于告警运行。每个进程只读一条明确配置的路由，定期向 LagScope 的 PostgreSQL 写入不可变快照。下面给出配置格式，实际运行要换成有只读权限的环境与地址。实验只连接本次创建的回环服务。
+
+```json
+{
+  "scope": {"env":"lab","cluster":"loopback","group":"shop","topic":"orders","service":"consumer"},
+  "bootstrap":"127.0.0.1:39192",
+  "step":2,
+  "dense":false,
+  "receipts":"http://127.0.0.1:39195/receipts",
+  "prometheus":"http://127.0.0.1:39194"
+}
+```
+
+```bash
+.rca/venv/bin/lagscope collect --config collector.json
+```
+
+- [Kafka 采集](lagscope/collector.py)使用 AdminClient 查询 Topic 的实际分区、最早位点、末端位点、消费组提交位点、状态和分配。关闭自动建 Topic，不加入目标组。可传 `cluster_id` 与实际集群 ID 比对。当前适用单个明文 bootstrap 地址、1 到 8 个分区，要求 client.id 能区分实例，消费组已初始化提交位点。
+- Prometheus 与回执地址均可省略。只向配置的固定路径发 GET，拒绝重定向。指标使用与 scope 一致的标签，查询 `lagscope_produced_total`、`lagscope_consumed_total` 的十秒速率及 `lagscope_commit_errors_total`、`lagscope_handler_ms`。缺失不用零填充。
+- 业务端提供 [Feed 契约](lagscope/recording.py)，可参考[库存服务](experiments/lab/actors.py)。携带完整 scope、complete、receipts，可附 poll 投递、进程退出状态、库存扣减总数和 W3C Trace Context 关联的消费、HTTP、连接池及 SQL 跨度。一次 Kafka 投递生成一个 request，同次 HTTP 重试沿用它，重投可以复用 Trace。回执含 Topic、分区、offset、实例、请求、订单、SKU、规范化摘要、原结果、执行状态与时间。仅在来源覆盖所有相关事务时声明 complete。时钟须同步，多个系统之间存在采样偏差。
+- 默认 2 秒一采。先找连续四点，要求分配稳定、成员存在、各分区均追平、提交无回退且总进度有推进、提交错误计数不增加。每个窗口最多 240 点，保留最多 2,000 条回执和投递、160 条消息链路。长时间高负载、冷启动即积压或长时间空闲可能无法建立健康前缀。新窗口不能替换既有事故固定的基线。采集器不会自行生成告警或修改位点。
+
+[分区判定](lagscope/recovery.py)中，E 是日志末端，C 是消费组已提交的下一条待消费位点，D 从 C 开始逐条核实成功回执，遇到第一条未确认的记录即停止。例子中 E=1000、C=900，只有 900 至 989 全部核实后，才可得到 D=990。此时 Kafka Lag 为 100，未确认业务完成 10，已完成但未提交 90。相同 Lag 也可能有 100 条都未确认。
+
+仅在运营方确认消息连续、没有事务不可见记录时打开 `dense`。采集器还检查清理策略为 delete。读取回执前后 Kafka 位点有变化、回执缺失、冲突、空洞、采样中断、位点重置或计数回退时，报告给出可核对的位点与缺失条件，D 显示为空。已提交消息另按消费前的 C 与观察末端的 C 校验，末端排他。串行容量推断要求整个窗口都是单成员。多成员下仍可确认局部等待。进程异常退出还需有明确的退出记录，成员数和归属变化只能证明拓扑变化。
+
+`tree` 为带消息的快照和 r4 录制使用新版判据。子进程只拿到固定快照与尝试编号，父进程发布前按原始快照复核证据和结论。一次调查可同时报告提交停顿、已处理未提交、分区热点、接管、重投与恢复。历史 r3.1 的核验代码和封存审计保留原样。报告的 `investigation.timeline` 按分区保存各采样点，`changes`、`redeliveries`、`inventory` 与 `reasons` 分别记录迁移、重投、库存总量核对与未满足的条件。
 
 ### HTTP 服务和只读事故页
 
@@ -181,7 +213,7 @@ sequenceDiagram
 ### 观测与诊断
 
 - [事件](lagscope/events.py)只接受 OrderEventLag、环境和组，cluster 与 topic 成对出现，service 缺省或为 consumer、order-processing、order-consumer。显式服务按原值匹配，旧格式走空路由。active 与 firing 归一，恢复沿原生命周期归并。非法混合批次整体拒绝，库存告警不自行触发 Kafka 报告。[CLI](lagscope/cli.py) 与 [API](lagscope/api.py) 共用 [Store](lagscope/store.py)。
-- [存储](lagscope/store.py)按时间水位和路由匹配不可变快照。[004 迁移](lagscope/sql/004.sql)保留旧行。带路由的新告警最多等待 12 秒，领取时若未就绪，把 due 推后 250 ms 并释放事务。到期仍无数据则发布缺证。首次领取固定视图，重试和 replay 不更换。latest 显式新建代次，要求沿用原健康前缀的来源、时间和计数摘要。旧报告和证据保持可查。没有后台自动重查。
+- [存储](lagscope/store.py)按时间水位和路由匹配不可变快照。[004 迁移](lagscope/sql/004.sql)保留旧行。带路由的新告警最多等待 12 秒，在候选筛选时跳过尚未就绪的任务。到期仍无数据则发布缺证。首次领取固定视图，重试和 replay 不更换。latest 显式新建代次，要求沿用原健康前缀的来源、时间和计数摘要。旧报告和证据保持可查。没有后台自动重查。
 - [基础判定](lagscope/diagnosis.py)按事件时间和可见时间过滤。用四点健康前缀与最新三点，窗口发生间隔时只对连续观测段求速率，起点标为上界。健康前缀由采集器指定，旧格式约定从首点起算，不能从任意历史自动学习健康状态。退出不要求 API 延迟存在。成员断流、计数回退、位点和提交计数矛盾、业务处理与耗时矛盾时降级。旧数据缺处理计数时用提交速率作代理。Prometheus 四秒抓取率保留供交叉检查，不能直接替代同边界计数。
 - 批量提交或提交失败也会造成位点滞后。若同一观测段内业务完成数与提交数的差值满足 `Δcompleted - Δcommitted_count > 1`，或 `commit_errors` 增长，基础判定不会确认 `slow`。
 
@@ -203,6 +235,51 @@ sequenceDiagram
 <a id="captures"></a>
 
 ## 故障注入与恢复验证
+
+### 消费者崩溃、业务去重与接管
+
+```bash
+make demo-recovery
+make lab-recovery RCA_INJECT=1
+make lab-recovery RCA_INJECT=1 RECOVERY_ARGS=--matrix
+make stress-recovery
+```
+
+`demo-recovery` 在临时数据库重放一次脱敏的隔离实验。先提交事故快照，再导入恢复快照，依次验证 replay 沿用旧证据、latest 得到新结果。命令输出可直接打开的离线事故页，原始 JSON 链接同样保留在 `.rca/runs/`。无需 Kafka、模型或持续运行的服务。
+
+真实实验沿用下文的本地 Kafka 与 Prometheus 依赖。[控制器](experiments/lab/recovery.py)在临时 PostgreSQL 内为每轮新建 schema，校验新建 broker 的 ID，生成唯一 Topic、组和订单。生产者按分区发送，A、B 为独立进程，均关闭自动提交与自动位点存储。库存 HTTP 服务、只读采集器独立运行。消费组稳定后在指定订单的屏障上暂停 A。控制器另查库存和已提交位点，再只对本轮的 A 发送 SIGKILL。B 通过真实组协调接管。独立监视线程读取退出码，故障阶段和期望结果仅供控制与评分使用。单次默认运行 between，另可用 `RECOVERY_ARGS="--phase before --rate 18"` 指定阶段与负载。
+
+|阶段|屏障位置|预期接管行为|
+|---|---|---|
+|before|poll 后、发起库存请求前|B 重投并首次扣减|
+|between|库存已应答、尚未提交 Kafka|B 重投，命中同一业务结果|
+|after|Kafka 同步提交已确认|B 从下一条开始|
+|batch|A 连续处理完本批 4 或 10 条，只暂缓提交|解除屏障后由 A 提交，无进程退出|
+
+[库存事务](experiments/lab/inventory.py)先竞争订单唯一键，首次成功才扣减。请求内容相同则重用已保存的处理结果，冲突时保存冲突回执并返回 409，消费者在提交前停止。事务失败整体回滚。即使响应丢失，重试也不会重复扣减。业务幂等的范围是本地库存事务，Kafka 与 PostgreSQL 没有共同的原子提交。分区追平只证明提交位点恢复，业务正确性须另用订单清单、库存行、预留结果及实际投递交叉核对。
+
+### 独立测试与失败记录
+
+按 6、18 条/秒两档目标发送速率，每个阶段各执行三次。每轮用新的合成订单、分区、消费组和业务表，在同一项目独占的单节点 broker 上顺序运行。实验采集周期为 1 秒，默认采集周期为 2 秒。分区定位按首份报告末端的积压分区集合计分。识别要求命中该阶段的预注册事实集合，并在首份报告中正确判断是否存在已处理未提交。错误确认只统计多报的目标信号及 batch 组误报的处理停顿。没有给 Worker 提供阶段标签。
+
+本次封存测试使用单机回环 Kafka、两个分区、两个消费者、3.5 秒组会话超时和 700 ms 心跳。以下结果限于该配置与合成流量。
+
+|观测|独立样本|结果|
+|---|---:|---|
+|库存核对|24 轮|632 个订单、632 次生效、6 次重复回执、0 漏单、0 冲突|
+|分区定位与阶段识别|24 轮|定位 24/24，阶段事实匹配 24/24，目标信号错误确认 0/24，运行失败 0/24|
+|A 异常退出后 B 接管|18 轮|P50 2.794 秒，P95 3.667 秒|
+|目标记录首次被 B 再次取到|12 轮|P50 3.188 秒，P95 3.679 秒|
+|积压排空|24 轮，含 6 轮批量提交|P50 3.179 秒，P95 3.802 秒，积压峰值 P95 为 10|
+|采集开销|184 个已保存快照|周期 1 秒，读取 P95 32.57 ms，JSON 大小 P95 65,488 字节，数据库 payload 合计 2,133,981 字节|
+
+接管、再次取到消息和排空以终止 A 或释放批量提交屏障前的控制器时间为起点。排空取控制器首次确认所有分区追平的时间，含轮询开销。写入量按 PostgreSQL 的 `pg_column_size(payload)` 计，不包含索引和 WAL。对脱敏录制单独构造的 6 个拆分缺证反例全部拒绝精确 D，去掉进程退出记录的第 7 例没有误报崩溃。这 7 例未计入真实注入样本数。
+
+`make demo-recovery` 回放第 2 轮。分区 0 在事故快照中 E=11、C=7、D=8，四条可见积压中一条已有业务回执，三条尚未确认。A 退出后，B 从 offset 7 重新读取，库存返回原预留结果，最终 21 个订单只扣减 21 次。第 1 代和第 2 代读取同一快照，只有第 3 代能看到接管与去重。该入口最终复测用时约 2.6 秒。
+
+开发阶段两次初始化查询超时，改为收到两个成员的分配回调后再检查位点。一次重投沿用原 Trace，按 Trace 合并使跨度数量越界，现按同一次客户端调用的父子关系关联。Prometheus 采集还需声明指标响应格式。第一轮 24 次开发实验中 652 个订单均完成，批量组在等待提交时仍有新消息进入，混入了真实处理停顿。保留该轮记录，修正为先连续消费完整批次，再只延迟提交。随后重新生成独立矩阵，要求该组末端 D=E>C。反例还覆盖时间窗外的回执、同请求跨位点、订单重复生效、序列重置与无关 Trace。
+
+复跑时 `make lab-recovery` 自动独立查验每次记录，结果只写入 `.rca/runs/`。运行 `make audit-recovery` 可离线核验[封存摘要](experiments/results/recovery/manifest.json)、[逐次结果](experiments/results/recovery/summary.json)和[压缩原始证据](experiments/results/recovery/trials.json.gz)，包括两次调查的快照与报告、控制器真值、数据库行、实际投递、性能记录和执行计划。旧版封存包及 158 项校验独立保留。
 
 ### 在隔离环境中复现
 
@@ -292,6 +369,14 @@ D 有 11 份、E 有 8 份提议至少一项被拒。表中的命中率按核验
 
 ## 服务压测与可靠性
 
+### 等待快照的任务与就绪任务
+
+[领取 SQL](lagscope/sql/claim.sql)在加行锁前用[同一匹配条件](lagscope/sql/available.sql)排除等待期内没有可用快照的任务。普通任务、快照就绪、观测超时、重试和到期接管仍按 due、id 排序，并保留全局配额锁、SKIP LOCKED、租约和发布版本校验。空闲 Worker 仍按 300 ms 轮询。代价是候选筛选要额外查路由和基线。监控区分 `rca_waiting_observation`、`rca_runnable`、`rca_lease_takeover_total` 和 `rca_overload_total`。过载计数在入队事务回滚之后单独记账。
+
+[调度实测](experiments/results/recovery/summary.json)使用单 Worker，每批 8 个等待任务在 12 个就绪任务之前。旧候选查询与新查询各运行三批，均使用相同的 PostgreSQL 事务与 300 ms 空闲轮询。每批领取调用从 20 次减至 12 次。36 个就绪任务的排队 P95 从 2506.812 ms 降至 35.603 ms，降低 98.58%。对照路径直接发布空报告，隔离调度开销。归档中保留各批原始排队时间、EXPLAIN (ANALYZE, BUFFERS) 和未授予关系锁采样。两边都使用索引扫描与 LockRows。新查询在加锁前过滤了 8 行，共享缓冲区命中从 3 块增至 11 块，单条查询执行时间从 0.011–0.015 ms 增至 0.043–0.065 ms。收益主要来自省去 8 轮空闲等待。未采到未授予的关系锁，采样无法排除两次采样间的短暂等待。
+
+[服务短测](experiments/bench/recovery_load.py)另起 HTTP 服务和两个独立 Worker，8 个并发客户端分别向 24 个组发送独立告警，复用脱敏行锁观测。tree 每次派生真实诊断子进程并复核行锁。接入 185.57 次/秒，从首个请求到全部发布为 9.50 份/秒，排队 P50/P95/P99 为 1057.484/2180.710/2182.087 ms。45 ms 受控延迟加 A3 的对照为 34.57 份/秒。两组均未观察到重试、租约过期、重复正式报告或跨版本引用。轮询节奏、冷启动与同机其他实验会影响结果，这是小批次测量，不能外推持续吞吐。
+
 ### 批量入队与手工重查的锁顺序
 
 `SKIP LOCKED` 只作用于任务领取和清扫。批量入队与手工重查还要获取事故行锁和配额行锁。[锁顺序实验](experiments/bench/rca/lock_order.py)使用两条业务连接，另用一条观察连接通过 `pg_blocking_pids` 确认等待关系。旧事故 I 已取消，混合批次建完新事故后暂停，持有配额行。手工重查先锁 I 再等配额。观察到等待后放行批次，使其请求 I，[旧结果](experiments/results/reliability/locks-before.json)中重查被 PostgreSQL 以 40P01 终止，批次提交。修复后重查在锁事故行前取得和批次一致的分组事务咨询锁，批次按分组排序预锁，重查先等待 advisory。[新结果](experiments/results/reliability/locks-after.json)两边提交，整批再投后事件仍为两个、任务仍为三个。这个交错的环已消除，无法保证所有 SQL 永不死锁。
@@ -328,15 +413,18 @@ D 有 11 份、E 有 8 份提议至少一项被拒。表中的命中率按核验
 
 |需要核对|证据|
 |---|---|
+|消费者接管与业务核对|[独立矩阵和调度对照](experiments/results/recovery/summary.json) · [输入与摘要](experiments/results/recovery/manifest.json) · [复核程序](experiments/bench/recovery.py)|
 |告警到报告|[12 份独立注入](experiments/results/captures/)中各有 alert、snapshot、job、release、recovery。前 6 份和后 6 份各覆盖两档负载。|
 |等待是否足以解释积压|[逐次观测与核对](experiments/results/offline/recorded-labels.json)保留基线、故障和解除阶段的计数、耗时及关联等待数。|
 |模型提议与最终结论|[封存轨迹](experiments/results/model/test/rows.jsonl)按每例 A 到 E 排列，配合[服务端计数](experiments/results/model/test/http.log)核验。|
 |服务并发与故障隔离|[负载](experiments/results/load/) · [锁序与接管](experiments/results/reliability/) · [CLI 和 HTTP](experiments/results/integration/)|
-|结果复核|[唯一汇总](experiments/results/audit.json) · [测试记录](experiments/results/verification.txt) · [文件摘要](experiments/results/checksums.json)|
+|结果复核|[历史汇总](experiments/results/audit.json) · [测试记录](experiments/results/verification.txt) · [文件摘要](experiments/results/checksums.json)|
 
 `make audit` 先校验原始上传包及其内嵌摘要，再按明确的包名映射核对核心源码、生成器、提示与评分器。原始证据和封存包保留实验时的内容与内部路径。文件摘要覆盖实验记录、基准输入与协议，源码与项目手册由本地 Git 记录。当前版本重建合成样本并复核报告，不重复发起模型请求。旧报告内的随机 ID 只能在对应的调查内查询。
 
-LagScope 0.1.0 的[归档测试记录](experiments/results/verification.txt)显示，160 项业务及集成测试与 53 项上游选测通过，主包行覆盖率为 86%。[公开入口测试](tests/integration/test_lagscope.py)覆盖命令行和 HTTP 共享任务、认证拒绝、数据库连接池释放、重复停止信号。已验证数据库、缺证回放、旧报告读取和安装包独立运行。仅选测相关上游测试，未运行完整 Kubernetes、所有第三方集成或付费模型套件。没有在生产订单流量、跨机时钟偏差、真实多成员再均衡或真实模型加全服务并发下验证。单机样本、固定库存拓扑、五条抽样和阶段阈值均限制推广。
+本轮 r4 验证中，`make test` 通过 203 项，`make test-vendor` 通过 53 项上游选测。`make audit`、`make demo`、`make demo-recovery` 和 `make wheel` 均通过。安装包验证覆盖采集命令、r4 子进程、迁移和事故页模板。两套测试仍有 Starlette 测试客户端相关的弃用警告。独立故障矩阵、额外一次默认注入和服务压测均在项目自建的临时资源中执行，本机未运行模型。
+
+LagScope 0.1.0 的[归档测试记录](experiments/results/verification.txt)显示，160 项业务及集成测试与 53 项上游选测通过，主包行覆盖率为 86%。[公开入口测试](tests/integration/test_lagscope.py)覆盖命令行和 HTTP 共享任务、认证拒绝、数据库连接池释放、重复停止信号。已验证数据库、缺证回放、旧报告读取和安装包独立运行。仅选测相关上游测试，未运行完整 Kubernetes、所有第三方集成或付费模型套件。没有在生产订单流量、跨机时钟偏差或真实模型加全服务并发下验证。单机样本、固定库存拓扑、五条抽样和阶段阈值均限制推广。
 
 <a id="sources"></a>
 

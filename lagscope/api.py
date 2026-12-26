@@ -63,6 +63,15 @@ def investigation_api(store: InvestigationIO, *, lifespan=None) -> FastAPI:
     return app
 
 
+def recovery_events(info: dict) -> list[tuple]:
+    # Broker assignment is a sampled observation. A business receipt may
+    # precede the first sample that confirms the new owner.
+    events = [(r["at_ms"],"exit",r) for r in info["exits"]]
+    events.extend((r["t"]*1000,"change",r) for r in info["changes"])
+    events.extend((r["at_ms"],"redelivery",r) for r in info["redeliveries"])
+    return sorted(events,key=lambda e:e[0])
+
+
 def build(store: Store, *, pooled: bool = True) -> FastAPI:
     @asynccontextmanager
     async def lifespan(app: FastAPI):
@@ -73,6 +82,7 @@ def build(store: Store, *, pooled: bool = True) -> FastAPI:
     app.state.store = store
 
     templates = Environment(loader=FileSystemLoader(Path(__file__).parent), autoescape=True)
+    templates.filters["recovery_events"] = recovery_events
     templates.filters["utc"] = lambda t: datetime.fromtimestamp(t, timezone.utc).strftime("%F %T")
 
     def render(request: Request, **context) -> HTMLResponse:

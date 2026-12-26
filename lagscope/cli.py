@@ -112,6 +112,13 @@ def initialize() -> None:
     typer.echo("Incident schema ready")
 
 
+@incident_app.command()
+def collect(config: Path = typer.Option(..., "--config", exists=True, dir_okay=False)) -> None:
+    """Continuously sample one configured Kafka route into immutable snapshots."""
+    with database() as db:
+        import_module("lagscope.collector").collect(config, db)
+
+
 @incident_app.command("import")
 def import_snapshot(path: Path = typer.Argument(..., exists=True, dir_okay=False)) -> None:
     """Import scoped telemetry from JSON or JSONL."""

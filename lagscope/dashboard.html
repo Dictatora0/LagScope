@@ -13,6 +13,11 @@ small,time,code{font-size:.87rem;color:#455b65}section,.summary{background:white
 th,td{border-bottom:1px solid #e4e9e6;padding:.6rem .5rem;vertical-align:top}th{font-size:.86rem;color:#455b65}
 td{min-width:5rem}tr:last-child td{border:0}strong{font-size:1.12em}em{font-style:normal;color:#a54513;font-weight:600}
 article{margin-top:.7rem;overflow-wrap:anywhere}p{margin:.4rem 0}nav a{margin-right:1rem}
+.charts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,295px),1fr));gap:1.5rem;margin:1.4rem 0}
+.charts svg{display:block;margin-top:.8rem}section{overflow-wrap:anywhere}td{overflow-wrap:normal}
+summary{cursor:pointer;color:#116960;font-weight:600}details{margin-top:.7rem}
+.signal{color:#116960;font-weight:600}.high{color:#a54513}.legend{display:inline-block;width:2rem;vertical-align:middle;margin-right:.4rem;border-top:3px solid #0a6b64}
+.legend.gap{border-color:#c56814;border-top-style:dashed;margin-left:1.25rem}
 </style>
 <header><a href="{{ root }}/ui"><b>LagScope · 订单事件调查</b></a><small>UTC　/　只读视图</small></header>
 {% if not job %}
@@ -37,13 +42,24 @@ article{margin-top:.7rem;overflow-wrap:anywhere}p{margin:.4rem 0}nav a{margin-ri
 {% if job.partial_window %}<p><em>观测未覆盖全部事件，结论只适用于下列窗口。</em></p>{% endif %}
 {% if r %}
 <article class="summary">
-<strong>{{ stats.route }}　{{ r.window[0]|utc }} 至 {{ r.window[1]|utc }}</strong>
+{% set investigation = r.investigation %}
+{% if investigation and investigation.timeline %}
+{% set d = investigation %}
+<strong>{% if d.drained %}积压已排空{% else %}分区积压峰值 {{ d.peak }}{% endif %}</strong>
+{% for c in d.changes %}<p>分区 {{ c.partition }} 由 {{ c.prior }} 转交 {{ c.owner }}。</p>{% endfor %}
+{% if d.redeliveries %}<p>观测到 {{ d.redeliveries|length }} 次消息重投。{% if 'business_dedup' in d.signals %}库存服务返回原结果，命中业务去重。{% endif %}</p>
+{% elif 'processed_uncommitted' in d.signals %}<p>业务已经处理了部分消息，消费组尚未提交对应位点。</p>{% endif %}
+<small>{{ r.window[0]|utc }} 至 {{ r.window[1]|utc }}　·　<a href="#recovery">查看恢复时间线</a></small>
+{% else %}<strong>{{ stats.route }}　{{ r.window[0]|utc }} 至 {{ r.window[1]|utc }}</strong>{% endif %}
 {% if r.onset %}<p>首次确认积压上升　{{ r.onset|utc }}</p>{% endif %}
 {% for text in r.impact %}<p>{{ text }}</p>{% endfor %}
 {% if r.facts.sync_peers %}<p>同步依赖　{{ r.facts.sync_peers|join('、') }}</p>{% endif %}
+{% if investigation and investigation.timeline %}<details><summary>核验条件与建议</summary>{% endif %}
 {% if r.missing %}<p>缺失或待核实　{{ r.missing|join('、') }}</p>{% endif %}
 {% for text in r.next_checks %}<p>下一步　{{ text }}</p>{% endfor %}
+{% if investigation and investigation.timeline %}</details>{% endif %}
 </article>
+{% if r.investigation %}{% include 'recovery.html' %}{% endif %}
 {% if r.facts %}
 <h2>窗口对照</h2><section><table>
 <tr><th>观测</th><th>基线</th><th>告警窗口</th></tr>

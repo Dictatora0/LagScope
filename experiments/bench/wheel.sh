@@ -50,6 +50,17 @@ assert json.loads(pathlib.Path(".rca/runs/integration/demo.json").read_text())["
             cp "$root/$folder/alert.json" "$root/$folder/snapshot.json" "$root/$folder/release.json" "$folder/"
         done
         "$stage/venv/bin/python" -m experiments.bench.rca.demo
+        "$stage/venv/bin/lagscope" collect --help
+        "$stage/venv/bin/python" -c 'from pathlib import Path
+from lagscope.collector import Config
+from lagscope.telemetry import Snapshot
+from lagscope.worker import run_child
+from lagscope.store import SQL
+snap = Snapshot.model_validate_json(Path("experiments/results/captures/run-00/snapshot.json").read_bytes())
+report = run_child(snap,"wheel/1",variant="R4")["report"]
+assert report["version"] == "r4" and report["investigation"]["mechanisms"] == ["row_lock"]
+assert (SQL.parent/"recovery.html").is_file()
+print("Installed R4: collector, tree child, SQL and recovery template OK")'
     else
         cp .rca/runs/integration/demo.json "$root/.rca/runs/integration/wheel.json"
     fi

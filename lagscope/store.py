@@ -18,10 +18,14 @@ from psycopg.types.json import Jsonb
 
 from lagscope.diagnosis import Report
 from lagscope.events import WINDOW, Alert, Webhook, digest
+from lagscope.recording import Recording, decode
 from lagscope.telemetry import Evidence, Snapshot
 
 SQL = Path(__file__).parent / "sql"
-CLAIM = (SQL / "claim.sql").read_text()
+AVAILABLE = (SQL / "available.sql").read_text()
+WAITING = f"""q.state='queued' AND q.snapshot_id IS NULL AND q.observe_until IS NOT NULL
+              AND q.observe_until>statement_timestamp() AND NOT EXISTS ({AVAILABLE})"""
+CLAIM = (SQL / "claim.sql").read_text().format(waiting=WAITING)
 ACTIVE = "state IN ('queued','retry','running')"
 FENCE = """id=%s AND holder=%s AND version=%s AND state='running'
            AND lease_until>clock_timestamp() AND deadline>clock_timestamp()"""
@@ -38,21 +42,16 @@ def baseline_key(snapshot: Snapshot) -> str | None:
         return None
     # Ignore mutable annotations, but pin every input used to establish health.
     fields = {"t","end","commit","handler","members","completed","committed_count","failed","commit_errors"}
+    if isinstance(snapshot, Recording):
+        return digest(["r4",snapshot.source,snapshot.step,snapshot.dense,[p.model_dump() for p in prefix]])
     return digest([snapshot.source, snapshot.step, [p.model_dump(include=fields) for p in prefix]])
 
 
 def available(db, incident_id, anchor, cutoff=None):
     # A refresh may advance the decision watermark but cannot replace the original baseline.
-    return db.execute("""SELECT s.id FROM incidents i JOIN snapshots s
-            ON s.env=i.env AND s.consumer_group=i.consumer_group AND s.route=i.route
-            WHERE i.id=%s AND s.observed_from<=%s AND s.decision>=%s
-              AND s.decision<=clock_timestamp() AND s.recorded_at<=coalesce(%s,clock_timestamp())
-              AND (i.route='' OR (s.baseline_at<%s AND s.baseline_id=coalesce((
-                SELECT b.baseline_id FROM jobs j JOIN snapshots b ON b.id=j.snapshot_id
-                  WHERE j.incident_id=i.id AND b.baseline_id IS NOT NULL
-                  ORDER BY generation LIMIT 1),s.baseline_id)))
-            ORDER BY s.decision DESC,s.recorded_at DESC,s.id LIMIT 1""",
-                      (incident_id,anchor,anchor,cutoff,anchor)).fetchone()
+    return db.execute(f"""SELECT chosen.id FROM
+        (SELECT %s::uuid incident_id, %s::timestamptz anchor_at, %s::timestamptz observe_until) q,
+        LATERAL ({AVAILABLE}) chosen""", (incident_id,anchor,cutoff)).fetchone()
 
 
 def total_cost(attempts: list[dict]) -> dict:
@@ -160,7 +159,7 @@ class Store:
     def snapshot(self, key: str | None) -> Snapshot | None:
         with self.connect() as db:
             row = db.execute("SELECT payload FROM snapshots WHERE id=%s", (key,)).fetchone()
-            return Snapshot.model_validate(row["payload"]) if row else None
+            return decode(row["payload"]) if row else None
 
     @staticmethod
     def _schedule(db, incident: dict, generation: int, cancelled: bool = False,
@@ -188,8 +187,19 @@ class Store:
                               "replay" if replay else "latest", "cancelled" if cancelled else "queued",
                               "resolved_first" if cancelled else None, cancelled, bool(incident["route"] and not key and not cancelled))).fetchone()["id"]
 
+    @contextmanager
+    def _admission(self):
+        try:
+            with self.connect() as db:
+                yield db
+        except Overloaded:
+            # Count once, only after the entire intake transaction rolled back.
+            with self.connect() as db:
+                db.execute("UPDATE queue_counters SET overload=overload+1")
+            raise
+
     def receive(self, body: Webhook) -> list[dict]:
-        with self.connect() as db:
+        with self._admission() as db:
             # Stable lock order across mixed-group webhook batches.
             for key in sorted({a.grouping for a in body.alerts}):
                 db.execute("SELECT pg_advisory_xact_lock(hashtextextended(%s,0))", (key,))
@@ -276,7 +286,7 @@ class Store:
     def restart(self, ident: UUID, mode: str = "latest") -> UUID:
         if mode not in ("latest", "replay"):
             raise ValueError("invalid mode")
-        with self.connect() as db:
+        with self._admission() as db:
             # Match receive(): grouping before incident row before queue_policy.
             # A mixed batch may hold the quota while reaching its second group.
             db.execute("SELECT pg_advisory_xact_lock(hashtextextended(grouping,0)) FROM incidents WHERE id=%s",
@@ -413,15 +423,23 @@ class Store:
                     max(extract(epoch FROM statement_timestamp()-created_at)) AS age
                     FROM jobs GROUP BY state""").fetchall()
             policy = db.execute("SELECT max_running,max_active FROM queue_policy").fetchone()
+            backlog = db.execute(f"""SELECT count(*) FILTER (WHERE waiting) waiting_observation,
+                count(*) FILTER (WHERE NOT waiting AND due<=statement_timestamp()) runnable
+                FROM (SELECT due, ({WAITING}) waiting FROM jobs q WHERE {ACTIVE}
+                      AND version<max_attempts AND deadline>statement_timestamp()) eligible""").fetchone()
+            totals = db.execute("""SELECT overload, (SELECT count(*) FROM attempts
+                                 WHERE error='lease_expired') lease_takeover FROM queue_counters""").fetchone()
         states = {r["state"]: r for r in rows}
         lines = ["# TYPE rca_jobs gauge"]
         for state in ("queued", "running", "retry", "succeeded", "failed", "cancelled"):
             lines.append(f'rca_jobs{{state="{state}"}} {states.get(state, {}).get("n", 0)}')
         oldest = max(0, *(states.get(k, {}).get("age", 0) for k in ("retry", "queued")))
         values = dict(active_leases=states.get("running", {}).get("leased", 0),
-                      oldest_waiting_seconds=oldest, **policy)
+                      oldest_waiting_seconds=oldest, **policy, **backlog)
         for key, value in values.items():
             lines.extend([f"# TYPE rca_{key} gauge", f"rca_{key} {value}"])
+        for key, value in totals.items():
+            lines.extend([f"# TYPE rca_{key}_total counter", f"rca_{key}_total {value}"])
         return "\n".join(lines) + "\n"
 
     def fail(self, claim: Claim, error: str, *, evidence: list[Evidence] | None = None,
@@ -464,7 +482,10 @@ class Store:
         if not rows:
             raise KeyError
         with self.connect() as db:
-            jobs = db.execute(f"""SELECT {JOB_COLUMNS} FROM jobs WHERE incident_id=%s
+            jobs = db.execute(f"""SELECT {JOB_COLUMNS},
+                (SELECT body#>>'{{investigation,peak}}' FROM reports WHERE job_id=jobs.id) AS peak,
+                (SELECT body#>>'{{investigation,drained}}' FROM reports WHERE job_id=jobs.id) AS drained
+                FROM jobs WHERE incident_id=%s
                 ORDER BY generation DESC LIMIT %s OFFSET %s""", (ident, limit, offset)).fetchall()
             events = db.execute("""SELECT * FROM events WHERE incident_id=%s
                 ORDER BY starts_at,event_key LIMIT %s OFFSET %s""", (ident, limit, offset)).fetchall()

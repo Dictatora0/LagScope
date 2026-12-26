@@ -1,0 +1,78 @@
+{% set d = r.investigation %}
+{% if d.timeline %}
+{% set raw = root ~ '/investigations/' ~ job.id ~ '/evidence/' ~ d.evidence[0] %}
+<h2>分区进度　<small>{{ {'live':'现场采集','replay':'脱敏录制回放','fixture':'契约替身'}[d.origin] }} · {{ r.version }}</small></h2>
+<section>
+<nav><b>峰值 {{ d.peak }}</b><b>{{ '积压已排空' if d.drained else '未证实排空' }}</b>
+<span>库存扣减 {{ d.inventory.debits if d.inventory.debits is not none else '未知' }}　生效回执 {{ d.inventory.applied }}</span>
+<span>{{ '总数相符' if d.inventory.reconciled else '待核对' }}</span><a href="{{ raw }}">查看位点、回执与原始跨度</a></nav>
+<p><small><span class="legend"></span>Kafka 积压<span class="legend gap"></span>已处理未提交　·　缺少连续证据时显示空缺。</small></p>
+<div class="charts">
+{% for part, series in d.timeline|groupby("partition") %}
+{% set peak = [d.peak,1]|max %}
+<div><b>分区 {{ part }}</b>　{{ series[-1].owner or '归属未知' }}　Lag {{ series[-1].lag }}
+<svg role="img" aria-label="分区 {{ part }} 消费积压" viewBox="0 0 400 112" width="100%">
+{% for y in (10,52,94) %}<path d="M8 {{ y }} H392" stroke="#e0e7e6"/>{% endfor %}
+{% for item in series %}
+{% set x = 8 + loop.index0*384 / ([series|length - 1,1]|max) %}
+{% if item.lag is not none %}
+{% set y = 94 - item.lag*84/peak %}
+{% if loop.previtem and loop.previtem.lag is not none %}
+<line x1="{{ x - 384/(series|length-1) }}" y1="{{ 94 - loop.previtem.lag*84/peak }}" x2="{{ x }}" y2="{{ y }}" stroke="#0a6b64" stroke-width="2.7"/>
+{% endif %}
+<circle cx="{{ x }}" cy="{{ y }}" r="3" fill="#0a6b64"><title>{{ item.t|utc }} · Lag {{ item.lag }}</title></circle>
+{% endif %}
+{% if item.gap is not none and loop.previtem and loop.previtem.gap is not none %}
+<line x1="{{ x - 384/(series|length-1) }}" y1="{{ 94 - loop.previtem.gap*84/peak }}" x2="{{ x }}" y2="{{ 94 - item.gap*84/peak }}" stroke-dasharray="6 4" stroke-width="2.5" stroke="#c56814"/>
+{% endif %}
+{% endfor %}
+</svg>
+<small>{{ series[0].t|utc }} 至 {{ series[-1].t|utc }}</small>
+</div>
+{% endfor %}
+</div>
+<details><summary>逐点位点与提交差距</summary>
+<table><tr><th>采样边界 UTC</th><th>分区 / 归属</th><th>末端 E</th><th>已提交 C</th><th>业务 D</th><th>未确认</th><th>已处理未提交</th></tr>
+{% for x in d.timeline %}
+<tr><td>{{ x.t|utc }}</td><td>{{ x.partition }} / {{ x.owner or '—' }}</td><td>{{ x.E }}</td><td>{{ x.C }}</td>
+{% for k in ['D','unconfirmed','gap'] %}<td class="{{ 'high' if k=='gap' and x[k] else '' }}" title="{{ x.missing|join('、') }}">{{ x[k] if x[k] is not none else '—' }}</td>{% endfor %}</tr>
+{% endfor %}</table></details>
+</section>
+<h2 id="recovery">恢复时间线</h2>
+<section>
+{% for stamp,kind,x in d|recovery_events %}
+{% if kind=="exit" %}<p><time>{{ (x.at_ms/1000)|utc }}</time>　进程 {{ x.actor }} 异常退出，退出码 {{ x.code }}</p>
+{% elif kind=="change" %}<p><time>{{ x.t|utc }}</time>　观测到分区 {{ x.partition }} 从 {{ x.prior }} 转交 {{ x.owner }}</p>
+{% else %}
+<article><time>{{ (x.at_ms/1000)|utc }}</time>　分区 {{ x.partition }} · offset {{ x.offset }}　{{ x.prior }} → {{ x.actor }} 重投
+<p>订单 <code>{{ x.order }}</code></p>
+{% if x.result %}<p class="signal">幂等命中，返回原预留结果　SKU {{ x.result.sku }} × {{ x.result.quantity }}</p>
+<p>Trace <a href="{{ raw }}">{{ x.trace }}</a>{% else %}<p>未确认首次请求已生效{% endif %}</p>
+<small>两次投递请求 {{ x.first_request }} / {{ x.request }}</small></article>
+{% endif %}
+{% endfor %}
+{% if d.drained %}<p><time>{{ r.window[1]|utc }}</time>　全部分区提交位点追平</p>{% endif %}
+<p><small>归属以采样时刻为准。重投时间来自投递或业务回执，两者可能先于下一次采样。</small></p>
+<details><summary>已核实的信号与原始记录</summary>
+<p>{{ d.signals|join(' · ') }}</p><a href="{{ raw }}">核对消息、请求和提交记录</a></details>
+</section>
+<h2>历史快照对照</h2><section>
+<table><tr><th>调查</th><th>读取方式</th><th>快照</th><th>峰值</th><th>窗口末端</th></tr>
+{% for row in incident.jobs %}<tr><td><a href="{{ root }}/ui/investigations/{{ row.id }}">#{{ row.generation }}</a></td>
+<td>{{ row.snapshot_mode }}</td><td>{{ (row.snapshot_id or '—')[:12] }}</td>
+<td>{{ row.peak if row.peak is not none else '—' }}</td><td>{{ '已排空' if row.drained == 'true' else '未证实排空' }}</td></tr>{% endfor %}
+</table></section>
+{% endif %}
+{% if d.checks %}
+<h2>库存调用与等待证据</h2><section>
+{% for c in d.checks %}{% set e = c.example %}
+<article><b>{{ '行锁等待' if c.cause == 'row_lock' else '连接池耗尽' }}</b>　命中 {{ c.matched }} 次　等待 {{ e.wait_ms }} / 消费 {{ e.handler_ms }} ms
+<p>分区 {{ e.message.partition }} · offset {{ e.message.offset }}　Trace <code>{{ e.message.trace }}</code></p>
+<p>{{ e.propagation|join(' → ') }}</p>
+{% if e.observation.pid %}<p>SQL PID {{ e.observation.pid }} 被 {{ e.observation.blocker }} 阻塞　{{ e.observation.event }}</p>
+{% else %}<p>连接池占用 {{ e.observation.busy }}/{{ e.observation.size }}　排队 {{ e.observation.queued }}</p>{% endif %}
+</article>{% endfor %}
+<p>{{ '符合串行容量推断条件' if d.explains_backlog else '仅证实局部等待' }}</p>
+{% for ref in d.accepted %}<a href="{{ root }}/investigations/{{ job.id }}/evidence/{{ ref }}">原始证据 {{ ref[:8] }}</a> {% endfor %}
+</section>
+{% endif %}

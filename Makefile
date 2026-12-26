@@ -4,7 +4,7 @@ POETRY_CLI = uv tool run --python 3.12 --from poetry==1.8.5 --with poetry-plugin
 export ENABLE_TELEMETRY=false
 .PHONY: help setup demo demo-ingest trace audit wheel verify
 help:
-	@echo 'LagScope | make setup · demo · trace · test · audit · wheel · api · worker · down'
+	@echo 'LagScope | make setup · demo · demo-recovery · lab-recovery · stress-recovery · trace · test · audit · wheel · api · worker · down'
 
 setup:
 	@mkdir -p .rca
@@ -16,7 +16,7 @@ setup:
 
 demo: demo-rca
 trace: trace-rca
-audit: audit-rca
+audit: audit-rca audit-recovery
 wheel: wheel-rca
 verify: test test-vendor audit
 PYTHON ?= .rca/venv/bin/python
@@ -171,3 +171,18 @@ wheel-rca:
 .PHONY: test-holmes stress-holmes
 test-holmes: test-integration test-vendor
 stress-holmes: stress-http
+
+.PHONY: lab-recovery demo-recovery stress-recovery audit-recovery
+lab-recovery:
+	@test "$(RCA_INJECT)" = 1 || { echo 'Set RCA_INJECT=1 for private recovery lab'; exit 2; }
+	@export $(RCA_NEW); $(RCA_PRIVATE) experiments.lab.recovery $(RECOVERY_ARGS) && \
+        $(PYTHON) -m experiments.bench.recovery check --matrix "$$RCA_RUN"
+
+demo-recovery:
+	$(RCA_NEW) $(RCA_PRIVATE) experiments.bench.recovery demo
+
+stress-recovery:
+	$(RCA_NEW) $(RCA_PRIVATE) experiments.bench.recovery_load
+
+audit-recovery:
+	$(PYTHON) -B -m experiments.bench.recovery audit

@@ -1,0 +1,138 @@
+{
+  "matrix": "20261226T085417Z-47747",
+  "service": "20261226T085740Z-54017",
+  "protocol": {
+    "split": "test",
+    "cases": [
+      [
+        "before",
+        6
+      ],
+      [
+        "between",
+        6
+      ],
+      [
+        "after",
+        6
+      ],
+      [
+        "batch",
+        6
+      ],
+      [
+        "before",
+        18
+      ],
+      [
+        "between",
+        18
+      ],
+      [
+        "after",
+        18
+      ],
+      [
+        "batch",
+        18
+      ],
+      [
+        "before",
+        6
+      ],
+      [
+        "between",
+        6
+      ],
+      [
+        "after",
+        6
+      ],
+      [
+        "batch",
+        6
+      ],
+      [
+        "before",
+        18
+      ],
+      [
+        "between",
+        18
+      ],
+      [
+        "after",
+        18
+      ],
+      [
+        "batch",
+        18
+      ],
+      [
+        "before",
+        6
+      ],
+      [
+        "between",
+        6
+      ],
+      [
+        "after",
+        6
+      ],
+      [
+        "batch",
+        6
+      ],
+      [
+        "before",
+        18
+      ],
+      [
+        "between",
+        18
+      ],
+      [
+        "after",
+        18
+      ],
+      [
+        "batch",
+        18
+      ]
+    ],
+    "code": {
+      "lagscope/recovery.py": "d1145ec801320a0dcba1f19682d28c44f301aa0c2fcd517fbe30c34c59ccb432",
+      "lagscope/recording.py": "5bcfda1a17b538e4714bf0804ce522941026cd801f73ebd919f6f871f3c4a9fe",
+      "lagscope/collector.py": "121de53aecadc1baf819f2b8079d1e38ddfe48be4d097bf9b9b5df78c9f48d37",
+      "experiments/lab/actors.py": "458906bf7cf3e32b9182da5364d45973198809bd00bef2fab0a9056cdd3c6199",
+      "experiments/lab/inventory.py": "6c6ca4bb73f01c93551aea836c983ecd9b44b3694f21f6dc2687d391aa73139f",
+      "experiments/lab/recovery.py": "181ea38a239768990cacebd2ee7a7e300e786ac10ba3fceb90a8e0039be1966e"
+    },
+    "targets": {
+      "before": [
+        "ownership_change",
+        "consumer_crash",
+        "redelivery"
+      ],
+      "between": [
+        "ownership_change",
+        "consumer_crash",
+        "redelivery",
+        "business_dedup",
+        "processed_uncommitted"
+      ],
+      "after": [
+        "ownership_change",
+        "consumer_crash"
+      ],
+      "batch": [
+        "processed_uncommitted"
+      ]
+    }
+  },
+  "sha256": {
+    "trials.json.gz": "ada542b6e3ec51d6000ffc1b3cbed0e8b46b2315c9cc67880bc67740e8d427cc",
+    "summary.json": "dcbe66b3262af42bf9bc12bd78f8c06ad11fce1d8f261215dc92fad350cfbe08"
+  }
+}
